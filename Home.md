@@ -1,5 +1,5 @@
 # Introduction
-Arch2code is a toolchain and methodology to create architecture for hardware designs. It is intended to improve productivity for Architects, Designers, Verification, and Firmware Engineers. The toolchain supports the generation of all headers for SystemVerilog, SystemC, UVM, and FW platforms. It manages all interconnections between instances, allowing developers to focus on design implementation and eliminating engineering effort on plumbing.
+Arch2code is a toolchain and methodology to create and manage architecture for hardware design. It is intended to improve productivity for Architects, Designers, Modellers, Verification, and Firmware Engineers. The toolchain supports the generation of all headers for SystemVerilog, SystemC, UVM, and FW platforms. It manages all interconnections between instances, allowing developers to focus on design implementation and eliminating engineering effort on plumbing.
 The toolchain is extendible and customizable for specific use cases. 
 Out of the box, arch2code supports [Verilator](https://www.veripool.org/verilator/), however, other simulators are supported.
 
