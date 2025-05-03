@@ -2,6 +2,7 @@ Interfaces define the protocol and data structure used to communicate between in
 
 ## Interface Protocols
 There are several interface types supported. The complete list can be found in the `schema.yaml`
+### Control interface protocols
 The four basic control interfaces are defined based on the direction of data transfer.
 
 | Interface     | Data out | Data in  |
@@ -11,7 +12,7 @@ The four basic control interfaces are defined based on the direction of data tra
 | pop_ack       | No       | Yes      |
 | notify_ack    | No       | No       |
 
-Other types include:
+### Other interface protocols
 
 | Interface | Description      |
 | --------- | ---------------- |
