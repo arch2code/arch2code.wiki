@@ -45,7 +45,7 @@ If a tracker is associated with an interface, the tracker can provide the length
 ### api_list_size
 The model provides a transaction-by-transaction size via the write API or the `push_context()` API on the read side. Note that both source and destination modelling code should provide the size for the transaction. Both sides provide this information as either end may be RTL not systemC. Note if not provided, it collapses to a clock-by-clock mode
 
-# example
+# Example
 ```yaml
 interfaces:
   myFirstInterface:
