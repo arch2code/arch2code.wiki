@@ -11,12 +11,15 @@ The four basic control interfaces are defined based on the direction of data tra
 | pop_ack       | No       | Yes      |
 | notify_ack    | No       | No       |
 
-Other types include
-rdy_vld - for data transfers
-apb - Standard APB interface, for register access etc
-axi_read - Standard AXI4 read
-axi_write - Standard AXI4 write
-status - For non-transactional data
+Other types include:
+
+| Interface | Description      |
+| --------- | ---------------- |
+| rdy_vld   | Data transfer    |
+| apb       | Standard APB interface, for register access etc |
+| axi_read  | Standard AXI4 read |
+| axi_write | Standard AXI4 write |
+| status    | For non-transactional data |
 
 ## Data transfer
 There are 4 types of data supported, indicated by the `structureType:`
