@@ -6,7 +6,16 @@ Out of the box, arch2code supports [Verilator](https://www.veripool.org/verilato
 # Arch2Code Pro
 A Licensable closed-source extrension is available that adds additional functionality, such as tape-out ready hardware components, and verification addons such as tandem mode that allow cross verification between model and RTL.
 
-# Install
+# Install & Test
+
+## Install and Run in Docker Container Environment
+### Create / update the local user docker image from the generic `a2c-prod` image, with current user credentials
+`make -f docker/Makefile dockerImage`
+### Start the docker container from the local user docker image
+`make -f docker/Makefile dockerRun`
+### From the running docker container prompt, start the `hello_world` test in `/work` directory
+`make hello_world`
+
 # Examples
 # Documentation
 Architecture consists of three elements.
