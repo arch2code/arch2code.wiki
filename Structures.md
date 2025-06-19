@@ -14,3 +14,4 @@ structures:
     example: {subStruct: exampleSt, desc: "Example nested structure"}
 
 ```
+There are some additional optional keys that may be specified in the variable definition. `external:` allows passing of parameters to the template files.
