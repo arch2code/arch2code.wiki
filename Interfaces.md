@@ -3,7 +3,7 @@ Interfaces define the protocol and data structure used to communicate between in
 # Interface Protocols
 There are several interface types supported. The complete list can be found in the `schema.yaml`
 ## Control interface protocols
-The four basic control interfaces are defined based on the direction of data transfer. These interfaces are blocking, requiring a request and response,  even if there is no data transfer.
+The four basic control interfaces are defined based on the direction of data transfer. These interfaces are blocking, requiring a request and response,  even if there is no data transfer. 
 
 | Interface     | Data out | Data in  |
 | ------------- | -------- | -------- |
@@ -12,11 +12,14 @@ The four basic control interfaces are defined based on the direction of data tra
 | pop_ack       | No       | Yes      |
 | notify_ack    | No       | No       |
 
+### Timing
+The handshake takes a clock cycle 
+
 ## Other interface protocols
 
 | Interface | Description      |
 | --------- | ---------------- |
-| rdy_vld   | Data transfer    |
+| rdy_vld   | Data transfer. Data can be transferred every clock cycle |
 | apb       | Standard APB interface, for register access etc |
 | axi_read  | Standard AXI4 read |
 | axi_write | Standard AXI4 write |
