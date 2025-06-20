@@ -4,7 +4,7 @@ Trackers are an optional feature intended to perform some error checking and pro
 As the tags are reused many times, it can make debugging difficult with large log files. The tracker can be used to provide additional context information in the log as well as a unique configurable reference to a specific allocation of a given `cmdId`. This make searching through log files much more practical. In addition, this value may be identified as a specific field within a structure, allowing interfaces to perform automated checking and to also print the additional logging context when passing through an interface
 
 # C++ API's
-Several API's exist (see [tracker.h](https://github.com/arch2code/arch2code/blob/main/common/systemc/tracker.h)). Most of these require the passing of a tag - ie the resource being tracked
+Several API's exist (see [tracker.h](https://github.com/arch2code/arch2code/blob/main/common/systemc/tracker.h)). Most of these require the passing of a tag - ie the resource being tracked. System Verilog include file [tracker_api.sv](https://github.com/arch2code/arch2code/blob/main/common/systemVerilog/tracker_dpi.sv)
 ## Tracker creation
 Trackers may be created with unique reference per tracker or the unique reference may be shared between multiple trackers. The shared use case can be useful when similar but different resources are used.
 Allocation and deallocation is performed using a reference count scheme to deal with certain uses cases between RTL and SystemC
@@ -53,7 +53,22 @@ This is done using the `void dealloc(const int tag, const int useCount=2)` metho
 ```systemverilog
 import "DPI-C" function void tracker_dealloc(string name, int tag);
 ```
+## Example
+```c++
+void test(void) {
+   tracker < simpleString > cmdTracker(std::static_pointer_cast< tracker < simpleString > >( trackerCollection::GetInstance().getTracker("cmd") ));
+   cmdIdT cmdId = 0; // command tag we are allocating
 
+   // note getTrackerRefCountDelta() make the refcount work in mixed RTL/SystemC use cases
+   cmdTracker->alloc(cmdId, std::make_shared<simpleString>("Useful debug info")), getTrackerRefCountDelta());
+
+   // do some stuff with the tag..
+
+   // dealloc
+   cmdTracker->dealloc(cmdId, getTrackerRefCountDelta());
+
+}
+```
 
 
 # TrackerCollection
