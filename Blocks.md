@@ -1,0 +1,1 @@
+Blocks are the basic architectural container of behavior. Block contain registers, memories, and ports. Ports are extrapolated from the connections defined.
