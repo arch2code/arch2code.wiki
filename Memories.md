@@ -22,7 +22,7 @@ Optional key (true|**false**) for memories that need to be in flops with fast ar
 ## memoryType:
 Optional key to define memory (singlePort|**dualPort**|register) to define memory tpye
 
-# example
+# Example
 ```yaml
 memories:
   - {memory: myName, block: blockA, structure: aMemSt, wordLines: MEMORYA_WORDS, addressStruct: aMemAddrSt, regAccess: true, desc: "memory access from cpu"}
