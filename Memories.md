@@ -1,5 +1,5 @@
 # Overview
-Memories are defined by data structure and number of rows and the block they belong in. Additionally the memory can be configured as FW accessible. Most of the keys are self explanatory.
+Memories are defined by data structure and number of rows and the block they belong in. Additionally the memory can be configured as FW accessible, addresses are automatically calculated based on Address map. Most of the keys are self explanatory.
 # Keys
 ## memory:
 To define the name the memory is accessed by
