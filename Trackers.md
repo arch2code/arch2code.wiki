@@ -46,7 +46,7 @@ This is done using the `void alloc(const int tag, std::shared_ptr<T> element, co
 ```systemverilog
 import "DPI-C" function void tracker_alloc(string name, int tag, string trackerString);
 ```
-## Deallocation
+## Tag Deallocation
 ### SystemC Dealloc
 This is done using the `void dealloc(const int tag, const int useCount=2)` method.
 ### SystemVerilog Dealloc
