@@ -8,12 +8,41 @@ Several API's exist (see [tracker.h](https://github.com/arch2code/arch2code/blob
 ## Tracker creation
 Trackers may be created with unique reference per tracker or the unique reference may be shared between multiple trackers. The shared use case can be useful when similar but different resources are used.
 Allocation and deallocation is performed using a reference count scheme to deal with certain uses cases between RTL and SystemC
-At tracker creation time a print function may be passed to the tracker to format the output. 
-### tracker structure type
-At tracker creation time a data structure must be provided to the template.
+At tracker creation time a print function may be passed to the tracker to format the output.
+
+Example tracker creation 
+```
+std::string cmdidPrt(int cmdid)
+{
+    std::stringstream ss;
+    ss << "cmd:0x" << std::hex << std::setw(2) << std::setfill('0') << cmdid;
+    return(ss.str());
+}
+std::string tagPrt(int tag)
+{
+    std::stringstream ss;
+    ss << "tag:0x" << std::hex << std::setw(2) << std::setfill('0') << tag;
+    return(ss.str());
+}
+
+int example(void)
+{
+    trackerCollection &trackers = trackerCollection::GetInstance();
+    trackers.addTracker("cmd", std::make_shared<tracker<simpleString>> (10, "cmd", "C#", cmdidPrt));
+    trackers.addTracker("tag", std::make_shared<tracker<simpleString>>(10, "tag", "T#", tagPrt));
+    testController &controller = testController::GetInstance();
+}
+
+```
+
+### tracker template structure type
+At tracker creation time a data structure/class must be provided to the template. The only requirement of the provided class is that it has a 
+`std::string prt(void)` method.
 ## Tag Allocation
-Note that in some use cases 
+When the tracked resource is allocated in the system, the tracker must be informed.
 ## Deallocation
+
+
 
 # TrackerCollection
 The trackerCollection is a way to manage trackers within a project and simplify the initialization at the use points, and enable simplify dump on assert or error exit. The trackerCollection is a singleton. The main api's are addTracker and getTracker.
