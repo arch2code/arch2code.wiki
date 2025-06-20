@@ -37,10 +37,22 @@ int example(void)
 
 ### tracker template structure type
 At tracker creation time a data structure/class must be provided to the template. The only requirement of the provided class is that it has a 
-`std::string prt(void)` method.
+`std::string prt(void)` method. `simpleString` is a basic class that provides the needed functionality and is ideal for many use cases. The examples provide some other examples.
 ## Tag Allocation
-When the tracked resource is allocated in the system, the tracker must be informed.
+When the tracked resource is allocated in the system, the tracker must be informed. This can be done in System Verilog and SystemC
+### SystemC Alloc
+This is done using the `void alloc(const int tag, std::shared_ptr<T> element, const int useCount=2)` method.
+### SystemVerilog Alloc
+```systemverilog
+import "DPI-C" function void tracker_alloc(string name, int tag, string trackerString);
+```
 ## Deallocation
+### SystemC Dealloc
+This is done using the `void dealloc(const int tag, const int useCount=2)` method.
+### SystemVerilog Dealloc
+```systemverilog
+import "DPI-C" function void tracker_dealloc(string name, int tag);
+```
 
 
 
