@@ -1,0 +1,1 @@
+Registers are used to allow FW to configure and operate the HW. Register addresses are automatically calculated based on Address map.
