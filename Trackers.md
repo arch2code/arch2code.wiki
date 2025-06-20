@@ -11,7 +11,7 @@ Allocation and deallocation is performed using a reference count scheme to deal 
 At tracker creation time a print function may be passed to the tracker to format the output.
 
 Example tracker creation 
-```
+```c++
 std::string cmdidPrt(int cmdid)
 {
     std::stringstream ss;
