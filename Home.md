@@ -4,16 +4,16 @@ The toolchain is extendible and customizable for specific use cases.
 Out of the box, arch2code supports [Verilator](https://www.veripool.org/verilator/), however, other simulators are supported.
 
 # Arch2Code Pro
-A Licensable closed-source extrension is available that adds additional functionality, such as tape-out ready hardware components, and verification addons such as tandem mode that allow cross verification between model and RTL.
+A Licensable closed-source extension is available that adds additional functionality, such as tape-out ready hardware components, and verification addons such as tandem mode that allow cross verification between model and RTL.
 
 # Install & Test
-
+ 
 ## Install and Run in Docker Container Environment
-### Create / update the local user docker image from the generic `a2c-prod` image, with current user credentials
+1. Create / update the local user docker image from the generic `a2c-prod` image, with current user credentials
 `make -f docker/Makefile dockerImage`
-### Start the docker container from the local user docker image
+1. Start the docker container from the local user docker image
 `make -f docker/Makefile dockerRun`
-### From the running docker container prompt, start the `hello_world` test in `/work` directory
+1. From the running docker container prompt, start the `hello_world` test in `/work` directory
 `make hello_world`
 
 # Examples
