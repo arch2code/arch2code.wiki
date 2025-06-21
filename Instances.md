@@ -1,25 +1,30 @@
 Instances are used to create blocks within the hierarchy. The block definition defines what an instance is, and the instance defines where it is in the hierarchy and with any parameters
+
+## instance: 
+Instance name
+## instanceType:
+What block is this an instance or
+## variant: 
+An Optional key to indicate a variant definition
+## count: 
+An Optional key to indicate number of instances (not fully supported yet)
+## container:
+Identifies which block is the parent of the instance. This is the definition of where in the hierarchy the instance lives
+## addressMap: 
+An Optional key (**True**|False) to define if the instance is included in the address map. If false other address fields are optional and are ignored
+## addressGroup: 
+An Optional key that should match a valid AddressGroups defined in the addressControl file
+## addressMultiples: 
+An Optional key that can be used to use multiple address groups (ie more address space) for a block. If a block contains large memories it might be necessary to consume multiple address group spaces
+## instGroup: 
+An Optional key that should match a valid AddressGroups defined in the addressControl file
+## offset: 
+An Optional key that can override by address generation (not recommended)
+## registerLeafInstance:
+An Optional key (True|**False**) that indicates if this block is a register decoder block.
+
+# Example
+```yaml
 instances:
-  instance: key
-  instanceType:
-    _type: required
-    _validate:
-      section: blocks
-      field: block
-  variant: optional
-  color: optional
-  count: optional(1)
-  container:
-    _type: auto(container)
-    _validate:
-      section: blocks
-      field: block
-      scope: global  # override the normal context search space to global
-  addressMap: auto(addressMap)    #True|False to define if they are included in the address map (defaults to True). If false other address fields are optional and are ignored
-  addressGroup: auto(addressGroup) #this field needs to be one of the valid AddressGroups defined in the addressControl file
-  addressID: auto(addressID) #note that even if specified in instances section, will be overridden
-  addressMultiples: auto(addressMultiples) #optional field to get multiple address groups
-  instGroup: auto(instanceGroup) # this field needs to be one of the valid AddressGroups defined in the addressControl file
-  instID: auto(instanceID)  #note that even if specified in instances section, will be overridden
-  offset: optional(0)  #overridden by address generation
-  registerLeafInstance: auto(registerLeafInstance) #True to define, defaults to False / None if not defined
+  uCPU: {container: top, instanceType: cpu, addressMap: False, instGroup: top}
+```
