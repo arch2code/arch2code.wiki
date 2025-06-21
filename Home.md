@@ -10,10 +10,13 @@ A Licensable closed-source extension is available that adds additional functiona
  
 ## Install and Run in Docker Container Environment
 1. Create / update the local user docker image from the generic `a2c-prod` image, with current user credentials
+
 `make -f docker/Makefile dockerImage`
 1. Start the docker container from the local user docker image
+
 `make -f docker/Makefile dockerRun`
 1. From the running docker container prompt, start the `hello_world` test in `/work` directory
+
 `make hello_world`
 
 # Examples
