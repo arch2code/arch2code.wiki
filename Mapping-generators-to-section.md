@@ -1,0 +1,1 @@
+There is a per generated language mapping file that defines how sections are handled. Typically these are cppConfig.yaml, svConfig.yaml and docConfig.yaml for SystemC, System Verilog, and document sources respectively. These config files are used to link generated sections to the python. 
