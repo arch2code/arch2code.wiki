@@ -43,8 +43,6 @@ architecture hierarchy.
 This is the path to template for file generation, typically this is
 `$a2c/templates/fileGen/fileGen.py`
 
-### topModuleDir: 
-This allows for special case for the top most block as top is special case in the hierarchy define sub directory where top file goes (optional, defaults to top)
 ### fileMap:
 fileMap provides information for how to create all the appropriate implementation files. The fileMap section 
 contains a set of keys, one per file type. The keys correspond to different file types understood by the fileGen 
@@ -95,7 +93,6 @@ project or company requires
 ```yaml
 fileGeneration:
   template: $a2c/templates/fileGen/fileGen.py
-  topModuleDir: top   
   fileMap:
     blockBase: 
       name: "_base" 
