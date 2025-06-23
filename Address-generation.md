@@ -1,1 +1,0 @@
-The arch2code provides the capability to manage all the addresses used in the system. The address generation is defined 

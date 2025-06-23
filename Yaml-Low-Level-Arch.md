@@ -28,7 +28,7 @@ This is the name of the enum
 ### value:
 The value
 
-## Constants Examples 
+## Types Examples 
 ```yaml
 types:
   byteT:
@@ -60,13 +60,13 @@ use structures in there definition.
 Structure definitions are a list of member names followed by a definition of the type and description. 
 If there is no type definition and it matches a named variable that it used. For every item either
 the item should have a `varType:`, `subStruct`, or correspond to a predefined variable
-## varType
+## varType:
 The `varType:` key is used to specify a predefined type. 
 ## subStruct
 `subStruct:` references a previously defined structure. 
-## arraySize
+## arraySize:
 An optional key `arraySize:` defines an array, and the value can be a number or a predefined constant.
-## Generator key
+## Generator:
 There are some additional optional keys that may be specified in the variable definition. `generator:` allows passing of parameters to the template files.
 ### Tracker
 `generator: tracker(xxx)` allows the automatic linkage of a field in the structure to the `xxx` tracker object. This allow the logging of additional context information in an interface. See tracker. For this automated usage the variable that identifies the tracker value internal to the structure must be identified to the system.
@@ -89,7 +89,7 @@ structures:
 Interfaces define the protocol and data structure used to communicate between instances. 
 A list of structures is used to define the data used in the interface protocols
 
-## Interface Protocols
+## interfaceType:
 There are several interface types supported. The complete list can be found in the `schema.yaml`
 The interface type is defined using the `interfaceType:` key  
 ### Control interface protocols

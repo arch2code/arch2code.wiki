@@ -22,7 +22,7 @@ registers:
 The SystemC model will instantiate a hwRegister object (see [hwRegister.h](https://github.com/arch2code/arch2code/blob/main/common/systemc/hwRegister.h))
 Inside the model, the hw register value should be accessed directly, eg myReg.m_val. The register access for FW is handled automatically
 ## External Registers
-An sc_event may be attached to the register to capture external writes to the register - eg FW writes. eg
+The registerEvent(* sc_event) method can be used to attach a sc_event to the register to capture external writes to the register - eg FW writes. eg
 ```c++
 void test(void)
 {
@@ -89,21 +89,21 @@ public:
 }
 ```
  
-## Untimed backdoor access
+### Untimed backdoor access
 The bracket operators are available to directly access the memory. These are available for debug and logging purposes and should not be used for real model access
-## read
+### read()
 Non-locking access to memory
-## write
+### write()
 Non-locking access to memory
-## readRMW
+### readRMW()
 Perform read obtaining a row lock
-## writeRMW
+### writeRMW()
 Perform write releasing row lock
-## releaseRMW
+### releaseRMW()
 Release row lock without write
-## writeNoDelay
+### writeNoDelay()
 For datapath memories without any delay
-## lock
+### lock()
 Obtain a row lock
-## configureSynch
+### configureSynch()
 configureSynch sets up the memory for locking access. A print function maybe setup to provide pretty output for the row access. This allows printing of the row being access with more meaningful information instead of just a row number.
