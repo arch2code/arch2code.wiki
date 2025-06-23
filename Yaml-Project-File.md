@@ -24,6 +24,17 @@ dirs:
   base: $root/includes  
   model: $root/model
 ```
+## Template configuration
+There is a per generated language mapping file that defines how sections->generator templates are handled. These config files are used to link generated sections to the python. 
+The set of template configuration files are optional. These should only be used if you need to
+override the default settings. The main reason to override is if you
+have added your own custom template files
+### docConfig:
+Optional key to specify the document template config. Default value is `$a2c/pro/config/docConfig.yaml`
+### cppConfig: 
+Optional key to specify the SystemC template config. Default value is `$a2c/pro/config/cppConfig.yaml`
+### svConfig:
+Optional key to specify the System Verilog template config. Default value is `$a2c/pro/config/svConfig.yaml`
 
 ## fileGeneration:
 The fileGeneration section provides information about project directory structure to simplify the maintenance of the project. This allows generation of files for new blocks. Note that directory structure will mirror 
@@ -89,7 +100,7 @@ fileGeneration:
     blockBase: 
       name: "_base" 
       ext: {hdr: "h"} 
-      cond: {hasMdl: true} 
+      cond: {hasMdl: true} #if the block has the attribute hasMdl: true then generate the block
       mode: block 
       basePath: base 
       desc: "Module Base class header file"
@@ -103,7 +114,7 @@ fileGeneration:
     include: 
       name : "Includes"
       ext: {hdr: "h", src: "cpp"}
-      cond: {smartInclude: true}
+      cond: {smartInclude: true} # only add includes based on dependency
       mode: context
       basePath: model
       desc: "yaml based include file"
@@ -112,4 +123,4 @@ fileGeneration:
 
 ```
 # Address generation
-The arch2code provides the capability to manage all the addresses used in the system. The address generation is defined 
+The arch2code provides the capability to manage all the addresses used in the system. The address generation is defined by the addressControl file specified in the project file 
