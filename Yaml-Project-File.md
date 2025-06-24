@@ -210,19 +210,38 @@ name of the block that performs the decode
 ### primaryDecode:
 Optional key to specify whether this is the top most decode block - effects interface generation
 
-```yaml
+## InstanceGroups:
+Instance groups is a method to create an enum in the design that enumerates all the instances.
+A nested set of keys names all the instance groups. This name can be specificed as `instGroup:` in
+the `instances:` table
+### varType:
+The enum is created as a type using this name
+### enumPrefix: 
+A prefix for the created enum is specified using this key
 
-# a var and enum is automatically generated for each address group eg
-# var:  address_group_top_id
-# enum: ADDRESS_GROUP_TOP_IP1=0x0, ADDRESS_GROUP_TOP_IP2=0x1, ADDRESS_GROUP_TOP_IP2=0x2
-#
-# instances definition have a couple of fields to allow control.
-#  AddressMap: True|False to define if they are included in the address map (defaults to True)
-#  AddressGroup: this field needs to be one of the valid AddressGroups defined in the addressControl file
-#  AddressID: this is the same as the value in the address group enum above
-#  AddressMultiples: this is used to get multiple address increments, if omitted, assumed to be 1
-# the schema is used to indicate which fields are used for what
- 
+## AddressObjects:
+The addressObject key allows the specification for how addresses are calculated in the block
+Note that currently only two keys are supported `memories:` and `registers`
+The order is important as it dictates what objects are allocated space first. For packing and decoding 
+efficiency it is recommended memories first then registers
+### alignment: 
+Alignment is used to manage how addresses are generated. This key can be set to a number. eg Registers are typically aligned to 4 or 8 bytes. If not a number then object size is used to derive alignment
+### sizeRoundUpPowerOf2:
+Optional key which defaults to False. If set to True, determines whether the object size is rounded up to the next power of 2
+### sortDescending:
+Optional key which defaults to False. If set to True then objects are sorted into decending size before 
+allocation of space/addresses. The default will present the objects in yaml specification order.
+Note there is no option to sort in ascending order currently
+
+For maximum efficency of decode logic for memories it is recommended to use: 
+```yaml
+    alignment: memsize    #not a number
+    sizeRoundUpPowerOf2: True
+    sortDescending: True  
+``` 
+
+## AddressGroup example
+```yaml
 AddressGroups:
   top:
     addressIncrement: 0x01000000
@@ -253,20 +272,7 @@ AddressGroups:
     varTypeContext: ip3/ip3.yaml  # which file context should be used for generated type
     enumPrefix: ADDR_ID_IP3_
     decoderInstance: uAPBDecodeIP3
- 
- 
-# instanceId's are simlar to addressID, with the exception that address space is not tied to them
-# typical use cases might include error reporting to FW where an id is needed to be assigned
-# a var and enum is automatically generated for each address group eg
-# var:  instance_group_top_id
-# enum: INSTANCE_GROUP_TOP_IP1=0x0, INSTANCE_GROUP_TOP_IP2=0x1, INSTANCE_GROUP_TOP_IP2=0x2
-#
-# instances definition have a couple of fields to allow control.
-#  InstanceGroup: this field needs to be one of the valid InstanceGroups defined in the addressControl file
-#  InstanceID: this is the same as the value in the address group enum above
- 
-# in the example below all instances will have a unique id across entire design
- 
+  
 InstanceGroups:
   all:
     varType: inst_allInstances
