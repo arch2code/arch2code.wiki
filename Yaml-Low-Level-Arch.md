@@ -91,29 +91,29 @@ A list of structures is used to define the data used in the interface protocols
 
 ## interfaceType:
 There are several interface types supported. The complete list can be found in the `schema.yaml`
-The interface type is defined using the `interfaceType:` key  
+The interface type is defined using the `interfaceType:` key. For a given interface type, data structures need to be defined for the different protocol pieces 
 ### Control interface protocols
 The four basic control interfaces are defined based on the direction of data transfer. 
 These interfaces are blocking, requiring a request and response,  even if there is no data transfer. 
 
-| Interface     | Data out | Data in  |
-| ------------- | -------- | -------- |
-| push_ack      | Yes      | No       |
-| req_ack       | Yes      | Yes      |
-| pop_ack       | No       | Yes      |
-| notify_ack    | No       | No       |
+| Interface     | Data out | Data in  | structureTypes |
+| ------------- | -------- | -------- | ----- |
+| push_ack      | Yes      | No       | data_t |
+| req_ack       | Yes      | Yes      | out: data_t <br> in: rdata_t |
+| pop_ack       | No       | Yes      | rdata_t |
+| notify_ack    | No       | No       | N/A |
 
 For the control interface protocols, The handshake takes a clock cycle.
 
 ### Other interface protocols
 
-| Interface | Description      |
-| --------- | ---------------- |
-| rdy_vld   | Data transfer. Data can be transferred every clock cycle |
-| apb       | Standard APB interface, for register access etc |
-| axi_read  | Standard AXI4 read |
-| axi_write | Standard AXI4 write |
-| status    | For non-transactional data |
+| Interface | Description      | structureTypes |
+| --------- | ---------------- | ----- |
+| rdy_vld   | Data transfer. Data can be transferred every clock cycle | data_t |
+| apb       | Standard APB interface, for register access etc | data: data_t<br>addr: addr_t |
+| axi_read  | Standard AXI4 read | data: data_t<br>addr: addr_t |
+| axi_write | Standard AXI4 write | data: data_t<br>addr: addr_t<br>strobe: strb_t |
+| status    | For non-transactional data | data_t |
 
 ## structures:
 The structures key contains a list of the various structures used in the interface

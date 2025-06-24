@@ -118,3 +118,33 @@ The block that is the container of the instance where the higher level interface
 Which instance is the remapping going to
 ## instancePort: 
 An optional key to allow definition of the port in the instance
+
+# Connection / ConnectionMap Example
+
+Here's a visual representation of a simple `connections:` with a `connectionMap:`
+More examples can be found in the examples directory
+```yaml
+connections:
+  - {interface: test, src: u_ip1, dst: u_ip2} # basic connection between 2 instances
+connectionMaps:
+  # hierarchical connection from block ip2 to instance u_blockA
+  - {interface: test, block: ip2, direction: dst, instance: u_blockA }
+```
+
+```mermaid
+graph LR
+    subgraph top["u_top"]
+        direction LR
+        subgraph ip1["u_ip1"]
+            direction TB
+            ip1_content[" "]
+            style ip1_content fill:transparent,stroke:transparent
+        end
+        
+        subgraph ip2["u_ip2"]
+            blockA["u_blockA"]
+        end
+    end
+    
+    ip1 -->|connection<br>test| blockA
+```
