@@ -123,29 +123,24 @@ An optional key to allow definition of the port in the instance
 
 Here's a visual representation of a simple `connections:` with a `connectionMap:`
 More examples can be found in the examples directory
-```yaml
-connections:
-  - {interface: test, src: u_ip1, dst: u_ip2} # basic connection between 2 instances
-connectionMaps:
-  # hierarchical connection from block ip2 to instance u_blockA
-  - {interface: test, block: ip2, direction: dst, instance: u_blockA }
-```
 
-```mermaid
-graph LR
-    subgraph top["u_top"]
-        direction LR
-        subgraph ip1["u_ip1"]
-            direction TB
-            ip1_content[" "]
-            style ip1_content fill:transparent,stroke:transparent
-        end
-        
-        subgraph ip2["u_ip2"]
-            blockA["u_blockA"]
-        end
-    end
-    
-    ip1 -->|connection<br>test| blockA
+```yaml
+blocks:
+  top:   {...}
+  adam:  {...}
+  bob:   {...}
+  colin: {...}
+
+instances:
+  u_top:   {container: top,   instanceType: top}
+  u_adam:  {container: top,   instanceType: adam }
+  u_bob:   {container: top,   instanceType: bob  }
+  u_colin: {container: colin, instanceType: colin}
+
+connections:
+  - {interface: xxx, src: u_bob, dst: u_adam}
+
+connectionMaps:
+  - {interface: xxx, block: adam, direction: dst, instance: u_colin} 
 ```
 ![Connection2](images/a2c_connection.png)
