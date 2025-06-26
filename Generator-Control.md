@@ -44,8 +44,6 @@ Controls what section of a given template should be used for generation
 For multi target project do not put external blocks in comment. This is used to prevent 
 source or destination comments (useful for tool tips) from changing when you 
 compile different projects
-## --handler
-This defaults to generic, which should be fine for most use cases. Gernerally this should not be used.
 
 ## --fileMapKey
 This is used to control the generation of includes/modules. It must match project file fileMap key plus _ and ext.
