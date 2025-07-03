@@ -8,8 +8,6 @@ There may be multiple instances of a block. As a good architectural rule it is r
 as a hierarchical block containing just instances of other blocks - ie a container block, or it be considered a design block.
 ## block:
 Name of block and class definition
-## blockGroup: 
-This field is used for address generation to indicate the group the block belongs to
 ## hasVl:
 Optional key (true|**false**). Used to determine if a System Verilog wrapper should be generated with the arch2code --newModule operation
 ## hasTb: 
@@ -46,8 +44,6 @@ An Optional key that should match a valid AddressGroups defined in the addressCo
 ## addressMultiples: 
 An Optional key that can be used to use multiple address groups (ie more address space) for a block. 
 If a block contains large memories it might be necessary to consume multiple address group spaces
-## instGroup: 
-An Optional key that should match a valid AddressGroups defined in the addressControl file
 ## offset: 
 An Optional key that can override by address generation (not recommended)
 ## registerLeafInstance:
@@ -55,7 +51,7 @@ An Optional key (True|**False**) that indicates if this block is a register deco
 ## Instance Example
 ```yaml
 instances:
-  uCPU: {container: top, instanceType: cpu, addressMap: False, instGroup: top}
+  uCPU: {container: top, instanceType: cpu, addressMap: False}
 ```
 # Connections
 Connections are how different instances in a design communicate. Connection are based on interface definitions 
@@ -93,9 +89,9 @@ two instances a mapping of that connection to a lower level in the hierarchy can
 eg
 ```yaml
 instances:
-  uCPU:         {container: top,        instanceType: cpu,        addressMap: False,  instGroup: top}
-  uSomeRapper:  {container: top,        instanceType: someRapper, addressMap: False,  instGroup: top}
-  uAPBDecode:   {container: someRapper, instanceType: apbDecode,  addressMap: False,  instGroup: top}
+  uCPU:         {container: top,        instanceType: cpu,        addressMap: False}
+  uSomeRapper:  {container: top,        instanceType: someRapper, addressMap: False}
+  uAPBDecode:   {container: someRapper, instanceType: apbDecode,  addressMap: False}
 
 connections:
   - {interface: apbReg, src: uCPU, dst: uSomeRapper}

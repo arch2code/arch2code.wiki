@@ -1,23 +1,28 @@
 # Overview
-The yaml project file is the top level definition of the project. It references the data schema as well as other configuration information for the project. The project file can be included in higher level project files. In this case, only the `projectFiles:` key is parsed
+The yaml project file is the top level definition of the project. 
+It references the data schema as well as other configuration information for the project. 
+The project file can be included in higher level project files. In this case, only the `projectFiles:` key is parsed
 
 
 ## projectName: 
 The project name is used in multiple places in the project
 
 ## projectFiles:
-The projectFiles are a list of the regular yaml files that are parsed to generate the database. Note that lower level yaml files can add attitional yaml files to be parsed
+The projectFiles are a list of the regular yaml files that are parsed to generate the database. 
+Note that lower level yaml files can add attitional yaml files to be parsed
 relative path names are resolved based on location of project file (this includes sub projects)
 
 ## addressControl: 
-The addressControl file contains all the information to resolve all the addresses 
+The addressControl file contains all the information to resolve all the addresses. 
+This field is optional if you do not have any register access
 
 ## topInstance: 
 This key indicates the top level block of the design
 
 ## dirs: 
 This is list of locations that can be referenced as base path in fileMap section. The only required key is root.
-An additional key a2c is automatically created and is the path to the arch2code directory structure. A path can be started with `$<key>` to perform path substitution
+An additional key a2c is automatically created and is the path to the arch2code directory structure. 
+A path can be started with `$<key>` to perform path substitution
 ```yaml
 dirs:
   root: ../..    # project root directory relative to project file - required  
@@ -25,7 +30,8 @@ dirs:
   model: $root/model
 ```
 ## Template configuration
-There is a per generated language mapping file that defines how sections->generator templates are handled. These config files are used to link generated sections to the python. 
+There is a per generated language mapping file that defines how sections->generator templates are handled. 
+These config files are used to link generated sections to the python. 
 The set of template configuration files are optional. These should only be used if you need to
 override the default settings. The main reason to override is if you
 have added your own custom template files
@@ -37,7 +43,8 @@ Optional key to specify the SystemC template config. Default value is `$a2c/pro/
 Optional key to specify the System Verilog template config. Default value is `$a2c/pro/config/svConfig.yaml`
 
 ## fileGeneration:
-The fileGeneration section provides information about project directory structure to simplify the maintenance of the project. This allows generation of files for new blocks. Note that directory structure will mirror 
+The fileGeneration section provides information about project directory structure to simplify the maintenance of the project. 
+This allows generation of files for new blocks. Note that directory structure will mirror 
 architecture hierarchy.
 ### template: 
 This is the path to template for file generation, typically this is
@@ -119,6 +126,18 @@ fileGeneration:
   fileCopyrightStatement: "copyright the arch2code project contributors, see https://github.com/arch2code/arch2code/src/main/LICENSE"
 
 ```
+## postProcess:
+These are scripts that are run after processing all the yaml input files and are used to programatically add
+additional records, or perform other post generation operations. There are two 
+postProcess scripts provided
+```yaml
+postProcess:
+  - $root/builder/base/examples/common/postParseRegister.py
+  - $root/builder/base/examples/common/postParseChecks.py
+```
+### postParseRegister.py
+This script will add any additional register plumbing based on blocks that need register access
+
 # Address generation
 The arch2code provides the capability to manage all the addresses used in the system. The address generation is defined by the addressControl file specified in the project file 
 
@@ -210,15 +229,6 @@ name of the block that performs the decode
 ### primaryDecode:
 Optional key to specify whether this is the top most decode block - effects interface generation
 
-## InstanceGroups:
-Instance groups is a method to create an enum in the design that enumerates all the instances.
-A nested set of keys names all the instance groups. This name can be specificed as `instGroup:` in
-the `instances:` table
-### varType:
-The enum is created as a type using this name
-### enumPrefix: 
-A prefix for the created enum is specified using this key
-
 ## AddressObjects:
 The addressObject key allows the specification for how addresses are calculated in the block
 Note that currently only two keys are supported `memories:` and `registers`
@@ -273,11 +283,6 @@ AddressGroups:
     enumPrefix: ADDR_ID_IP3_
     decoderInstance: uAPBDecodeIP3
   
-InstanceGroups:
-  all:
-    varType: inst_allInstances
-    enumPrefix: INST_ALL_INSTANCES
-
 AddressObjects:
   memories: # note order is important as it controls address generation. Memories first as they are typically bigger and have alignment restrictions
     alignment: memsize    #options are memsize or number of bytes memsize means always aligned to memory size ie internally can decode the lower bits directly
