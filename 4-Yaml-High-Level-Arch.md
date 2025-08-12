@@ -39,9 +39,6 @@ An Optional key to indicate a variant definition
 An Optional key to indicate number of instances (not fully supported yet)
 ## container:
 Identifies which block is the parent of the instance. This is the definition of where in the hierarchy the instance lives
-## addressMap: 
-An Optional key (**True**|False) to define if the instance is included in the address map. 
-If false other address fields are optional and are ignored
 ## addressGroup: 
 An Optional key that should match a valid AddressGroups defined in the addressControl file
 ## addressMultiples: 
