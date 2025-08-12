@@ -16,6 +16,9 @@ Optional key (true|**false**). Used to determine if a standalone test bench shou
 Optional key (**true**|false). Used to determine if a model definition file should be generated
 ## hasRtl: optional(true)
 Optional key (**true**|false). Used to determine if a System Verilog file should be generated with the arch2code --newModule operation
+## isRegHandler:
+An Optional key (True|**False**) that indicates if this block is a register decoder block. A block with this key can automatically generate all the 
+address decode logic. Any registers that are defined in the container are mapped to this block. 
 ## params:
 Parameters are used to define parameters that a block can be instantiated with (see parameters)
 ## connections
@@ -46,8 +49,6 @@ An Optional key that can be used to use multiple address groups (ie more address
 If a block contains large memories it might be necessary to consume multiple address group spaces
 ## offset: 
 An Optional key that can override by address generation (not recommended)
-## registerLeafInstance:
-An Optional key (True|**False**) that indicates if this block is a register decoder block.
 ## Instance Example
 ```yaml
 instances:
