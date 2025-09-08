@@ -73,7 +73,7 @@ Instance name that will be on the receiver end of an interface and will be the r
 ## dstport:
 An optional key, similar to srcport: that can force the naming of the port to allow it to be different each end. 
 Typical use case is where a common block is instanced multiple times to drive an interface, where the other end will arbitrate the interface. 
-The precedence of the port name is `srcport` if defined, then `name` if defined, and `interface` if not.
+The precedence of the port name is `dstport` if defined, then `name` if defined, and `interface` if not.
 ## interfaceName:
 An optional key to force the interface instance name for HW case. This is to allows the array case to instead use names for the array instances
 ## maxTransferSize: 
