@@ -167,5 +167,5 @@ connections:
 connectionMaps:
   - {interface: xxx, block: adam, direction: dst, port: eric, instance: u_colin, instancePort: fred} 
 ```
-<img width="693" height="306" alt="a2c connection2" src="https://github.com/user-attachments/assets/c78c0d7b-4546-47a4-bdb0-68f833c6a876" />
+<img alt="a2c connection2" src="https://github.com/user-attachments/assets/c78c0d7b-4546-47a4-bdb0-68f833c6a876" />
 
