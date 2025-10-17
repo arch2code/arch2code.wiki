@@ -75,7 +75,10 @@ An optional key, similar to srcport: that can force the naming of the port to al
 Typical use case is where a common block is instanced multiple times to drive an interface, where the other end will arbitrate the interface. 
 The precedence of the port name is `dstport` if defined, then `name` if defined, and `interface` if not.
 ## interfaceName:
-An optional key to force the interface instance name for HW case. This is to allows the array case to instead use names for the array instances
+An optional key to force the interface instance name for HW case or channel name for SystemC. 
+This is to allows the array case to instead use names for the array instances.
+The precedence of the interface instance or channel name is `interfaceName` if defined, then `srcport` if defined, 
+then `name` if defined, and `interface` if not.
 ## maxTransferSize: 
 An optional key for multiCycle operation, overrides the interface maxTransferSize definition
 ## tracker:
@@ -115,7 +118,7 @@ Which instance is the remapping going to
 ## instancePort: 
 An optional key to allow definition of the port in the instance
 
-# Connection / ConnectionMap Example
+# Connection / ConnectionMap Example 1
 
 Here's a visual representation of a simple `connections:` with a `connectionMap:`
 More examples can be found in the examples directory
@@ -140,3 +143,29 @@ connectionMaps:
   - {interface: xxx, block: adam, direction: dst, instance: u_colin} 
 ```
 ![Connection2](images/a2c_connection.png)
+
+# Connection / ConnectionMap Example 1
+
+Here's a visual representation of a more complex `connections:` with a `connectionMap:`
+
+```yaml
+blocks:
+  top:   {...}
+  adam:  {...}
+  bob:   {...}
+  colin: {...}
+
+instances:
+  u_top:   {container: top,   instanceType: top}
+  u_adam:  {container: top,   instanceType: adam }
+  u_bob:   {container: top,   instanceType: bob  }
+  u_colin: {container: colin, instanceType: colin}
+
+connections:
+  - {interface: xxx, src: u_bob, srcport: dave, dst: u_adam, dstport: eric}
+
+connectionMaps:
+  - {interface: xxx, block: adam, direction: dst, port: eric, instance: u_colin, instancePort: fred} 
+```
+<img width="693" height="306" alt="a2c connection2" src="https://github.com/user-attachments/assets/c78c0d7b-4546-47a4-bdb0-68f833c6a876" />
+
