@@ -144,9 +144,10 @@ connectionMaps:
 ```
 ![Connection2](images/a2c_connection.png)
 
-# Connection / ConnectionMap Example 1
+# Connection / ConnectionMap Example with named ports
 
 Here's a visual representation of a more complex `connections:` with a `connectionMap:`
+Note that the port definition in `connectionMap` must match the connection port specification
 
 ```yaml
 blocks:
