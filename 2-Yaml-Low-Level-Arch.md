@@ -7,6 +7,8 @@ Constants are either discrete values themselves or calculated from other constan
 the `value:` key is used. For values calculated from other constants the `eval:` key is used. To reference 
 another defined constant, the name is prefixed by **$**. The eval statement will accept any valid Python statement.
 
+Note that enum values can also be referenced in this manner
+
 ## Constants Examples
 ```yaml
 constants:
@@ -14,9 +16,13 @@ constants:
   BYTE_LOG2: {eval: "($BYTE_MAX).bit_length()", desc: "Example Number bits in a byte"}
   WORD_LOG2: {eval: "((2^16)-1).bit_length()", desc: "Example word size"}
 ```
-# Types
+# Types / enums
 Types are used in all the platforms as a building block for data structures. Types are defined to 
-have a fixed bit width. Types are also used to create enums. 
+have a fixed bit width. Types are also used to create enums.
+There can be two types sections - one called `types:` and one called `enums:`
+There is no functional difference, this is just to allow specifying some types before the `constants:` section
+and some after in case there are any dependencies
+
 ## width:
 The `width:` field defines the number 
 of bits and can either be a number or a predefined constant.
