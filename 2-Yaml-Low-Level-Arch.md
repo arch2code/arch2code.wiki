@@ -6,6 +6,7 @@ Constants are needed for all platforms, as well as architectural definitions wit
 Constants are either discrete values themselves or calculated from other constants. For discrete values, 
 the `value:` key is used. For values calculated from other constants the `eval:` key is used. To reference 
 another defined constant, the name is prefixed by **$**. The eval statement will accept any valid Python statement.
+Note that `/` will create floating point numbers causing problems - use `//` integer divide if needed.
 
 Note that enum values can also be referenced in this manner
 
