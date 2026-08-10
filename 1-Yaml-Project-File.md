@@ -1,297 +1,554 @@
 # Overview
-The yaml project file is the top level definition of the project. 
-It references the data schema as well as other configuration information for the project. 
-The project file can be included in higher level project files. In this case, only the `projectFiles:` key is parsed
 
+The YAML project file is the top level definition of the project.
+It references the data schema as well as other configuration information for the project.
 
-## projectName: 
-The project name is used in multiple places in the project
+A project file may be referenced from a higher level project file. In release 2.0 this is the
+mechanism used for IP reuse and project composition, and the referenced project retains ownership
+of the artifacts it declares. See [IP Reuse and Project Composition](7-IP-Reuse-And-Project-Composition).
 
-## projectFiles:
-The projectFiles are a list of the regular yaml files that are parsed to generate the database. 
-Note that lower level yaml files can add attitional yaml files to be parsed
-relative path names are resolved based on location of project file (this includes sub projects)
+Comprehensive defaults are supplied by the base configuration at `$a2c/config/project.yaml`.
+Most projects declare only the keys that differ from those defaults. In particular, do **not** copy the
+whole `dirs:`, `fileMap:`, or `templates:` sections into a project file: under `dirs:` it is recommended
+that only `root` is supplied, and the remaining segments, template mappings, and file map entries are
+inherited.
 
-## addressControl: 
-The addressControl file contains all the information to resolve all the addresses. 
-This field is optional if you do not have any register access
+# yamlFormat:
 
-## topInstance: 
-This key indicates the top level block of the design
+**Required.** Marks the project as using the current YAML authoring format.
 
-## dirs: 
-This is list of locations that can be referenced as base path in fileMap section. The only required key is root.
-An additional key a2c is automatically created and is the path to the arch2code directory structure. 
-A path can be started with `$<key>` to perform path substitution
+```yaml
+yamlFormat: 2
+```
+
+The generator applies a hard-stop gate before any YAML is parsed. A project without this key, or
+with a different value, aborts with a remediation message directing the user to `make migrate`.
+See [Migrating to 2.0](10-Migrating-To-2.0).
+
+# projectName:
+
+The project name is used in multiple places in the project. Under project composition it is also the
+ownership token: every context (YAML file) is owned by exactly one project name, and generation of a
+context's artifacts is performed only by its owning project.
+
+# projectFiles:
+
+A list of the YAML files that are parsed to build the database. An entry may be:
+
+- a regular architecture YAML file;
+- a regular architecture YAML file that itself carries a `projectFiles:` section;
+- another project file, which composes that project as a child project.
+
+Lower level YAML files may add additional files through their own `include:` sections.
+Relative path names are resolved based on the location of the project file, including sub projects.
+When a child project file is referenced, its top level controls other than `projectFiles:` are ignored
+by the parent.
+
+```yaml
+projectFiles:
+    - ../../common/prj/yaml/commonProject.yaml   # child project: shared types and CPU master
+    - ../../ip/prj/yaml/ipProject.yaml           # child project: reusable IP
+    - ../../yaml/simple_ip.yaml                  # this project's own top design file
+```
+
+# projectOverrides:
+
+Optional. Selects the canonical provider for a project name when a composition can reach the same
+project name by more than one path, for example through a vendored copy or a symlink. The highest
+ancestor that declares the override wins, so every reference to that project name in the composition
+resolves to one provider and its contexts are not duplicated.
+
+```yaml
+projectOverrides:
+    ip: ../../ip/prj/yaml/ipProject.yaml
+    common: ../../common/prj/yaml/commonProject.yaml
+```
+
+# topInstance:
+
+This key indicates the top level block of the design.
+
+# dbSchema:
+
+Optional. Path to the schema file. The default is `$a2c/config/schema.yaml`. A project should
+override this only when it genuinely extends the schema.
+
+# systemFiles:
+
+Supplied by the base configuration. This is the list of system-level interface definition files that
+are loaded automatically in every project and are processed first into the `_a2csystem` context.
+The base configuration lists the interface definitions under `$a2c/interfaces/`. Projects do not
+normally declare this key.
+
+# dirs:
+
+This is the list of locations that can be referenced as `basePath` in the `fileMap` section.
+
+> **Recommended: declare `root` only.** Every other segment is supplied by the Arch2code defaults in
+> `$a2c/config/project.yaml` and is merged in per key, so a project that adopts the standard layout needs
+> nothing else. Declare an individual segment only where that project genuinely places those artifacts
+> elsewhere; do not copy the default block in order to restate the defaults.
+
 ```yaml
 dirs:
-  root: ../..    # project root directory relative to project file - required  
-  base: $root/includes  
-  model: $root/model
+  root: ../..    # project root directory relative to project file - the only required key
 ```
-## Template configuration
-There is a per generated language mapping file that defines how sections->generator templates are handled. 
-These config files are used to link generated sections to the python. 
-The set of template configuration files are optional. These should only be used if you need to
-override the default settings. The main reason to override is if you
-have added your own custom template files
-### docConfig:
-Optional key to specify the document template config. Default value is `$a2c/pro/config/docConfig.yaml`
-### cppConfig: 
-Optional key to specify the SystemC template config. Default value is `$a2c/pro/config/cppConfig.yaml`
-### svConfig:
-Optional key to specify the System Verilog template config. Default value is `$a2c/pro/config/svConfig.yaml`
 
-## fileGeneration:
-The fileGeneration section provides information about project directory structure to simplify the maintenance of the project. 
-This allows generation of files for new blocks. Note that directory structure will mirror 
-architecture hierarchy.
-### template: 
-This is the path to template for file generation, typically this is
-`$a2c/templates/fileGen/fileGen.py`
+`root` is required because it is the anchor for every other segment and is resolved relative to the
+location of the project file. An additional key `a2c` is created automatically and is the path to the
+Arch2code directory structure. A path may start with `$<key>` to perform path substitution.
 
-### fileMap:
-fileMap provides information for how to create all the appropriate implementation files. The fileMap section 
-contains a set of keys, one per file type. The keys correspond to different file types understood by the fileGen 
-process. Valid keys are as follows
-| key | Ext | Mode | Description   |
-| ------ | -- | -- | ------------- |
-| blockBase  | hdr,src   | block | C++ interface base classes for a block | 
-| block      | hdr,src   | block | C++ block implementation shell | 
-| rtlModule  | sv        | block | RTL block implementation shell | 
-| vlSvWrap   | sv,hdr    | block | Verilator wrapper | 
-| vlSvWrap   | svVariant | block | Verilator varient wrapper | 
-| tandem     | hdr,src   | block | a2cPro Tandem wrappers | 
-| tbConfig   | src       | block | C++ standalone testbench configuration | 
-| testBench  | hdr,src   | block | C++ testbench implementation shell | 
-| tbExternal | hdr,src   | block | C++ testbench interface wrappers | 
-| include    | hdr,src   | context | C++ include files | 
-| includeFW  | hdr,src   | context |  C++ Firmware include files | 
-| package    | sv        | context | RTL include files | 
+The inherited defaults are as follows. This block is shown for reference, to explain where generated
+artifacts are placed; it is not a block to copy into a project file.
 
-Each key contains a list of parameters that drive the
-file generation. File names generated `[basePath]\[objectPath]\[objectName][name].[ext]`
-#### mode:
-Generation has 2 modes, `block` and `context`.
+```yaml
+# supplied by $a2c/config/project.yaml - inherited, not authored
+  base: $root/base             # block base classes
+  registrar: $root/registrar   # per-assembler block-registration trampolines and selected configs
+  model: $root/model           # SystemC model implementation
+  rtl: $root/rtl               # RTL implementation
+  vl_wrap: $root/verif/vl_wrap # Verilator wrapper files
+  tb: $root/tb                 # testbench definition files
+  fwInc: $root/fw/include      # firmware include files
+```
 
-Block mode creates a file per design block. The design block name becomes the `objectName` part of the filename.
-The `objectPath` reflects the block heirarchy
-In block mode the `cond:` depend on the block definition.
+Overriding one segment leaves the others inherited, because the merge is per key:
 
-Context mode creates a file per yaml file. The yaml file name becomes the `objectName` part of the filename.
-The `objectPath` reflects the yaml heirarchy
-In context mode the `cond:` field depend on yaml file data.
-Context mode is typically used for includes/packages
+```yaml
+dirs:
+  root: ../..
+  rtl: $root/hdl   # this project keeps its RTL in hdl/; every other segment stays at its default
+```
 
-#### name:
-This is part of the file after the object name.
+The `registrar` segment is new in 2.0. It holds the per-assembler registration translation units that
+allow a parameterizable block to be instantiated by more than one assembling block or project.
 
-#### basePath:
-This is the path to the file based on the `dirs:` section
+Under the hierarchical layout, these `dirs` entries remain the compatibility surface, while the
+node-relative segments actually created beside each block come from `fileGeneration.hierarchicalDirs`,
+which is likewise inherited. See [layout:](#layout) below.
 
-#### ext:
-This contains a set of keys appropriate for the various file extensions generated as per table above
+# templates:
 
-#### fileCopyrightStatement:
-This is a copyright statement that is added to all generated files. This should conform to whatever your 
-project or company requires
+A single unified map from template key to template implementation. This replaces the separate
+`cppConfig.yaml`, `svConfig.yaml`, and `docConfig.yaml` files, which have been deleted. Projects that
+copied those files must remove them.
 
-### fileMap Example
+The complete default map is supplied by `$a2c/config/project.yaml`. A project declares only the
+entries it overrides.
+
+```yaml
+templates:
+  # override one SystemC template with a project-local implementation
+  testbench: templates/systemc/testbench_custom.py
+```
+
+The mapping is expanded and validated once, during database creation, and is then persisted in the
+database as the `TEMPLATES` configuration blob. Generators load that saved mapping; they never
+re-merge project YAML or search alternate template directories. A missing mapping is a configuration
+error, not a condition for a generator fallback.
+
+# fileGeneration:
+
+The `fileGeneration` section provides information about the project directory structure to simplify
+maintenance of the project, and drives the creation of files for new blocks.
+
+## template:
+
+Path to the file generation template, normally `$a2c/templates/fileGen/fileGen.py`.
+
+## layout:
+
+`layout:` chooses which axis comes first in the generated directory tree. Every project has two axes:
+
+- the **functional** axis — what kind of artifact it is: `model`, `rtl`, `base`, `tb`, and so on;
+- the **decomposition** axis — where the block sits in the design: `ip`, `common/cpu`, and so on.
+
+| Value | Axis order | Path shape | Use for |
+| --- | --- | --- | --- |
+| `functional` | functional axis first | `$root/<segment>/<decomposition>/file` | The default, and the release 1.x behaviour. Single-project designs |
+| `hierarchical` | decomposition axis first | `$root/<decomposition>/<segment>/file` | Reusable IP and multi-project compositions, where each node must be self-contained |
+
+The setting is per project file, so a child project may use a different layout from its parent.
+
+### functional layout
+
+Each functional segment is a top-level directory, and the decomposition path appears beneath it.
+
+```
+myProject/
+├── arch/
+│   └── yaml/                        <-- authored YAML
+│       ├── project.yaml
+│       ├── top.yaml
+│       └── b/
+│           └── blockB.yaml
+├── base/                            <-- one segment, all blocks
+│   ├── topBase.cppm
+│   └── b/
+│       └── blockBBase.cppm
+├── model/
+│   ├── top.cppm
+│   └── b/
+│       └── blockB.cppm
+└── rtl/
+    ├── top.sv
+    └── b/
+        └── blockB.sv
+```
+
+### hierarchical layout
+
+Each decomposition node is a directory that holds its own authored YAML and its own generated segments,
+so a node can be lifted into another project as a unit.
+
+```
+simple_ip/
+├── prj/yaml/project.yaml            <-- parent project file
+├── yaml/simple_ip.yaml              <-- parent's own authored YAML
+├── base/  model/  rtl/  tb/         <-- parent's own generated segments
+├── ip/                              <-- one node: the reusable IP
+│   ├── prj/yaml/ipProject.yaml
+│   ├── yaml/ip.yaml
+│   ├── base/  model/  rtl/  registrar/  verif/  fw/  tb/
+│   ├── include/make/shared.mk
+│   └── rundir/
+└── common/                          <-- another node: shared definitions
+    ├── prj/yaml/commonProject.yaml
+    ├── yaml/shared_types.yaml
+    ├── model/  rtl/  fw/
+    └── cpu/                         <-- nodes nest
+        ├── yaml/cpu.yaml
+        ├── base/  model/
+        └── ...
+```
+
+Relocating an existing functional-layout project to the hierarchical layout is an opt-in migration, run
+with `make migrate-hierarchical` once the project is already at `yamlFormat: 2`. See
+[Migrating to 2.0](10-Migrating-To-2.0).
+
+### The generated tree mirrors the authored YAML tree
+
+This applies to **both** layouts, and is automatic — there is no setting to enable it.
+
+| Authored YAML | Functional layout output | Hierarchical layout output |
+| --- | --- | --- |
+| `arch/yaml/ip/ip.yaml` | `model/ip/`, `rtl/ip/`, `base/ip/`, `verif/vl_wrap/ip/` | `ip/model/`, `ip/rtl/`, `ip/base/`, `ip/verif/` |
+
+Per-context artifacts, such as `<context>Includes.cppm` and `<context>_package.sv`, follow the same rule.
+Testbench files nest one extra level, by block name: a `hasTb` block declared in `arch/yaml/top/ipTop.yaml`
+generates its testbench files into `tb/top/ipTop/`.
+
+Put YAML into subdirectories purely to organize the design. The mirror is taken relative to the authored
+YAML root of the **owning** project, so in the functional layout the project file sits at the root of the
+authored YAML tree (`arch/yaml/project.yaml`), while in the hierarchical layout each node's project file
+sits in its own `prj/yaml/` and its authored YAML in its own `yaml/`. Update relative `include:` and
+`projectFiles:` paths accordingly, for example `include: [../common/shared_types.yaml]`.
+
+Source discovery follows automatically: database creation records the layout's source and include
+directories in the build manifest, so no Makefile change is needed when a subdirectory is added. See
+[Build and Make Targets](9-Build-And-Make-Targets).
+
+### Overriding the mirror
+
+Two overrides exist, for genuine exceptions only. **Do not add either in order to reproduce the default
+mirroring.**
+
+| Override | Scope | Effect |
+| --- | --- | --- |
+| `blockDir:` at the top level of a YAML file | Every block and context artifact declared in that file | Replaces the mirrored subdirectory, relative to each `dirs` base path. `blockDir: .` forces a flat layout |
+| `dir:` on a single block | That one block | Replaces the mirrored subdirectory for that block only |
+
+## hierarchicalDirs:
+
+The node-relative segment names used when `layout: hierarchical` is selected. Like `dirs:`, this is
+inherited from the base configuration and is not normally authored.
+
+Two points are worth knowing when reading a hierarchical tree.
+
+**Multi-level functional tails are flattened**, because a node's segments sit directly beneath the node:
+
+| `dirs:` segment (functional) | `hierarchicalDirs:` segment (per node) |
+| --- | --- |
+| `$root/verif/vl_wrap` | `verif` |
+| `$root/fw/include` | `fw` |
+| `$root/base`, `$root/model`, `$root/rtl`, `$root/tb`, `$root/registrar` | `base`, `model`, `rtl`, `tb`, `registrar` |
+
+**Four keys are project-scope conventions rather than `fileMap` segments:**
+
+| Key | Meaning | Anchored at |
+| --- | --- | --- |
+| `yaml` | The node's authored YAML subdirectory | the node |
+| `prj` | Container for generated orphan artifacts | `$root` |
+| `rundir` | The per-project build directory | `$root` |
+| `include` | The user-owned build configuration | `$root` |
+
+`rundir` and `include` stay at the project root because they are user-owned entry points; only the
+generated orphans live under `prj/`.
+
+## buildGroups:
+
+Maps each `fileMap` `basePath` segment to a build group (`sc`, `sv`, or `vl`). This records how each
+segment participates in generated build discovery. It is supplied by the base configuration.
+
+## fileMap:
+
+`fileMap` provides information for how to create all the appropriate implementation files. The
+section contains one key per file type. Each key holds parameters that drive the file generation.
+Generated file names take the form `[basePath]/[objectPath]/[objectName][name].[ext]`.
+
+The default map is supplied by the base configuration; the table below lists the keys it defines.
+
+| Key | Ext | Mode | Description |
+| --- | --- | --- | --- |
+| `blockBase` | cppm | block | C++ base class interface unit (Base, Inverted, Channels) |
+| `blockModule` | cppm | block | Block model implementation module interface unit, one per block |
+| `blockRegistrar` | cppm | registrar | Per-assembler, per-child registration translation unit for parameterizable blocks |
+| `blockVlRegistrar` | cpp | registrar | Verilated counterpart of `blockRegistrar`, guarded by `#ifdef VERILATOR` |
+| `foreignConfig` | cppm | registrar | Owner-qualified per-variant `Config` module interface unit for a reused child |
+| `rtlModule` | sv | block | RTL block implementation |
+| `vlSvWrap` | sv | block | SystemVerilog wrapper for Verilator, per variant |
+| `vlSvWrapBody` | svh | block | Canonical parameterized wrapper body, include-only, parameterizable blocks |
+| `vlScWrap` | h | block | SystemC Verilated wrapper header |
+| `vlSvWrapForeign` | sv | registrar | Owner-qualified per-variant Verilated wrapper top for a reused child |
+| `testBench` | h, cpp | block | C++ testbench implementation |
+| `tbConfig` | cpp | block | C++ testbench configuration |
+| `tbExternal` | h, cpp | block | C++ testbench interface wrappers |
+| `include` | cppm | context | SystemC include module interface unit, one per YAML file |
+| `config` | h | context | Per-context `VariantConfig` header |
+| `package` | sv | context | SystemVerilog package, one per YAML file |
+| `rtlDotF` | f | project | Per-project Verilator file list (`rtl.f`) |
+| `includeFW` | h, cpp | context | Firmware include files (commented out in the base configuration; opt in per project) |
+
+Note that the legacy `block` entry, which produced a `.h` and `.cpp` pair per block, has been retired.
+Every block model is now a single C++20 module interface unit, `<block>.cppm`.
+
+### mode:
+
+Generation has four modes.
+
+- **`block`** creates a file per design block. The block name becomes the `objectName` part of the
+  filename and `objectPath` reflects the block hierarchy. In block mode, `cond:` is matched against
+  the block definition.
+- **`context`** creates a file per YAML file. The YAML file name becomes the `objectName` part of the
+  filename and `objectPath` reflects the YAML hierarchy. In context mode, `cond:` is matched against
+  YAML file data. Context mode is typically used for includes and packages.
+- **`registrar`** iterates each assembling block and emits one artifact per distinct instantiated
+  child that satisfies the condition, placed under the assembler's directory in the registrar root.
+  The `cond:` and `condAnd:` predicates are applied to the instantiated child.
+- **`project`** creates exactly one artifact per project at the `basePath` segment root, keyed to the
+  project's top context. `rtlDotF` uses this mode.
+
+### name:
+
+The part of the filename that follows the object name.
+
+### basePath:
+
+The path to the file, referencing a key in the `dirs:` section.
+
+### ext:
+
+A set of keys appropriate for the file extensions generated, as per the table above. The `cppm` key
+routes the artifact into the C++20 module file set.
+
+### cond: and condAnd:
+
+`cond:` is a set of fields that must all be true for the file to be generated. `condAnd:` adds a
+second predicate that must also hold; it is used where the two predicates apply to different objects,
+for example a registrar entry whose `cond:` tests the child's `isParameterizable` and whose `condAnd:`
+tests the child's `hasMdl`.
+
+The fields available are those of the block definition (block mode), the YAML context (context mode),
+or the instantiated child (registrar mode). `smartInclude: true` in context mode generates the file
+only when there is content to include.
+
+### variant: and foreignConfig:
+
+`variant: true` fans the artifact out once per variant. `foreignConfig: true` owner-qualifies the
+basename so that a variant of the same reused child declared by two projects remains distinct.
+
+### blockDir:
+
+`blockDir: true` places the file in an additional directory named after the block. The testbench
+entries use this.
+
+### fileMap example
+
 ```yaml
 fileGeneration:
   template: $a2c/templates/fileGen/fileGen.py
   fileMap:
-    blockBase: 
-      name: "_base" 
-      ext: {hdr: "h"} 
-      cond: {hasMdl: true} #if the block has the attribute hasMdl: true then generate the block
-      mode: block 
-      basePath: base 
-      desc: "Module Base class header file"
-    block: 
-      name: ""
-      ext: {hdr: "h", src: "cpp"}
-      cond: {hasMdl: true}
-      mode: block
-      basePath: model
-      desc: "Model implementation file"
-    include: 
-      name : "Includes"
-      ext: {hdr: "h", src: "cpp"}
-      cond: {smartInclude: true} # only add includes based on dependency
-      mode: context
-      basePath: model
-      desc: "yaml based include file"
-   # standard copyright statement to be added to all generated files - change to suite your company
-  fileCopyrightStatement: "copyright the arch2code project contributors, see https://github.com/arch2code/arch2code/src/main/LICENSE"
-
+    # Opt in to firmware header generation; everything else is inherited.
+    includeFW: { name: "IncludesFW", ext: {hdr: "h", src: "cpp"}, cond: {smartInclude: true}, mode: context, basePath: fwInc, desc: "yaml based fw include file" }
+  fileCopyrightStatement: "Copyright Your Company 2026"
 ```
-## postProcess:
-These are scripts that are run after processing all the yaml input files and are used to programatically add
-additional records, or perform other post generation operations. There are two 
-postProcess scripts provided
+
+## scaffold:
+
+Create-once, user-owned build makefiles. This is not a `fileMap` section: the files carry no
+`GENERATED_CODE` regions, so `make gen` never touches them and the build manifest never lists them.
+`make newmodule` writes each only if it is absent, and never rewrites or deletes it thereafter.
+
+```yaml
+  scaffold:
+    template: $a2c/templates/fileGen/scaffold.py
+    files:
+      topMakefile : { place: root,    sub: "Makefile" }
+      sharedMk    : { place: include, sub: "make/shared.mk" }
+      rundirMk    : { place: rundir,  sub: "Makefile" }
+      rtlMk       : { place: rtl,     sub: "Makefile" }
+```
+
+## fileCopyrightStatement:
+
+A copyright statement added to all generated files. This should conform to whatever the project or
+company requires.
+
+## regBlockNaming:
+
+Naming convention for the automatically generated register handler blocks. `instancePrefix` is the
+prefix applied to instance names, `blockSuffix` is the suffix applied to block names, and
+`camelCase` selects camel-case joining.
+
+```yaml
+  regBlockNaming: {instancePrefix: 'u_', blockSuffix: '_regs'}            # snake_case projects
+  regBlockNaming: {instancePrefix: 'u', blockSuffix: 'Regs', camelCase: true}  # camelCase projects
+```
+
+# instanceGroups:
+
+Project-level ID enumeration groups. Each key is a group name. Instances are assigned an ID within
+their group, and a type plus enumeration is generated. This carries no address space implications and
+is commonly used for error reporting and debug IDs.
+
+```yaml
+instanceGroups:
+    top:
+        varType: inst_top
+        enumPrefix: INST_TOP_
+    blocks:
+        varType: blockID
+        enumPrefix: BLOCK_TOP_
+```
+
+# addressObjects:
+
+Project-level register and memory packing policy. The order of the keys is significant, because it
+dictates which objects are allocated space first. For packing and decoding efficiency, memories should
+be placed before registers.
+
+## alignment:
+
+Alignment used when generating addresses. This may be a number of bytes, for example registers
+aligned to 4 or 8 bytes, or the token `memsize`, in which case the object size is used to derive the
+alignment.
+
+## sizeRoundUpPowerOf2:
+
+Optional, defaults to `false`. When `true`, the object size is rounded up to the next power of two.
+
+## sortDescending:
+
+Optional, defaults to `false`. When `true`, objects are sorted into descending size order before
+space is allocated. The default presents objects in YAML specification order. There is currently no
+ascending sort option.
+
+For maximum efficiency of memory decode logic, the recommended policy is:
+
+```yaml
+addressObjects:
+    memories:   # memories first: they are typically larger and have alignment restrictions
+        alignment: memsize
+        sizeRoundUpPowerOf2: true
+        sortDescending: true
+    registers:
+        alignment: 8
+        sortDescending: true
+```
+
+# postProcess:
+
+Scripts that run after all YAML input files are processed. They are used to add records
+programmatically or to perform other post-parse operations. The base configuration supplies the
+standard pair, so a project does not normally declare this key:
+
 ```yaml
 postProcess:
-  - $root/builder/base/examples/common/postParseRegister.py
-  - $root/builder/base/examples/common/postParseChecks.py
+  - $a2c/config/postParseRegisterPorts.py   # register-bus distribution and handler synthesis
+  - $a2c/config/postParseChecks.py          # consistency checks
 ```
-### postParseRegister.py
-This script will add any additional register plumbing based on blocks that need register access
 
-# Address generation
-The arch2code provides the capability to manage all the addresses used in the system. The address generation is defined by the addressControl file specified in the project file 
+`postParseRegisterPorts.py` replaces the 1.x `postParseRegister.py`. It is a no-op when no block
+declares `addressBlock:`; otherwise it builds the router index, routes register-owning leaves, and
+synthesizes the register handler blocks. Projects that referenced `postParseRegister.py` explicitly
+must drop that override.
 
-The address generation is intended to work in a hierarchically decoded design. Note however the basic address generation works regardless of the decode scheme in the design. The addressing scheme is in two parts. 
+# createArtifacts:
 
-The first part is calculating 
-all the address offsets within a block. Register and Memories (assuming regAccess: True in the memory definition) all consume space in the block level address scheme.
+Scripts that emit build artifacts derived from the database. The base configuration supplies the
+build manifest generator, which records the layout's source and include directories and the generated
+file set, and emits them to `.gen/build.mk`:
 
-Memories consume space based on a power of 2 rounded up number of bytes (with a minimum) per wordline. Eg a 5 byte per wordline memory will consume 8 bytes per wordline. Registers similary consume space based on their size and a power of 2 rounded up number of bytes.
-
-The second part is the calculation of the architectural level addresses of the blocks. These are calculated based on keys in this file. Note that the gross allocation of space is managed in the yaml design files, in that blocks must be directly identified as requiring address space, and the number of address space multiples are specified in the yaml design files
-and are not automatically calculated (but they are checked)
-
-Finally, the address generation also creates some enums used that can be used in the design.
-
-The address calculation work on the premise of address groups. Consider a design as follows
-
-```mermaid
-graph TB
-    subgraph top["top"]
-        direction TB
-        subgraph ip3["ip3<br>0x02000000"]
-            direction TB
-            block1_3["block1_3<br>0x02000000"]
-            block2_3["block2_3<br>0x02100000"]
-        end
-        
-        subgraph ip2["ip2<br>0x01000000"]
-            direction TB
-            block1_2["block1_2<br>0x01000000"]
-        end
-        
-        subgraph ip1["ip1<br>0x00000000"]
-            direction TB
-            block1_1["block1_1<br>0x00000000"]
-            block2_1["block2_1<br>0x00100000"]
-            block3_1["block3_1<br>0x00300000"]
-        end
-    end
-```
-```
-top
-  ip1        0x00000000 <-- first offset inside top group
-    block1_1 0x00000000 <---- first offset inside ip1 group
-    block2_1 0x00100000 <---- second offset inside ip1 group (consumes 2 address mult)
-    block3_1 0x00300000 <---- third offset inside ip1 group   
-  ip2        0x01000000 <-- first offset inside top group
-    block1_2 0x01000000 <---- first offset inside ip2 group
-  ip3        0x02000000 <-- first offset inside top group
-    block1_3 0x02000000 <---- first offset inside ip3 group
-    block2_3 0x02100000 <---- second offset inside ip3 group
-```
-In this example different blocks exist inside separate address groups
-The address group is specified in the `instances:` table using the `addressGroup:` key
-
-Assuming the blocks are instanced as follows
 ```yaml
-instances:
-  uTop: {container: top, instanceType: top, instGroup: all, addressGroup: top, addressMap: False}
-  uip1: {container: top, instanceType: ip1, instGroup: all, addressGroup: top, addressMap: True}
-  uip2: {container: top, instanceType: ip2, instGroup: all, addressGroup: top, addressMap: True}
-  uip3: {container: top, instanceType: ip3, instGroup: all, addressGroup: top, addressMap: True}
-  ublock1_1: {container: top, instanceType: block1_1, instGroup: all, addressGroup: ip1, addressMap: True}
-  ublock2_1: {container: top, instanceType: block2_1, instGroup: all, addressGroup: ip1, addressMap: True, addressMultiples: 2}
-  ublock3_1: {container: top, instanceType: block3_1, instGroup: all, addressGroup: ip1, addressMap: True}
-  ublock1_2: {container: top, instanceType: block1_2, instGroup: all, addressGroup: ip2, addressMap: True}
-  ublock1_3: {container: top, instanceType: block1_1, instGroup: all, addressGroup: ip1, addressMap: True}
-  ublock2_3: {container: top, instanceType: block2_1, instGroup: all, addressGroup: ip1, addressMap: True}
+createArtifacts:
+  - $a2c/config/createBuildManifest.py
 ```
-So ip1-ip3 all belong in the top address group
-The lower level blocks all exist in block groups associated with their ip
 
-## AddressGroups:
-This key is used to define the independent address groups. Each key inside this is the address group
+Because discovery is manifest-driven, no Makefile change is required when subdirectories or blocks
+are added. See [Build and Make Targets](9-Build-And-Make-Targets).
 
-### addressIncrement:
-For each block in the design that is instanced with `addressMap: True`, the instance will consume an `addressIncrement:` of space multiplied by `addressMultiples:`
-### maxAddressSpaces:
-How many address spaces exist in this group
-### varType:
-Create a variable type - ie an auto generated type similar to `types:` section that can hold the number of address
-### varTypeContext:
-Ensure that the type created matches an existing yaml file so that it goes into an approriate include file
-If omitted then use the same as file that declares the container block for the decoder
-### enumPrefix:
-Used to create an enum of the addresses per block.
-### decoderInstance:
-name of the block that performs the decode
-### primaryDecode:
-Optional key to specify whether this is the top most decode block - effects interface generation
+# Removed in 2.0
 
-## AddressObjects:
-The addressObject key allows the specification for how addresses are calculated in the block
-Note that currently only two keys are supported `memories:` and `registers`
-The order is important as it dictates what objects are allocated space first. For packing and decoding 
-efficiency it is recommended memories first then registers
-### alignment: 
-Alignment is used to manage how addresses are generated. This key can be set to a number. eg Registers are typically aligned to 4 or 8 bytes. If not a number then object size is used to derive alignment
-### sizeRoundUpPowerOf2:
-Optional key which defaults to False. If set to True, determines whether the object size is rounded up to the next power of 2
-### sortDescending:
-Optional key which defaults to False. If set to True then objects are sorted into decending size before 
-allocation of space/addresses. The default will present the objects in yaml specification order.
-Note there is no option to sort in ascending order currently
+The following project file keys no longer exist.
 
-For maximum efficency of decode logic for memories it is recommended to use: 
+| Removed key | Replacement |
+| --- | --- |
+| `addressControl:` | Per-block `addressBlock:` and `registerPorts:`, plus `instanceGroups:` and `addressObjects:` in this file. See [Address Space and Register Decode](5-Address-Space-And-Register-Decode). |
+| `cppConfig:` | The unified `templates:` map |
+| `svConfig:` | The unified `templates:` map |
+| `docConfig:` | The unified `templates:` map |
+
+The legacy `addressControl.yaml` loader and its validator have been deleted. The file is read only by
+the migration tool, which converts it. See [Migrating to 2.0](10-Migrating-To-2.0).
+
+# Complete example
+
 ```yaml
-    alignment: memsize    #not a number
-    sizeRoundUpPowerOf2: True
-    sortDescending: True  
-``` 
+yamlFormat: 2
+projectName: simple_ip
 
-## AddressGroup example
-```yaml
-AddressGroups:
-  top:
-    addressIncrement: 0x01000000
-    maxAddressSpaces: 16
-    varType: addr_id_top
-    varTypeContext: top/top.yaml  # which file context should be used for generated type. If omitted then same as file that declares the container block for the decoder
-    enumPrefix: ADDR_ID_TOP_
-    decoderInstance: uAPBDecode # what instance is used to decode and route the address bus for this address group
-    primaryDecode: True         # this is the primary address group for this design
-  ip1:
-    addressIncrement: 0x00100000 # note that 16 address spaces fit inside the top address increment
-    maxAddressSpaces: 16
-    varType: addr_id_ip1
-    varTypeContext: ip1/ip1.yaml  # which file context should be used for generated type
-    enumPrefix: ADDR_ID_IP1_
-    decoderInstance: uAPBDecodeIP1
-  ip2:
-    addressIncrement: 0x00100000
-    maxAddressSpaces: 16
-    varType: addr_id_ip2
-    varTypeContext: ip2/ip2.yaml  # which file context should be used for generated type
-    enumPrefix: ADDR_ID_IP2_
-    decoderInstance: uAPBDecodeIP2
-  ip3:
-    addressIncrement: 0x00100000
-    maxAddressSpaces: 16
-    varType: addr_id_ip3
-    varTypeContext: ip3/ip3.yaml  # which file context should be used for generated type
-    enumPrefix: ADDR_ID_IP3_
-    decoderInstance: uAPBDecodeIP3
-  
-AddressObjects:
-  memories: # note order is important as it controls address generation. Memories first as they are typically bigger and have alignment restrictions
-    alignment: memsize    #options are memsize or number of bytes memsize means always aligned to memory size ie internally can decode the lower bits directly
-    sizeRoundUpPowerOf2: True
-    sortDescending: True  
-  registers:
-    alignment: 8          
-    sortDescending: True  
+projectFiles:
+    - ../../common/prj/yaml/commonProject.yaml
+    - ../../ip/prj/yaml/ipProject.yaml
+    - ../../yaml/simple_ip.yaml
+
+topInstance: simple_ip_tb
+
+instanceGroups:
+    top:
+        varType: inst_top
+        enumPrefix: INST_TOP_
+    blocks:
+        varType: blockID
+        enumPrefix: BLOCK_TOP_
+
+addressObjects:
+    memories:
+        alignment: memsize
+        sizeRoundUpPowerOf2: true
+        sortDescending: true
+    registers:
+        alignment: 8
+        sortDescending: true
+
+dirs:
+    root: ../..    # recommended: root only. All other segments inherit the base configuration
+
+fileGeneration:
+    layout: hierarchical
+    template: $a2c/templates/fileGen/fileGen.py
+    fileMap:
+        includeFW: { name: "IncludesFW", ext: {hdr: "h", src: "cpp"}, cond: {smartInclude: true}, mode: context, basePath: fwInc, desc: "yaml based fw include file" }
+    fileCopyrightStatement: "copyright the arch2code project contributors"
+    regBlockNaming: {instancePrefix: "u", blockSuffix: "Regs", camelCase: true}
 ```
- 
-
- 
