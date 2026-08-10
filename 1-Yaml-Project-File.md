@@ -102,7 +102,7 @@ The inherited defaults are as follows. This block is shown for reference, to exp
 artifacts are placed; it is not a block to copy into a project file.
 
 ```yaml
-# supplied by $a2c/config/project.yaml - inherited, not authored
+dirs:                          # inherited from $a2c/config/project.yaml - reference only, do not copy
   base: $root/base             # block base classes
   registrar: $root/registrar   # per-assembler block-registration trampolines and selected configs
   model: $root/model           # SystemC model implementation
@@ -205,7 +205,7 @@ so a node can be lifted into another project as a unit.
 simple_ip/
 ├── prj/yaml/project.yaml            <-- parent project file
 ├── yaml/simple_ip.yaml              <-- parent's own authored YAML
-├── base/  model/  rtl/  tb/         <-- parent's own generated segments
+├── base/  model/  rtl/  registrar/  verif/  tb/   <-- parent's own generated segments
 ├── ip/                              <-- one node: the reusable IP
 │   ├── prj/yaml/ipProject.yaml
 │   ├── yaml/ip.yaml
@@ -221,6 +221,10 @@ simple_ip/
         ├── base/  model/
         └── ...
 ```
+
+Each node that is a project in its own right also carries its own `include/make/shared.mk` and `rundir/`,
+so it can be built and simulated standalone. See
+[IP Reuse and Project Composition](7-IP-Reuse-And-Project-Composition).
 
 Relocating an existing functional-layout project to the hierarchical layout is an opt-in migration, run
 with `make migrate-hierarchical` once the project is already at `yamlFormat: 2`. See
