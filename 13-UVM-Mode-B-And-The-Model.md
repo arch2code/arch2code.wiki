@@ -134,6 +134,14 @@ Some notes on these rules:
 - **Rule 1 is not a flow limit.** The model lane never chooses; it replays the RTL's decisions in the
   RTL's order. A model that keeps fewer requests outstanding than the RTL cannot follow an AXI slave that
   answers a later burst first, and the flow never relaxes replay to hide that.
+- **A `synchLock` guards but does not replay in Mode B.** In the Pro tandem mode, two copies of the
+  model run side by side, and a `synchLock` records each `lock()` and `arb()` decision of the first copy
+  so the second copy replays them. Mode B runs one copy of the model, so there is nothing to replay to:
+  `lock()` is a plain mutex and `arb(v)` returns `v`. The RTL never records into a `synchLock` either, so
+  no flow steers the model's internal arbitration from the RTL. Mode B shares only the testbench's
+  answers at the ports, and paces memory accesses with the credit. Keep the locks for the ordering they
+  protect, and make the model reach the RTL arbiter's choice by itself. A difference is a model defect
+  that Mode B reports, never one that replay hides.
 - **Rule 3 describes a real ordering difference.** A write to that memory between the two points reaches
   one design and not the other. A memory access inside a register callback couples the register bus the
   same way; the generated register handler runs in its own thread.
