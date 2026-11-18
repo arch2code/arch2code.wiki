@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
-<title id="title">How Mode B keeps two DUTs on one stimulus</title>
+<title id="title">How paired mode keeps two DUTs on one stimulus</title>
 <desc id="desc">Three mechanisms, each a row read left to right. A DUT input: your sequence hands an item to the a2c_lane_driver, which drives it on the RTL lane and the model lane from one drive point; the lane watchdog moves on only when both lanes finish, reports A2C_SKEW when one lane trails and A2C_MODEL_THROTTLE when the model lane holds the RTL back. A DUT output the testbench answers: the RTL lane makes request n, the agent draws the delay or picks the AXI order, records the answer, and the model lane request n gets the same answer. A memory port: the RTL lane makes access n, the agent applies it and the credit becomes n + 1, the model BFM holds the model access n until the credit exceeds n, and the access reads the RTL word. In every row the monitors on both lanes feed the port comparator.</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
@@ -8,7 +8,7 @@
 </defs>
 <g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
 <rect x="0.75" y="0.75" width="958.5" height="734.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">How Mode B keeps two DUTs on one stimulus</text>
+<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">How paired mode keeps two DUTs on one stimulus</text>
 <rect x="32" y="88" width="896" height="176" rx="8" fill="#fbfcfd" stroke="#d0d7de" stroke-width="1.5"/>
 <text x="48" y="116" font-size="15" fill="#1f2328" font-weight="600">A DUT input</text>
 <text x="912" y="116" font-size="13" fill="#57606a" text-anchor="end">one drive point for both lanes</text>

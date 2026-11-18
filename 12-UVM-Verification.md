@@ -10,7 +10,7 @@ the block should compute, so the stimulus, the output checks, the coverage tied 
 tests stay yours.
 
 This page covers what the flow is, which blocks qualify, the three DUT modes, and what is generated
-compared with what you write. [13 - UVM Mode B and the Model](13-UVM-Mode-B-And-The-Model) explains
+compared with what you write. [13 - UVM Paired Mode and the Model](13-UVM-Paired-Mode-And-The-Model) explains
 the model-against-RTL comparison, [14 - Writing UVM Tests](14-Writing-UVM-Tests) covers the test code,
 and [15 - UVM Sign-off, Debugging and Limits](15-UVM-Sign-Off-Debugging-And-Limits) covers closure and
 failing runs.
@@ -69,15 +69,15 @@ the one the run names.
 The model, the RTL and both are three snapshots, because the DUT changes what the testbench module
 elaborates. Tests and sequences do not change between them.
 
-![The three DUT modes side by side: model as DUT through generated BFMs, RTL as DUT in its HDL wrapper, and Mode B where one a2c_lane_driver drives the RTL lane and the model lane and model_cmp pairs item n of one lane with item n of the other; each panel lists what the mode checks and does not check](images/uvm-dut-modes.svg)
+![The three DUT modes side by side: model as DUT through generated BFMs, RTL as DUT in its HDL wrapper, and paired mode where one a2c_lane_driver drives the RTL lane and the model lane and model_cmp pairs item n of one lane with item n of the other; each panel lists what the mode checks and does not check](images/uvm-dut-modes.svg)
 
 | Mode | Use it to | Cost |
 | --- | --- | --- |
 | Model as DUT, `--uvmDut model` | Bring up sequences, output checks and tests before the RTL exists, and check the model against your independent check | Needs a model. Cheapest to run |
 | RTL as DUT, `--uvmDut rtl` | Verify the RTL against your independent check under random back-pressure, delays, reordering, error responses, framing corners and resets mid-test. Catch X and Z, and judge throughput and latency | Your checks must predict every output, or the test must compute each output's count |
-| Mode B, `--uvmDut both` | Check at every port that the RTL matches the model, with no hand-written reference model. Find model defects as well as RTL defects. Take a data-dependent output count from the model lane | The model must queue, keep requests outstanding and arbitrate as the RTL does. Register writes and volatile reads only while the datapath is quiescent. No reset during the test. Two DUTs per run |
+| Paired mode, `--uvmDut both` | Check at every port that the RTL matches the model, with no hand-written reference model. Find model defects as well as RTL defects. Take a data-dependent output count from the model lane | The model must queue, keep requests outstanding and arbitrate as the RTL does. Register writes and volatile reads only while the datapath is quiescent. No reset during the test. Two DUTs per run |
 
-Mode A is the arch2code name for a run with one DUT, `model` or `rtl`. Mode B is the run with both.
+Single mode is the arch2code name for a run with one DUT, `model` or `rtl`. Paired mode is the run with both.
 
 ## Where each mode sits in the plan
 
@@ -89,10 +89,10 @@ Mode A is the arch2code name for a run with one DUT, `model` or `rtl`. Mode B is
 1. **First RTL drop.** Run the same tests on the RTL. Add random back-pressure, delays, error responses,
    the framing corners, reset tests, the real-time bounds and the coverage that closes the plan. The X and
    Z checks run from the first drop.
-1. **RTL and model both stable.** Add the Mode B group. Each test now also proves at every port that the
+1. **RTL and model both stable.** Add the paired-mode group. Each test now also proves at every port that the
    RTL matches the model. A difference is a defect in one of them, and you decide which. A defect both
    share fails only the independent check.
-1. **Regression and sign-off.** Keep all three groups in the regression, on both vendors. Mode B keeps the
+1. **Regression and sign-off.** Keep all three groups in the regression, on both vendors. Paired mode keeps the
    model trustworthy for firmware bring-up and architecture studies.
 
 A block without a model stops at the second stage.
@@ -119,9 +119,9 @@ rename `<block>_smoke_test`: the generated negative tests extend it.
 | Testbench module, interfaces, clocks and resets | generated | User regions take imports, assertions and binds |
 | Agents | generated per port from base library classes | Sequencer `env.<port>_agent.sqr`, analysis port `env.<port>_agent.mon.ap` |
 | Register model | generated | Front door only, explicit prediction. `write_reg()` writes and reads back |
-| Transaction counters | generated | You declare the counts, the video test does, or in Mode B the model lane supplies them |
-| Base test, fail test, rt-fire test, model mismatch test | generated | The mismatch test runs only in Mode B |
-| Mode B comparators, drain, lane rules, register guard | generated | Mode B only. You set their bounds |
+| Transaction counters | generated | You declare the counts, the video test does, or in paired mode the model lane supplies them |
+| Base test, fail test, rt-fire test, model mismatch test | generated | The mismatch test runs only in paired mode |
+| Paired-mode comparators, drain, lane rules, register guard | generated | Paired mode only. You set their bounds |
 | Register test | base library | `class <block>_reg_test extends a2c_reg_test #(<block>_base_test)`, nothing more |
 | Video test, video checkers, corner tests | base library | You write the adapter (none for `axi4_stream`), the contract, the hooks and one macro line |
 | Real-time checker | base library | You create, wire and bound one per output whose timing is a contract |
@@ -146,7 +146,7 @@ check, not the port count. The ten blocks share one port shape, yet their totals
 | Shared project code, once | about 160 | Video adapters, a frame real-time checker, a shared video test base and a configuration sequence base |
 | Regression files, per block | 450 to 540 lines of JSON | Two files, one per vendor, near copies of each other |
 
-Budget extra for a vendor VIP on a Mode B port, which needs a lane-aware driver; for a project interface
+Budget extra for a vendor VIP on a paired-mode port, which needs a lane-aware driver; for a project interface
 type, which needs an agent, a checker and loopback tests; and for covergroups that map coverage to your
 plan. The register test and the rt-fire test cost one class line or nothing.
 
@@ -182,12 +182,12 @@ full.
 | --- | --- |
 | Role, `A2C_SRC`, `A2C_DST` | The side an agent plays. An `A2C_SRC` agent drives a DUT input, a YAML `dst` port. An `A2C_DST` agent serves a DUT output |
 | Counted output | A DUT output with a handshake, whose transaction count a generated counter checks |
-| Mode A, Mode B | Mode A runs one DUT, `model` or `rtl`. Mode B runs both: the RTL is the DUT under test and the model is its reference |
-| Lane | In Mode B each agent serves two pin sets: the DUT lane, which reaches the RTL, and the model lane, whose names carry a `model_` prefix |
-| Replay | In Mode B, the testbench's answer to the RTL, recorded and played back to the model in the same order |
-| Memory credit | In Mode B, the number of accesses the RTL lane has made on a memory port. The model's access n waits until the credit exceeds n |
-| Drain, cut | The Mode B wait at the end of the test for the model lane to catch up, and its cut of a port whose traffic never pauses |
-| Model throttle | In Mode B, a master holding the RTL's next input back because the model lane is not ready for it |
+| Single mode, paired mode | Single mode runs one DUT, `model` or `rtl`. Paired mode runs both: the RTL is the DUT under test and the model is its reference |
+| Lane | In paired mode each agent serves two pin sets: the DUT lane, which reaches the RTL, and the model lane, whose names carry a `model_` prefix |
+| Replay | In paired mode, the testbench's answer to the RTL, recorded and played back to the model in the same order |
+| Memory credit | In paired mode, the number of accesses the RTL lane has made on a memory port. The model's access n waits until the credit exceeds n |
+| Drain, cut | The paired-mode wait at the end of the test for the model lane to catch up, and its cut of a port whose traffic never pauses |
+| Model throttle | In paired mode, a master holding the RTL's next input back because the model lane is not ready for it |
 | Foreign agent | A UVM agent arch2code does not ship, such as a vendor VIP |
 | Stable point | A moment when every counted output has its count on both lanes. Status levels are compared there |
 | Independent check | A check of an output written from the specification and the stimulus, never from the model |
@@ -204,12 +204,12 @@ are naming and class-structure choices. These are the ones that change a plan:
 | Departure | What it means for the plan |
 | --- | --- |
 | SystemC is the top. It generates the clocks, drives the resets and reads the verdict from the testbench module's pins | Clocks run at fixed periods from time 0. A test asks for a reset with `reset_dut()`, and only in an RTL-only run, because the model has no mid-run reset |
-| The generated base test uses `run_phase` only. Tests fill `run_body()`, and the end of test comes from the output counts the test declares | Every test must know how many transactions each output owes, except in Mode B with `expect_from_model`. Hand-written runtime-phase tests are possible but get no help |
+| The generated base test uses `run_phase` only. Tests fill `run_body()`, and the end of test comes from the output counts the test declares | Every test must know how many transactions each output owes, except in paired mode with `expect_from_model`. Hand-written runtime-phase tests are possible but get no help |
 | The flow runs Accellera UVM 1.2. The library also compiles and elaborates against Xcelium's IEEE 1800.2-2020 kit, but nothing has run on it | A project that mandates an IEEE 1800.2 library has a compile, not a qualified flow |
 | The boundary pins are two-state, and the X and Z checks fail the run outside the UVM report summary | An X shows as a failed run with an `A2C_XZ` line in the log, not as a `UVM_ERROR` a test can expect |
-| In Mode B one agent drives both lanes of a port through `a2c_lane_driver` | A vendor VIP's monitors are reusable unchanged; its driver is not. Budget a lane-aware driver for any VIP on a Mode B port |
+| In paired mode one agent drives both lanes of a port through `a2c_lane_driver` | A vendor VIP's monitors are reusable unchanged; its driver is not. Budget a lane-aware driver for any VIP on a paired-mode port |
 | Agent and video knobs are `rand` with soft defaults, and serving drivers take ready levels and delays from `a2c_ready_policy`. Per-line blanking, per-beat gaps, AXI master ready and the AXI reorder pick are drawn with `$urandom_range()` inside the knob ranges | Constrain knobs with `randomize() with {...}` and replace ready patterns through the factory. A directed blanking pattern is an `edit_plan()` edit |
-| The Mode B comparators sit inside the agents and are not `uvm_scoreboard`s | The comparison against the model is free. The check against the specification is still your scoreboard or contract |
+| The paired-mode comparators sit inside the agents and are not `uvm_scoreboard`s | The comparison against the model is free. The check against the specification is still your scoreboard or contract |
 | Shared run state, such as the drain, the joint stall record and the run timeout, is package-static | One env per simulation. A composed root reuses its children's packages, not their envs |
 | The register model has front-door access only | Backdoor access and the sequences that need it are project work |
 

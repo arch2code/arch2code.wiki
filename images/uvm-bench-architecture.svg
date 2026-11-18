@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="752" viewBox="0 0 960 752" role="img" aria-labelledby="title desc">
 <title id="title">Bench architecture</title>
-<desc id="desc">The SystemC simulation, sc_main, stays the root. It generates the clocks and resets, holds the SystemC model behind its BFMs in the model and both runs, and reads the verdict from two pins. Inside it the generated UVM testbench module holds the UVM test and environment. Your tests extend the generated base test. Your environment subclass extends the generated environment and adds scoreboards, plan coverage and real-time checkers, which subscribe to each agent monitor analysis port. The generated environment holds one agent per DUT port, a counter per counted output, a digest per port, the register model and, in Mode B, a comparator per port. The RTL sits in its generated HDL wrapper with an X and Z checker on every port, in the rtl and both runs. Agents reach the RTL through the DUT lane pins and the model through pins toward the SystemC BFMs.</desc>
+<desc id="desc">The SystemC simulation, sc_main, stays the root. It generates the clocks and resets, holds the SystemC model behind its BFMs in the model and both runs, and reads the verdict from two pins. Inside it the generated UVM testbench module holds the UVM test and environment. Your tests extend the generated base test. Your environment subclass extends the generated environment and adds scoreboards, plan coverage and real-time checkers, which subscribe to each agent monitor analysis port. The generated environment holds one agent per DUT port, a counter per counted output, a digest per port, the register model and, in paired mode, a comparator per port. The RTL sits in its generated HDL wrapper with an X and Z checker on every port, in the rtl and both runs. Agents reach the RTL through the DUT lane pins and the model through pins toward the SystemC BFMs.</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
 <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
@@ -53,15 +53,15 @@
 <rect x="380" y="392" width="152" height="80" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="456" y="417.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>cmd_agent</tspan></text>
 <text x="456" y="436.68" font-size="13" fill="#1f2328" text-anchor="middle">drives an input</text>
-<text x="456" y="455.68" font-size="13" fill="#57606a" text-anchor="middle">Mode B compare</text>
+<text x="456" y="455.68" font-size="13" fill="#57606a" text-anchor="middle">paired compare</text>
 <rect x="544" y="392" width="152" height="80" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="620" y="417.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>out_agent</tspan></text>
 <text x="620" y="436.68" font-size="13" fill="#1f2328" text-anchor="middle">serves an output</text>
-<text x="620" y="455.68" font-size="13" fill="#57606a" text-anchor="middle">Mode B compare</text>
+<text x="620" y="455.68" font-size="13" fill="#57606a" text-anchor="middle">paired compare</text>
 <rect x="708" y="392" width="152" height="80" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="784" y="417.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>apb_agent</tspan></text>
 <text x="784" y="436.68" font-size="13" fill="#1f2328" text-anchor="middle">register bus</text>
-<text x="784" y="455.68" font-size="13" fill="#57606a" text-anchor="middle">Mode B compare</text>
+<text x="784" y="455.68" font-size="13" fill="#57606a" text-anchor="middle">paired compare</text>
 <rect x="468" y="492" width="140" height="28" rx="14.0" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
 <text x="538" y="510.68" font-size="13" fill="#1f2328" text-anchor="middle">counters, digests</text>
 <rect x="632" y="492" width="140" height="28" rx="14.0" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>

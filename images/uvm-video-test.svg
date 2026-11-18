@@ -56,6 +56,6 @@
 <rect x="148.772" y="421" width="16" height="14" rx="3" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="170.772" y="432" font-size="13" fill="#57606a">base library</text>
 <rect x="283.415" y="421" width="16" height="14" rx="3" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
-<text x="305.415" y="432" font-size="13" fill="#57606a">both DUTs, Mode B</text>
+<text x="305.415" y="432" font-size="13" fill="#57606a">paired mode</text>
 </g>
 </svg>

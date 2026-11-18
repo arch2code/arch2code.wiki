@@ -106,7 +106,7 @@ endclass
 ```
 
 `expect_count(n)` counts beats on `rdy_vld`, pops on `pop_ack` and bursts on AXI. A test that
-coordinates phases, for example frames, calls `wait_for_outputs()` between them; in Mode B each return
+coordinates phases, for example frames, calls `wait_for_outputs()` between them; in paired mode each return
 is a stable point.
 
 # How a test ends
@@ -114,15 +114,15 @@ is a stable point.
 The base test ends a test by counts, not by a drain time. The progress rules catch a run that stops or
 falls behind, and the run timeout makes sure every run reaches `check_phase`.
 
-![How a test ends: resets released, run_body sends stimulus and declares counts, the base test waits for the counts and then a quiet window, Mode B drains the model lane, check_phase reports and the UVM error count sets the exit code; joint stall, lane skew, model throttle, real-time rules and the run timeout watch the whole run, and a stopped run still reaches check_phase](images/uvm-end-of-test.svg)
+![How a test ends: resets released, run_body sends stimulus and declares counts, the base test waits for the counts and then a quiet window, paired mode drains the model lane, check_phase reports and the UVM error count sets the exit code; joint stall, lane skew, model throttle, real-time rules and the run timeout watch the whole run, and a stopped run still reaches check_phase](images/uvm-end-of-test.svg)
 
-After a lane death, a real-time failure or a Mode B joint stall, the test goes on to `check_phase`. A
-Mode A joint stall or the run timeout ends the run phase, and `check_phase` still runs once.
+After a lane death, a real-time failure or a paired-mode joint stall, the test goes on to `check_phase`. A
+single-mode joint stall or the run timeout ends the run phase, and `check_phase` still runs once.
 
 ## Decisions for every block
 
 - **Declare every output's count** with `expect_count()`, or let the video test do it. Without one the test
-  ends when `run_body()` returns. In Mode B, `expect_from_model` takes the count from the model lane for an
+  ends when `run_body()` returns. In paired mode, `expect_from_model` takes the count from the model lane for an
   output whose count depends on the data. The base test clears it in a run with one DUT, so the same test
   in the `rtl` group still declares the count.
 - **Set `output_deadline_cycles`** [200000] above the longest legitimate time from the end of `run_body()`
@@ -169,7 +169,7 @@ endfunction
 // or, in connect_phase: cfg.randomize() with { ready_pct inside {[30:60]}; }
 ```
 
-| Type | Serving knobs [default] | Mode B compares | Run against |
+| Type | Serving knobs [default] | Paired mode compares | Run against |
 | --- | --- | --- | --- |
 | `rdy_vld` | `ready_pct` [100], `burst` [0], `burst_max` [8] | each beat on a DUT output | base RTL |
 | `axi4_stream` | `ready_pct` [100] | each beat on a DUT output | base RTL, output role |
@@ -180,7 +180,7 @@ endfunction
 | `notify_ack` | `ack_delay_min`, `ack_delay_max` [0] | the number of events | loopback only |
 | `req_ack` | responder sequence [random data, no delay] | returned data on an input, request data on an output | loopback only |
 | `pop_ack` | responder sequence [random data, no delay] | returned data on an input, the number of pops on an output | loopback only |
-| `memory` | memory-backed | every access in order, read data included | base RTL, Mode B rendezvous included |
+| `memory` | memory-backed | every access in order, read data included | base RTL, paired-mode rendezvous included |
 | `external_reg` | `value` [0], `update_on_write` [1] | `rdata` under a status policy; writes in order | loopback only |
 | `axi_read` | slave: `arready_pct` [100], `resp_delay_min`, `resp_delay_max` [0], `reorder` [0], `error_ranges`; master: `max_outstanding` [1], `rready_pct` [100] | per ID, in order: AR fields, every beat, `rresp`, `ruser` | loopback only |
 | `axi_write` | slave: `awready_pct`, `wready_pct` [100], delays, `reorder`, `error_ranges`; master: `max_outstanding` [1], `bready_pct` [100] | per ID, in order: AW fields, every beat with strobes, `bresp`, `buser` | loopback only |
@@ -211,7 +211,7 @@ the test asked for. Access is front door only, and only `apb` ships a register a
 - `env.write_reg(rg, value)` writes through the front door, reads back, and raises `A2C_REG` on a bad status
   or a read-back that differs. Use it for registers whose fields are all read-write.
 - A register wider than 32 bits becomes consecutive 4-byte accesses.
-- In Mode B, configure, stream, call `wait_for_outputs()`, then configure again. A write, or a read of a
+- In paired mode, configure, stream, call `wait_for_outputs()`, then configure again. A write, or a read of a
   volatile register, while outputs are pending is an `A2C_MIDSTREAM` error.
 
 A register access test is one class. `a2c_reg_test` runs `uvm_reg_hw_reset_seq`, an aliasing walk that
@@ -259,10 +259,10 @@ covers all of this, including a nested router, a passthrough and a memory walk.
 1. In `connect_phase`, connect `<port>_agent.mon.ap` of each input and output it needs, using
    `` `uvm_analysis_imp_decl `` for several imports. `uvmMem_scoreboard` is the reference.
 1. Predict from the stimulus and the register mirror, never from the model.
-1. Run the check in every mode. In Mode B, connect `<port>_agent.model_mon.ap` to a second instance.
+1. Run the check in every mode. In paired mode, connect `<port>_agent.model_mon.ap` to a second instance.
 1. Say in the bench why an output has no such check, if it has none.
 
-See [The independent-check rule](13-UVM-Mode-B-And-The-Model#the-independent-check-rule) for why.
+See [The independent-check rule](13-UVM-Paired-Mode-And-The-Model#the-independent-check-rule) for why.
 
 # Video framing tests
 
@@ -358,7 +358,7 @@ count or `tlast`. On a video port use `a2c_video_unit_rule`.
   a stated margin. An RTL whose worst lag is 3 clocks might take a bound of 8, with the reason in a comment.
 - **The wiring proves itself.** The generated `<block>_rt_fire_test` sets the lag bound to 1 and passes only
   when every checker fails every unit it paired. A block whose env holds no checker fails it.
-- **The RTL is judged.** On the model DUT the checker only measures, unless `rt_on_model` is set. In Mode B
+- **The RTL is judged.** On the model DUT the checker only measures, unless `rt_on_model` is set. In paired mode
   it judges the RTL lane only.
 - **Ports.** Outputs on `rdy_vld`, `axi4_stream` and `push_ack`; inputs on those and a clocked `raw` video
   input. Request-response ports have no rule or latency bound yet.
@@ -374,7 +374,7 @@ items, counters lower each expectation to what arrived, comparators drop unpaire
 model returns to its reset values. The test declares the traffic after the release.
 
 Plan reset tests for the `rtl_dut` group only. The SystemC model has no mid-run reset, so in a model or
-Mode B run `reset_dut()` raises `A2C_RESET` and does nothing. The video library does not restart either:
+paired-mode run `reset_dut()` raises `A2C_RESET` and does nothing. The video library does not restart either:
 reset between video runs, not inside one.
 
 # Negative tests
@@ -409,7 +409,7 @@ on rebuilds the snapshot but draws the same stimulus for a seed.
 
 Mapping coverage to a plan stays yours. Nothing in the YAML sets goals, bins or weights. Add covergroups
 for the features the specification names by extending an agent's `cov_t` and overriding it through the
-factory, or with a subscriber of your own on `mon.ap` guarded by `` `ifdef A2C_UVM_COV ``. In Mode B,
+factory, or with a subscriber of your own on `mon.ap` guarded by `` `ifdef A2C_UVM_COV ``. In paired mode,
 cover the DUT lane.
 
 # Regressions and seeds
@@ -462,7 +462,7 @@ clock.
 | `lone_lane_cycles` | `+a2c_lone_lane_cycles` | 200000 | Rule off |
 | `joint_stall_cycles` | `+a2c_joint_stall_cycles` | 200000, either mode | Rule off |
 | `model_throttle_cycles` | `+a2c_model_throttle_cycles` | 1 | Rule off; hides a model defect |
-| `expect_from_model` | `+a2c_expect_from_model=1` | 0 | Flag; set, Mode B takes output counts from the model lane |
+| `expect_from_model` | `+a2c_expect_from_model=1` | 0 | Flag; set, paired mode takes output counts from the model lane |
 | `rt_gap_cycles`, `rt_lag_cycles`, `rt_refusal_cycles` | `+a2c_rt_gap_cycles` and so on | -1, every rule off | Rule off |
 | `rt_latency_cycles` | `+a2c_rt_latency_cycles` | -1 | The credit window takes the lag bound |
 | `rt_on_model` | `+a2c_rt_on_model=1` | -1, measure only on the model | Flag; set, the model is judged |
@@ -475,7 +475,7 @@ what is recorded. Each switch rebuilds the snapshot. `+UVM_VERBOSITY` sets the U
 
 Members you set on components in `<block>_tb_env`:
 
-- every Mode B comparator: `max_reported` [10], `midstream_beats` [64], `auto_stable` [1], `allow_no_pairs` [0];
+- every paired-mode comparator: `max_reported` [10], `midstream_beats` [64], `auto_stable` [1], `allow_no_pairs` [0];
 - status comparators: `policy` [stable], and `lo` and `hi` for the bounds policy;
 - the register bus comparator's skip list: `skip_reg()`, `skip_mem()`, `skip_address()`;
 - each real-time checker: its unit rules, its pairing, further sources through `connect_source()`, and its

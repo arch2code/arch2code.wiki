@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
 <title id="title">How a test ends</title>
-<desc id="desc">Left, the phases of one test from top to bottom: every reset released; run_body() sends your stimulus and declares each output count; the base test waits for the declared counts, reporting a shortfall after output_deadline_cycles; a quiet window of quiet_cycles reports extra transactions; in Mode B the drain lets the model lane catch up and cuts a port that never pauses; check_phase reports counts, replay debts, unpaired ports, video and real-time results; the UVM error count sets the exit code. Right, five rules watch the whole run: joint stall in both modes, lane skew and lone lane in Mode B, model throttle in Mode B, the real-time rules you wire, and the run timeout as backstop. After a stop, lane death or real-time failure the test still reaches check_phase.</desc>
+<desc id="desc">Left, the phases of one test from top to bottom: every reset released; run_body() sends your stimulus and declares each output count; the base test waits for the declared counts, reporting a shortfall after output_deadline_cycles; a quiet window of quiet_cycles reports extra transactions; in paired mode the drain lets the model lane catch up and cuts a port that never pauses; check_phase reports counts, replay debts, unpaired ports, video and real-time results; the UVM error count sets the exit code. Right, five rules watch the whole run: joint stall in both modes, lane skew and lone lane in paired mode, model throttle in paired mode, the real-time rules you wire, and the run timeout as backstop. After a stop, lane death or real-time failure the test still reaches check_phase.</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
 <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
@@ -25,7 +25,7 @@
 <text x="48" y="398.68" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>quiet_cycles</tspan> [1000]; extras are errors</text>
 <text x="448" y="378" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_TXN_COUNT</tspan></text>
 <rect x="32" y="440" width="432" height="64" rx="8" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
-<text x="48" y="467.54" font-size="14" fill="#1f2328" font-weight="600">Drain, Mode B only</text>
+<text x="48" y="467.54" font-size="14" fill="#1f2328" font-weight="600">Drain, paired mode only</text>
 <text x="48" y="486.68" font-size="13" fill="#1f2328">model lane catches up; busy port cut</text>
 <text x="448" y="466" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_CUT</tspan></text>
 <rect x="32" y="528" width="432" height="72" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
@@ -48,11 +48,11 @@
 <text x="548" y="266" font-size="13" fill="#57606a">no port handshakes [200000]</text>
 <text x="900" y="266" font-size="13" fill="#1f2328" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_JOINT_STALL</tspan></text>
 <rect x="536" y="283.2" width="376" height="51.2" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
-<text x="548" y="305.2" font-size="13" fill="#1f2328" font-weight="600">Lane skew, lone lane, Mode B</text>
+<text x="548" y="305.2" font-size="13" fill="#1f2328" font-weight="600">Lane skew, lone lane, paired mode</text>
 <text x="548" y="325.2" font-size="13" fill="#57606a">one lane trails [200000]; it dies</text>
 <text x="900" y="325.2" font-size="13" fill="#1f2328" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_SKEW</tspan></text>
 <rect x="536" y="342.4" width="376" height="51.2" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
-<text x="548" y="364.4" font-size="13" fill="#1f2328" font-weight="600">Model throttle, Mode B</text>
+<text x="548" y="364.4" font-size="13" fill="#1f2328" font-weight="600">Model throttle, paired mode</text>
 <text x="548" y="384.4" font-size="13" fill="#57606a">model lane holds the RTL [1]</text>
 <text x="900" y="384.4" font-size="13" fill="#1f2328" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_MODEL_THROTTLE</tspan></text>
 <rect x="536" y="401.6" width="376" height="51.2" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
@@ -71,6 +71,6 @@
 <rect x="148.772" y="701" width="16" height="14" rx="3" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
 <text x="170.772" y="712" font-size="13" fill="#57606a">generated from the YAML</text>
 <rect x="380.726" y="701" width="16" height="14" rx="3" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
-<text x="402.726" y="712" font-size="13" fill="#57606a">both DUTs, Mode B</text>
+<text x="402.726" y="712" font-size="13" fill="#57606a">paired mode</text>
 </g>
 </svg>

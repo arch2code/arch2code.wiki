@@ -22,6 +22,6 @@
 
 **Verification**
 - [12 UVM Verification](12-UVM-Verification)
-- [13 UVM Mode B and the Model](13-UVM-Mode-B-And-The-Model)
+- [13 UVM Paired Mode and the Model](13-UVM-Paired-Mode-And-The-Model)
 - [14 Writing UVM Tests](14-Writing-UVM-Tests)
 - [15 UVM Sign-off and Debugging](15-UVM-Sign-Off-Debugging-And-Limits)

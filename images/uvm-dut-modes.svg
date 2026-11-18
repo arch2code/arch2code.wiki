@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="616" viewBox="0 0 960 616" role="img" aria-labelledby="title desc">
 <title id="title">The three DUT modes</title>
-<desc id="desc">Three panels. Model as DUT: the agents drive the SystemC model through generated BFMs; it checks your independent check, protocol, counts and the model contracts, and misses the RTL, X and Z, and a reset during the test. RTL as DUT: the agents drive the RTL in its HDL wrapper; it adds X and Z checks, timing bounds and reset recovery, and only your checks judge the data. Mode B, both: one agent drives the RTL lane and the model lane with the same stimulus, and a comparator pairs item n of one lane with item n of the other at every port; it misses a defect both share, timing, order across ports and raw outputs. The same tests run in all three.</desc>
+<desc id="desc">Three panels. Model as DUT: the agents drive the SystemC model through generated BFMs; it checks your independent check, protocol, counts and the model contracts, and misses the RTL, X and Z, and a reset during the test. RTL as DUT: the agents drive the RTL in its HDL wrapper; it adds X and Z checks, timing bounds and reset recovery, and only your checks judge the data. Paired mode, both: one agent drives the RTL lane and the model lane with the same stimulus, and a comparator pairs item n of one lane with item n of the other at every port; it misses a defect both share, timing, order across ports and raw outputs. The same tests run in all three.</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
 <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
@@ -9,17 +9,17 @@
 <g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
 <rect x="0.75" y="0.75" width="958.5" height="614.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
 <text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">The three DUT modes</text>
-<text x="32" y="68" font-size="14" fill="#57606a">One testbench, three snapshots, the same tests.</text>
+<text x="32" y="68" font-size="14" fill="#57606a">One testbench, three snapshots, the same tests. Single mode runs one DUT; paired mode runs both.</text>
 <rect x="32" y="96" width="280" height="496" rx="8" fill="#fbfcfd" stroke="#d0d7de" stroke-width="1.5"/>
 <text x="48" y="124" font-size="16" fill="#1f2328" font-weight="600">Model as DUT</text>
 <text x="296" y="124" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>--uvmDut model</tspan></text>
-<text x="48" y="146" font-size="13" fill="#57606a">before the RTL exists</text>
+<text x="48" y="146" font-size="13" fill="#57606a">single mode, before the RTL exists</text>
 <rect x="340" y="96" width="280" height="496" rx="8" fill="#fbfcfd" stroke="#d0d7de" stroke-width="1.5"/>
 <text x="356" y="124" font-size="16" fill="#1f2328" font-weight="600">RTL as DUT</text>
 <text x="604" y="124" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>--uvmDut rtl</tspan></text>
-<text x="356" y="146" font-size="13" fill="#57606a">from the first RTL drop</text>
+<text x="356" y="146" font-size="13" fill="#57606a">single mode, once the RTL runs</text>
 <rect x="648" y="96" width="280" height="496" rx="8" fill="#fbfcfd" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="664" y="124" font-size="16" fill="#1f2328" font-weight="600">Mode B</text>
+<text x="664" y="124" font-size="16" fill="#1f2328" font-weight="600">Paired mode</text>
 <text x="912" y="124" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>--uvmDut both</tspan></text>
 <text x="664" y="146" font-size="13" fill="#57606a">once RTL and model are stable</text>
 <rect x="48" y="168" width="248" height="48" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>

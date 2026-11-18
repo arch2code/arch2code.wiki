@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="888" viewBox="0 0 960 888" role="img" aria-labelledby="title desc">
 <title id="title">Reading a failing run</title>
-<desc id="desc">A decision flow from top to bottom. A run exits non-zero. Step 1, read the exit summary line: UVM reported errors leads on to step 2; uvm_done never rose means a UVM_FATAL, find it first; an A2C_XZ line is an RTL defect; does not match the snapshot means rebuild or fix the regression group; the test list is empty means the model registers its own tests. Step 2, did something end the run early: A2C_RUN_TIMEOUT or a Mode A A2C_JOINT_STALL names the waiting ports. Step 3, in Mode B find the first lane death or throttle: a trailing model lane, A2C_MODEL_THROTTLE or a memory access held for its credit is a model defect, a trailing RTL lane points at the RTL or its input. Step 4, read the first data failure: an A2C_MODEL_CMP alone means decide which side is wrong; an independent check failing on both lanes with no A2C_MODEL_CMP is a defect both share. Step 5, read the check_phase reports. Then repeat the run with the A2C_RERUN line and WAVES=1. Raise a bound only for a slow but correct DUT or model.</desc>
+<desc id="desc">A decision flow from top to bottom. A run exits non-zero. Step 1, read the exit summary line: UVM reported errors leads on to step 2; uvm_done never rose means a UVM_FATAL, find it first; an A2C_XZ line is an RTL defect; does not match the snapshot means rebuild or fix the regression group; the test list is empty means the model registers its own tests. Step 2, did something end the run early: A2C_RUN_TIMEOUT or a single-mode A2C_JOINT_STALL names the waiting ports. Step 3, in paired mode find the first lane death or throttle: a trailing model lane, A2C_MODEL_THROTTLE or a memory access held for its credit is a model defect, a trailing RTL lane points at the RTL or its input. Step 4, read the first data failure: an A2C_MODEL_CMP alone means decide which side is wrong; an independent check failing on both lanes with no A2C_MODEL_CMP is a defect both share. Step 5, read the check_phase reports. Then repeat the run with the A2C_RERUN line and WAVES=1. Raise a bound only for a slow but correct DUT or model.</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
 <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
@@ -35,7 +35,7 @@
 <rect x="32" y="524" width="392" height="48" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
 <circle cx="56" cy="548" r="12" fill="#8c959f" stroke="none"/>
 <text x="56" y="552.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
-<text x="80" y="553" font-size="14" fill="#1f2328" font-weight="600">Mode B: first lane death or throttle?</text>
+<text x="80" y="553" font-size="14" fill="#1f2328" font-weight="600">Paired: first lane death or throttle?</text>
 <rect x="32" y="644" width="392" height="48" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
 <circle cx="56" cy="668" r="12" fill="#8c959f" stroke="none"/>
 <text x="56" y="672.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
@@ -70,7 +70,7 @@
 <polyline points="456,264 456,320 488,320" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
 <polyline points="456,264 456,376 488,376" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
 <rect x="488" y="432" width="440" height="48" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
-<text x="502" y="451.18" font-size="13" fill="#1f2328" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_RUN_TIMEOUT</tspan>, Mode A <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_JOINT_STALL</tspan></text>
+<text x="502" y="451.18" font-size="13" fill="#1f2328" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_RUN_TIMEOUT</tspan>, single-mode <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_JOINT_STALL</tspan></text>
 <text x="502" y="470.18" font-size="13" fill="#1f2328">it names the waiting ports</text>
 <polyline points="424,456 488,456" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
 <rect x="440.767" y="437.5" width="30.4656" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>

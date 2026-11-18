@@ -31,7 +31,7 @@
 <text x="744" y="116" font-size="15" fill="#1f2328" font-weight="600">Sign-off</text>
 <text x="744" y="140" font-size="13" fill="#57606a">all three groups</text>
 <text x="744" y="176" font-size="13" fill="#1f2328">on Xcelium and VCS;</text>
-<text x="744" y="196" font-size="13" fill="#1f2328">Mode B keeps the</text>
+<text x="744" y="196" font-size="13" fill="#1f2328">paired mode keeps the</text>
 <text x="744" y="216" font-size="13" fill="#1f2328">model trustworthy</text>
 <polyline points="232,164 264,164" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
 <polyline points="464,164 496,164" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
