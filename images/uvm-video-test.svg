@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="456" viewBox="0 0 960 456" role="img" aria-labelledby="title desc">
+<title id="title">Video framing tests</title>
+<desc id="desc">The video library plans frames from a2c_video_cfg (geometry, blanking and the corner) in a2c_video_seq; your adapter turns each frame, line and pixel into items for the input agent, which drives the DUT lanes. On the output side the output monitor of each lane feeds an a2c_video_checker, which compares the lane with the frames your contract expects of the planned frames. The model is never read, so the check is independent by construction.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
+<linearGradient id="bothfill" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="#e2f4f0"/><stop offset="0.5" stop-color="#f0eafd"/></linearGradient>
+</defs>
+<g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<rect x="0.75" y="0.75" width="958.5" height="454.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">Video framing tests</text>
+<text x="32" y="68" font-size="14" fill="#57606a">You write the adapter, the contract, four hooks and one macro line.</text>
+<rect x="32" y="112" width="168" height="72" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="116" y="133.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>a2c_video_cfg</tspan></text>
+<text x="116" y="152.68" font-size="13" fill="#1f2328" text-anchor="middle">geometry,</text>
+<text x="116" y="171.68" font-size="13" fill="#1f2328" text-anchor="middle">blanking, corner</text>
+<rect x="224" y="112" width="168" height="72" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="308" y="143.18" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>a2c_video_seq</tspan></text>
+<text x="308" y="162.18" font-size="13" fill="#1f2328" text-anchor="middle">planned frames</text>
+<rect x="416" y="112" width="168" height="72" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="500" y="133.68" font-size="13" fill="#9a4a0b" font-weight="600" text-anchor="middle">Adapter</text>
+<text x="500" y="152.68" font-size="13" fill="#1f2328" text-anchor="middle">frame, line, pixel</text>
+<text x="500" y="171.68" font-size="13" fill="#1f2328" text-anchor="middle">to item</text>
+<rect x="608" y="112" width="168" height="72" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="692" y="143.18" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle">Input agent</text>
+<text x="692" y="162.18" font-size="13" fill="#1f2328" text-anchor="middle">sequencer, driver</text>
+<rect x="800" y="112" width="128" height="232" rx="8" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
+<text x="864" y="214.04" font-size="14" fill="#1f2328" font-weight="600" text-anchor="middle">DUT lanes</text>
+<text x="864" y="233.18" font-size="13" fill="#1f2328" text-anchor="middle">RTL, model</text>
+<text x="864" y="252.18" font-size="13" fill="#1f2328" text-anchor="middle">or both</text>
+<polyline points="200,148 224,148" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="392,148 416,148" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="584,148 608,148" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="776,148 800,148" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="224" y="272" width="168" height="72" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="308" y="303.18" font-size="13" fill="#9a4a0b" font-weight="600" text-anchor="middle">Contract</text>
+<text x="308" y="322.18" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>expected_frames()</tspan></text>
+<rect x="416" y="272" width="168" height="72" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="500" y="303.18" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>a2c_video_checker</tspan></text>
+<text x="500" y="322.18" font-size="13" fill="#1f2328" text-anchor="middle">one per lane</text>
+<rect x="608" y="272" width="168" height="72" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="692" y="303.18" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle">Output monitor</text>
+<text x="692" y="322.18" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>mon</tspan>, <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>model_mon</tspan></text>
+<polyline points="800,308 776,308" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="608,308 584,308" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="392,308 416,308" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="308,184 308,272" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="312" y="219.5" width="110.013" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="316" y="232" font-size="13" fill="#57606a">planned frames</text>
+<rect x="32" y="272" width="168" height="72" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="116" y="303.18" font-size="13" fill="#1f2328" text-anchor="middle">the model is</text>
+<text x="116" y="322.18" font-size="13" fill="#1f2328" text-anchor="middle">never read</text>
+<text x="32" y="384" font-size="13" fill="#57606a">The checker compares each lane with what the contract says a correct DUT makes of the planned frames.</text>
+<rect x="32" y="421" width="16" height="14" rx="3" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="54" y="432" font-size="13" fill="#57606a">you write</text>
+<rect x="148.772" y="421" width="16" height="14" rx="3" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="170.772" y="432" font-size="13" fill="#57606a">base library</text>
+<rect x="283.415" y="421" width="16" height="14" rx="3" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
+<text x="305.415" y="432" font-size="13" fill="#57606a">both DUTs, Mode B</text>
+</g>
+</svg>

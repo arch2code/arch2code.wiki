@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="424" viewBox="0 0 960 424" role="img" aria-labelledby="title desc">
+<title id="title">From block YAML to a verdict</title>
+<desc id="desc">Five steps left to right. You mark the block hasUvm in its YAML. make db checks that the block qualifies and names the cause when it does not. make newmodule scaffolds the test package once, and make gen rewrites only the generated spans after every YAML change. make uvm_snapshots builds three snapshots: model, rtl and both. dutRun.py runs one test on one snapshot and the UVM error count sets the exit code; a regression file per vendor runs the list.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
+<linearGradient id="bothfill" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="#e2f4f0"/><stop offset="0.5" stop-color="#f0eafd"/></linearGradient>
+</defs>
+<g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<rect x="0.75" y="0.75" width="958.5" height="422.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">From block YAML to a verdict</text>
+<circle cx="44" cy="100" r="12" fill="#8c959f" stroke="none"/>
+<text x="44" y="104.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="64" y="105" font-size="15" fill="#1f2328" font-weight="600">Describe</text>
+<circle cx="228" cy="100" r="12" fill="#8c959f" stroke="none"/>
+<text x="228" y="104.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="248" y="105" font-size="15" fill="#1f2328" font-weight="600">Check</text>
+<circle cx="412" cy="100" r="12" fill="#8c959f" stroke="none"/>
+<text x="412" y="104.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="432" y="105" font-size="15" fill="#1f2328" font-weight="600">Generate</text>
+<circle cx="596" cy="100" r="12" fill="#8c959f" stroke="none"/>
+<text x="596" y="104.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="616" y="105" font-size="15" fill="#1f2328" font-weight="600">Build</text>
+<circle cx="780" cy="100" r="12" fill="#8c959f" stroke="none"/>
+<text x="780" y="104.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="800" y="105" font-size="15" fill="#1f2328" font-weight="600">Run</text>
+<rect x="32" y="128" width="160" height="72" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="112" y="159.54" font-size="14" fill="#9a4a0b" font-weight="600" text-anchor="middle">Block YAML</text>
+<text x="112" y="178.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>hasUvm: true</tspan></text>
+<rect x="216" y="128" width="160" height="72" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="296" y="159.54" font-size="14" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>make db</tspan></text>
+<text x="296" y="178.68" font-size="13" fill="#1f2328" text-anchor="middle">validates the block</text>
+<rect x="400" y="128" width="160" height="72" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="480" y="159.54" font-size="14" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>make gen</tspan></text>
+<text x="480" y="178.68" font-size="13" fill="#1f2328" text-anchor="middle">after every change</text>
+<rect x="584" y="128" width="160" height="72" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="664" y="159.54" font-size="14" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>uvm_snapshots</tspan></text>
+<text x="664" y="178.68" font-size="13" fill="#1f2328" text-anchor="middle">make target</text>
+<rect x="768" y="128" width="160" height="72" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="848" y="159.54" font-size="14" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>dutRun.py</tspan></text>
+<text x="848" y="178.68" font-size="13" fill="#1f2328" text-anchor="middle">one test, one seed</text>
+<polyline points="192,164 216,164" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="376,164 400,164" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="560,164 584,164" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="744,164 768,164" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="32" y="240" width="160" height="128" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="112" y="270.68" font-size="13" fill="#9a4a0b" font-weight="600" text-anchor="middle">It also needs</text>
+<text x="112" y="289.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>hasVl: true</tspan></text>
+<text x="112" y="308.68" font-size="13" fill="#1f2328" text-anchor="middle">agents for its ports</text>
+<text x="112" y="327.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>apb</tspan> register bus</text>
+<text x="112" y="346.68" font-size="13" fill="#1f2328" text-anchor="middle">clocks over 200 ps</text>
+<polyline points="112,200 112,240" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<rect x="216" y="240" width="160" height="128" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="296" y="280.18" font-size="13" fill="#1f2328" text-anchor="middle">Stops on a block</text>
+<text x="296" y="299.18" font-size="13" fill="#1f2328" text-anchor="middle">that cannot get</text>
+<text x="296" y="318.18" font-size="13" fill="#1f2328" text-anchor="middle">a bench, and</text>
+<text x="296" y="337.18" font-size="13" fill="#1f2328" text-anchor="middle">names the cause</text>
+<polyline points="296,200 296,240" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="400" y="240" width="160" height="56" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="480" y="263.18" font-size="13" fill="#1f2328" text-anchor="middle">scaffolded once by</text>
+<text x="480" y="282.18" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>make newmodule</tspan></text>
+<rect x="400" y="312" width="160" height="56" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="480" y="335.18" font-size="13" fill="#1f2328" text-anchor="middle">generated spans,</text>
+<text x="480" y="354.18" font-size="13" fill="#1f2328" text-anchor="middle">rewritten by gen</text>
+<polyline points="480,200 480,240" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="584" y="240" width="160" height="32" rx="8" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="664" y="260.7" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>model</tspan> snapshot</text>
+<rect x="584" y="288" width="160" height="32" rx="8" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="664" y="308.7" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>rtl</tspan> snapshot</text>
+<rect x="584" y="336" width="160" height="32" rx="8" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
+<text x="664" y="356.7" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>both</tspan> snapshot</text>
+<polyline points="664,200 664,240" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="768" y="240" width="160" height="56" rx="8" fill="#e8f5eb" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="848" y="263.18" font-size="13" fill="#1f2328" text-anchor="middle">exit code from the</text>
+<text x="848" y="282.18" font-size="13" fill="#1f2328" text-anchor="middle">UVM error count</text>
+<rect x="768" y="312" width="160" height="56" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="848" y="335.18" font-size="13" fill="#1f2328" text-anchor="middle">regression file</text>
+<text x="848" y="354.18" font-size="13" fill="#1f2328" text-anchor="middle">per vendor</text>
+<polyline points="848,200 848,240" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="32" y="389" width="16" height="14" rx="3" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="54" y="400" font-size="13" fill="#57606a">you write</text>
+<rect x="148.772" y="389" width="16" height="14" rx="3" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="170.772" y="400" font-size="13" fill="#57606a">generated from the YAML</text>
+<rect x="380.726" y="389" width="16" height="14" rx="3" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="402.726" y="400" font-size="13" fill="#57606a">SystemC side, model lane</text>
+<rect x="616.642" y="389" width="16" height="14" rx="3" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="638.642" y="400" font-size="13" fill="#57606a">RTL, DUT lane</text>
+<rect x="766.681" y="389" width="16" height="14" rx="3" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
+<text x="788.681" y="400" font-size="13" fill="#57606a">both DUTs, Mode B</text>
+</g>
+</svg>

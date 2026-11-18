@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
+<title id="title">How a test ends</title>
+<desc id="desc">Left, the phases of one test from top to bottom: every reset released; run_body() sends your stimulus and declares each output count; the base test waits for the declared counts, reporting a shortfall after output_deadline_cycles; a quiet window of quiet_cycles reports extra transactions; in Mode B the drain lets the model lane catch up and cuts a port that never pauses; check_phase reports counts, replay debts, unpaired ports, video and real-time results; the UVM error count sets the exit code. Right, five rules watch the whole run: joint stall in both modes, lane skew and lone lane in Mode B, model throttle in Mode B, the real-time rules you wire, and the run timeout as backstop. After a stop, lane death or real-time failure the test still reaches check_phase.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
+<linearGradient id="bothfill" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="#e2f4f0"/><stop offset="0.5" stop-color="#f0eafd"/></linearGradient>
+</defs>
+<g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<rect x="0.75" y="0.75" width="958.5" height="734.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">How a test ends</text>
+<text x="32" y="68" font-size="14" fill="#57606a">Counts end the test, not a drain time. Defaults in brackets, in clocks.</text>
+<rect x="32" y="104" width="432" height="48" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="48" y="123.54" font-size="14" fill="#1d4fa8" font-weight="600">Resets released</text>
+<text x="48" y="142.68" font-size="13" fill="#1f2328">each reset asserted, then released</text>
+<rect x="32" y="176" width="432" height="64" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="48" y="203.54" font-size="14" fill="#9a4a0b" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>run_body()</tspan></text>
+<text x="48" y="222.68" font-size="13" fill="#1f2328">your stimulus; <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>expect_count()</tspan> per output</text>
+<rect x="32" y="264" width="432" height="64" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="48" y="291.54" font-size="14" fill="#1d4fa8" font-weight="600">Wait for the counts</text>
+<text x="48" y="310.68" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>output_deadline_cycles</tspan> [200000]</text>
+<text x="448" y="290" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_TXN_COUNT</tspan></text>
+<rect x="32" y="352" width="432" height="64" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="48" y="379.54" font-size="14" fill="#1d4fa8" font-weight="600">Quiet window</text>
+<text x="48" y="398.68" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>quiet_cycles</tspan> [1000]; extras are errors</text>
+<text x="448" y="378" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_TXN_COUNT</tspan></text>
+<rect x="32" y="440" width="432" height="64" rx="8" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
+<text x="48" y="467.54" font-size="14" fill="#1f2328" font-weight="600">Drain, Mode B only</text>
+<text x="48" y="486.68" font-size="13" fill="#1f2328">model lane catches up; busy port cut</text>
+<text x="448" y="466" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_CUT</tspan></text>
+<rect x="32" y="528" width="432" height="72" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="48" y="550.04" font-size="14" fill="#1d4fa8" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>check_phase</tspan></text>
+<text x="48" y="569.18" font-size="13" fill="#1f2328">counts, replay debts, unpaired ports,</text>
+<text x="48" y="588.18" font-size="13" fill="#1f2328">video frames, real-time summary</text>
+<rect x="32" y="624" width="432" height="48" rx="8" fill="#e8f5eb" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="48" y="643.54" font-size="14" fill="#116329" font-weight="600">Verdict</text>
+<text x="48" y="662.68" font-size="13" fill="#1f2328">UVM error count sets the exit code</text>
+<polyline points="72,152 72,176" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="72,240 72,264" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="72,328 72,352" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="72,416 72,440" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="72,504 72,528" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="72,600 72,624" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="520" y="176" width="408" height="352" rx="8" fill="#fbfcfd" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="536" y="204" font-size="15" fill="#1f2328" font-weight="600">Watching the whole run</text>
+<rect x="536" y="224" width="376" height="51.2" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="548" y="246" font-size="13" fill="#1f2328" font-weight="600">Joint stall, both modes</text>
+<text x="548" y="266" font-size="13" fill="#57606a">no port handshakes [200000]</text>
+<text x="900" y="266" font-size="13" fill="#1f2328" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_JOINT_STALL</tspan></text>
+<rect x="536" y="283.2" width="376" height="51.2" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="548" y="305.2" font-size="13" fill="#1f2328" font-weight="600">Lane skew, lone lane, Mode B</text>
+<text x="548" y="325.2" font-size="13" fill="#57606a">one lane trails [200000]; it dies</text>
+<text x="900" y="325.2" font-size="13" fill="#1f2328" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_SKEW</tspan></text>
+<rect x="536" y="342.4" width="376" height="51.2" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="548" y="364.4" font-size="13" fill="#1f2328" font-weight="600">Model throttle, Mode B</text>
+<text x="548" y="384.4" font-size="13" fill="#57606a">model lane holds the RTL [1]</text>
+<text x="900" y="384.4" font-size="13" fill="#1f2328" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_MODEL_THROTTLE</tspan></text>
+<rect x="536" y="401.6" width="376" height="51.2" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="548" y="423.6" font-size="13" fill="#1f2328" font-weight="600">Real-time rules you wire</text>
+<text x="548" y="443.6" font-size="13" fill="#57606a">a stream stalls or falls behind</text>
+<text x="900" y="443.6" font-size="13" fill="#1f2328" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_RT_*</tspan></text>
+<rect x="536" y="460.8" width="376" height="51.2" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<text x="548" y="482.8" font-size="13" fill="#1f2328" font-weight="600">Run timeout, the backstop</text>
+<text x="548" y="502.8" font-size="13" fill="#57606a">2500000 + 20 per unit of work</text>
+<text x="900" y="502.8" font-size="13" fill="#1f2328" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_RUN_TIMEOUT</tspan></text>
+<polyline points="724,528 724,564 464,564" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="506.427" y="543.5" width="191.146" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="602" y="556" font-size="13" fill="#57606a" text-anchor="middle">a stopped run still gets here</text>
+<rect x="32" y="701" width="16" height="14" rx="3" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="54" y="712" font-size="13" fill="#57606a">you write</text>
+<rect x="148.772" y="701" width="16" height="14" rx="3" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="170.772" y="712" font-size="13" fill="#57606a">generated from the YAML</text>
+<rect x="380.726" y="701" width="16" height="14" rx="3" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
+<text x="402.726" y="712" font-size="13" fill="#57606a">both DUTs, Mode B</text>
+</g>
+</svg>

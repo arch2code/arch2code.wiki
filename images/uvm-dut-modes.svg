@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="616" viewBox="0 0 960 616" role="img" aria-labelledby="title desc">
+<title id="title">The three DUT modes</title>
+<desc id="desc">Three panels. Model as DUT: the agents drive the SystemC model through generated BFMs; it checks your independent check, protocol, counts and the model contracts, and misses the RTL, X and Z, and a reset during the test. RTL as DUT: the agents drive the RTL in its HDL wrapper; it adds X and Z checks, timing bounds and reset recovery, and only your checks judge the data. Mode B, both: one agent drives the RTL lane and the model lane with the same stimulus, and a comparator pairs item n of one lane with item n of the other at every port; it misses a defect both share, timing, order across ports and raw outputs. The same tests run in all three.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
+<linearGradient id="bothfill" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="#e2f4f0"/><stop offset="0.5" stop-color="#f0eafd"/></linearGradient>
+</defs>
+<g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<rect x="0.75" y="0.75" width="958.5" height="614.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">The three DUT modes</text>
+<text x="32" y="68" font-size="14" fill="#57606a">One testbench, three snapshots, the same tests.</text>
+<rect x="32" y="96" width="280" height="496" rx="8" fill="#fbfcfd" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="48" y="124" font-size="16" fill="#1f2328" font-weight="600">Model as DUT</text>
+<text x="296" y="124" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>--uvmDut model</tspan></text>
+<text x="48" y="146" font-size="13" fill="#57606a">before the RTL exists</text>
+<rect x="340" y="96" width="280" height="496" rx="8" fill="#fbfcfd" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="356" y="124" font-size="16" fill="#1f2328" font-weight="600">RTL as DUT</text>
+<text x="604" y="124" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>--uvmDut rtl</tspan></text>
+<text x="356" y="146" font-size="13" fill="#57606a">from the first RTL drop</text>
+<rect x="648" y="96" width="280" height="496" rx="8" fill="#fbfcfd" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="664" y="124" font-size="16" fill="#1f2328" font-weight="600">Mode B</text>
+<text x="912" y="124" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>--uvmDut both</tspan></text>
+<text x="664" y="146" font-size="13" fill="#57606a">once RTL and model are stable</text>
+<rect x="48" y="168" width="248" height="48" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="172" y="196.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle">a2c agents</text>
+<rect x="356" y="168" width="248" height="48" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="480" y="196.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle">a2c agents</text>
+<rect x="664" y="168" width="248" height="48" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="788" y="196.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>a2c_lane_driver</tspan></text>
+<rect x="48" y="248" width="248" height="40" rx="8" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="172" y="272.68" font-size="13" fill="#1f2328" text-anchor="middle">generated BFMs</text>
+<rect x="48" y="320" width="248" height="40" rx="8" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="172" y="344.68" font-size="13" fill="#1f2328" text-anchor="middle">SystemC model, untimed</text>
+<polyline points="172,216 172,248" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<polyline points="172,288 172,320" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<rect x="356" y="248" width="248" height="112" rx="8" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="480" y="280.18" font-size="13" fill="#5b2fb0" font-weight="600" text-anchor="middle">RTL</text>
+<text x="480" y="299.18" font-size="13" fill="#1f2328" text-anchor="middle">in its HDL wrapper,</text>
+<text x="480" y="318.18" font-size="13" fill="#1f2328" text-anchor="middle">X and Z checker</text>
+<text x="480" y="337.18" font-size="13" fill="#1f2328" text-anchor="middle">on every port</text>
+<polyline points="480,216 480,248" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<rect x="664" y="248" width="116" height="56" rx="8" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="722" y="271.18" font-size="13" fill="#5b2fb0" font-weight="600" text-anchor="middle">RTL</text>
+<text x="722" y="290.18" font-size="13" fill="#1f2328" text-anchor="middle">DUT lane</text>
+<rect x="796" y="248" width="116" height="56" rx="8" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="854" y="271.18" font-size="13" fill="#0b6157" font-weight="600" text-anchor="middle">model</text>
+<text x="854" y="290.18" font-size="13" fill="#1f2328" text-anchor="middle">model lane</text>
+<rect x="664" y="328" width="248" height="32" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="788" y="348.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>model_cmp</tspan>: item n = item n</text>
+<polyline points="722,216 722,248" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<polyline points="854,216 854,248" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<polyline points="722,304 722,328" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="854,304 854,328" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="48" y="392" font-size="13" fill="#116329" font-weight="600">Checks</text>
+<text x="48" y="414" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="64" y="414" font-size="13" fill="#1f2328">your independent check</text>
+<text x="48" y="434" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="64" y="434" font-size="13" fill="#1f2328">protocol at every port</text>
+<text x="48" y="454" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="64" y="454" font-size="13" fill="#1f2328">transaction counts</text>
+<text x="48" y="474" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="64" y="474" font-size="13" fill="#1f2328">the model's BFM contracts</text>
+<text x="48" y="504" font-size="13" fill="#a40e26" font-weight="600">Does not check</text>
+<text x="48" y="526" font-size="13" fill="#a40e26" font-weight="600">−</text>
+<text x="64" y="526" font-size="13" fill="#1f2328">the RTL, X and Z</text>
+<text x="48" y="546" font-size="13" fill="#a40e26" font-weight="600">−</text>
+<text x="64" y="546" font-size="13" fill="#1f2328">timing (measured only)</text>
+<text x="48" y="566" font-size="13" fill="#a40e26" font-weight="600">−</text>
+<text x="64" y="566" font-size="13" fill="#1f2328">a reset during the test</text>
+<text x="356" y="392" font-size="13" fill="#116329" font-weight="600">Checks</text>
+<text x="356" y="414" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="372" y="414" font-size="13" fill="#1f2328">your independent check</text>
+<text x="356" y="434" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="372" y="434" font-size="13" fill="#1f2328">protocol and counts</text>
+<text x="356" y="454" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="372" y="454" font-size="13" fill="#1f2328">X and Z on every port</text>
+<text x="356" y="474" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="372" y="474" font-size="13" fill="#1f2328">timing bounds, reset recovery</text>
+<text x="356" y="504" font-size="13" fill="#a40e26" font-weight="600">Does not check</text>
+<text x="356" y="526" font-size="13" fill="#a40e26" font-weight="600">−</text>
+<text x="372" y="526" font-size="13" fill="#1f2328">outputs your checks do</text>
+<text x="372" y="546" font-size="13" fill="#1f2328">not predict; your check is</text>
+<text x="372" y="566" font-size="13" fill="#1f2328">the only data reference</text>
+<text x="664" y="392" font-size="13" fill="#116329" font-weight="600">Checks</text>
+<text x="664" y="414" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="680" y="414" font-size="13" fill="#1f2328">everything RTL as DUT does</text>
+<text x="664" y="434" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="680" y="434" font-size="13" fill="#1f2328">RTL against the model at</text>
+<text x="680" y="454" font-size="13" fill="#1f2328">every port, in order</text>
+<text x="664" y="474" font-size="13" fill="#116329" font-weight="600">+</text>
+<text x="680" y="474" font-size="13" fill="#1f2328">model throttling the RTL</text>
+<text x="664" y="504" font-size="13" fill="#a40e26" font-weight="600">Does not check</text>
+<text x="664" y="526" font-size="13" fill="#a40e26" font-weight="600">−</text>
+<text x="680" y="526" font-size="13" fill="#1f2328">a defect both share</text>
+<text x="664" y="546" font-size="13" fill="#a40e26" font-weight="600">−</text>
+<text x="680" y="546" font-size="13" fill="#1f2328">timing, order across ports</text>
+<text x="664" y="566" font-size="13" fill="#a40e26" font-weight="600">−</text>
+<text x="680" y="566" font-size="13" fill="#1f2328">raw outputs, mid-test reset</text>
+</g>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="752" viewBox="0 0 960 752" role="img" aria-labelledby="title desc">
+<title id="title">Bench architecture</title>
+<desc id="desc">The SystemC simulation, sc_main, stays the root. It generates the clocks and resets, holds the SystemC model behind its BFMs in the model and both runs, and reads the verdict from two pins. Inside it the generated UVM testbench module holds the UVM test and environment. Your tests extend the generated base test. Your environment subclass extends the generated environment and adds scoreboards, plan coverage and real-time checkers, which subscribe to each agent monitor analysis port. The generated environment holds one agent per DUT port, a counter per counted output, a digest per port, the register model and, in Mode B, a comparator per port. The RTL sits in its generated HDL wrapper with an X and Z checker on every port, in the rtl and both runs. Agents reach the RTL through the DUT lane pins and the model through pins toward the SystemC BFMs.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
+<linearGradient id="bothfill" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="#e2f4f0"/><stop offset="0.5" stop-color="#f0eafd"/></linearGradient>
+</defs>
+<g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<rect x="0.75" y="0.75" width="958.5" height="750.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">Bench architecture</text>
+<rect x="24" y="88" width="912" height="600" rx="8" fill="#f3fbf9" stroke="#13897c" stroke-width="1.5"/>
+<text x="40" y="114" font-size="14" fill="#0b6157" font-weight="600">SystemC simulation, <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>sc_main</tspan></text>
+<text x="920" y="114" font-size="13" fill="#57606a" text-anchor="end">as in every arch2code testbench</text>
+<rect x="48" y="152" width="176" height="96" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="136" y="186.04" font-size="14" fill="#1d4fa8" font-weight="600" text-anchor="middle">Clocks, resets</text>
+<text x="136" y="205.18" font-size="13" fill="#1f2328" text-anchor="middle">released after each</text>
+<text x="136" y="224.18" font-size="13" fill="#1f2328" text-anchor="middle">reset's cycles</text>
+<rect x="48" y="304" width="176" height="136" rx="8" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="136" y="348.54" font-size="14" fill="#0b6157" font-weight="600" text-anchor="middle">SystemC model</text>
+<text x="136" y="367.68" font-size="13" fill="#1f2328" text-anchor="middle">yours, behind</text>
+<text x="136" y="386.68" font-size="13" fill="#1f2328" text-anchor="middle">generated BFMs</text>
+<text x="136" y="405.68" font-size="13" fill="#57606a" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>model</tspan>, <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>both</tspan> runs</text>
+<rect x="48" y="536" width="176" height="112" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="136" y="578.04" font-size="14" fill="#1d4fa8" font-weight="600" text-anchor="middle">Verdict</text>
+<text x="136" y="597.18" font-size="13" fill="#1f2328" text-anchor="middle">error count sets</text>
+<text x="136" y="616.18" font-size="13" fill="#1f2328" text-anchor="middle">the exit code</text>
+<rect x="328" y="120" width="584" height="544" rx="8" fill="#fbfcfd" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="344" y="146" font-size="14" fill="#57606a" font-weight="600">UVM testbench module</text>
+<text x="896" y="146" font-size="13" fill="#57606a" text-anchor="end"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;stem&gt;_uvm_tb.sv</tspan></text>
+<rect x="352" y="160" width="232" height="72" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="468" y="191.54" font-size="14" fill="#9a4a0b" font-weight="600" text-anchor="middle">Your tests</text>
+<text x="468" y="210.68" font-size="13" fill="#1f2328" text-anchor="middle">stimulus in <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>run_body()</tspan></text>
+<rect x="656" y="160" width="232" height="72" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="772" y="182.04" font-size="14" fill="#1d4fa8" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_base_test</tspan></text>
+<text x="772" y="201.18" font-size="13" fill="#1f2328" text-anchor="middle">reset, end of test,</text>
+<text x="772" y="220.18" font-size="13" fill="#1f2328" text-anchor="middle">run timeout, knobs</text>
+<polyline points="584,196 656,196" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="590.087" y="173.5" width="59.8253" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="620" y="186" font-size="13" fill="#57606a" text-anchor="middle">extends</text>
+<rect x="352" y="256" width="536" height="304" rx="8" fill="#fff9f2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="368" y="282" font-size="14" fill="#9a4a0b" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_tb_env</tspan></text>
+<text x="872" y="282" font-size="13" fill="#57606a" text-anchor="end">extends <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_env</tspan></text>
+<rect x="376" y="296" width="136" height="28" rx="14.0" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="444" y="314.68" font-size="13" fill="#1f2328" text-anchor="middle">plan coverage</text>
+<rect x="560" y="296" width="120" height="28" rx="14.0" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="620" y="314.68" font-size="13" fill="#1f2328" text-anchor="middle">scoreboards</text>
+<rect x="704" y="296" width="168" height="28" rx="14.0" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="788" y="314.68" font-size="13" fill="#1f2328" text-anchor="middle">real-time checkers</text>
+<rect x="364" y="344" width="512" height="200" rx="8" fill="#f4f8fe" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="380" y="370" font-size="14" fill="#1d4fa8" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_env</tspan></text>
+<text x="860" y="370" font-size="13" fill="#57606a" text-anchor="end">generated</text>
+<rect x="380" y="392" width="152" height="80" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="456" y="417.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>cmd_agent</tspan></text>
+<text x="456" y="436.68" font-size="13" fill="#1f2328" text-anchor="middle">drives an input</text>
+<text x="456" y="455.68" font-size="13" fill="#57606a" text-anchor="middle">Mode B compare</text>
+<rect x="544" y="392" width="152" height="80" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="620" y="417.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>out_agent</tspan></text>
+<text x="620" y="436.68" font-size="13" fill="#1f2328" text-anchor="middle">serves an output</text>
+<text x="620" y="455.68" font-size="13" fill="#57606a" text-anchor="middle">Mode B compare</text>
+<rect x="708" y="392" width="152" height="80" rx="8" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="784" y="417.68" font-size="13" fill="#1f2328" font-weight="600" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>apb_agent</tspan></text>
+<text x="784" y="436.68" font-size="13" fill="#1f2328" text-anchor="middle">register bus</text>
+<text x="784" y="455.68" font-size="13" fill="#57606a" text-anchor="middle">Mode B compare</text>
+<rect x="468" y="492" width="140" height="28" rx="14.0" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="538" y="510.68" font-size="13" fill="#1f2328" text-anchor="middle">counters, digests</text>
+<rect x="632" y="492" width="140" height="28" rx="14.0" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="702" y="510.68" font-size="13" fill="#1f2328" text-anchor="middle">register model</text>
+<polyline points="620,392 620,324" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="624" y="371.5" width="54.9584" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="628" y="384" font-size="13" fill="#57606a"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>mon.ap</tspan></text>
+<rect x="352" y="584" width="536" height="56" rx="8" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="620" y="607.04" font-size="14" fill="#5b2fb0" font-weight="600" text-anchor="middle">RTL in its generated HDL wrapper</text>
+<text x="620" y="626.68" font-size="13" fill="#1f2328" text-anchor="middle">X and Z checker on every port; <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>rtl</tspan> and <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>both</tspan> runs</text>
+<polyline points="456,472 456,584" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<polyline points="620,472 620,584" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<polyline points="784,472 784,584" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<rect x="488.79" y="564.5" width="98.4191" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="538" y="577" font-size="13" fill="#57606a" text-anchor="middle">DUT lane pins</text>
+<polyline points="328,372 224,372" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)" marker-start="url(#ahs)"/>
+<rect x="236.256" y="333.5" width="79.4878" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="276" y="346" font-size="13" fill="#57606a" text-anchor="middle">model pins</text>
+<rect x="246.216" y="349.5" width="59.5673" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="276" y="362" font-size="13" fill="#57606a" text-anchor="middle">to BFMs</text>
+<polyline points="224,200 328,200" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="227.939" y="177.5" width="96.1217" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="276" y="190" font-size="13" fill="#57606a" text-anchor="middle">clocks, resets</text>
+<polyline points="328,592 224,592" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="238.629" y="553.5" width="74.7428" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="276" y="566" font-size="13" fill="#57606a" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>uvm_done</tspan>,</text>
+<rect x="232.868" y="569.5" width="86.2641" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="276" y="582" font-size="13" fill="#57606a" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>uvm_errors</tspan></text>
+<rect x="32" y="717" width="16" height="14" rx="3" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="54" y="728" font-size="13" fill="#57606a">you write</text>
+<rect x="148.772" y="717" width="16" height="14" rx="3" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="170.772" y="728" font-size="13" fill="#57606a">generated from the YAML</text>
+<rect x="380.726" y="717" width="16" height="14" rx="3" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="402.726" y="728" font-size="13" fill="#57606a">base library</text>
+<rect x="515.369" y="717" width="16" height="14" rx="3" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="537.369" y="728" font-size="13" fill="#57606a">SystemC side, model lane</text>
+<rect x="751.284" y="717" width="16" height="14" rx="3" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="773.284" y="728" font-size="13" fill="#57606a">RTL, DUT lane</text>
+</g>
+</svg>

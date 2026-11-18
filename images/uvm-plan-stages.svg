@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="272" viewBox="0 0 960 272" role="img" aria-labelledby="title desc">
+<title id="title">Where each mode sits in the plan</title>
+<desc id="desc">Four stages left to right. When the model is ready, run the model group: write sequences, independent checks and tests against the model. From the first RTL drop, run the rtl group: the same tests plus back-pressure, framing corners, resets, real-time bounds and coverage. When RTL and model are both stable, add the both group: every test also proves the RTL matches the model at every port. For regression and sign-off, keep all three groups on both vendors.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
+<linearGradient id="bothfill" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="#e2f4f0"/><stop offset="0.5" stop-color="#f0eafd"/></linearGradient>
+</defs>
+<g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<rect x="0.75" y="0.75" width="958.5" height="270.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">Where each mode sits in the plan</text>
+<rect x="32" y="88" width="200" height="152" rx="8" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="48" y="116" font-size="15" fill="#1f2328" font-weight="600">Model ready</text>
+<text x="48" y="140" font-size="13" fill="#57606a"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>model</tspan> group</text>
+<text x="48" y="176" font-size="13" fill="#1f2328">bring up sequences,</text>
+<text x="48" y="196" font-size="13" fill="#1f2328">checks and tests; fix</text>
+<text x="48" y="216" font-size="13" fill="#1f2328">contract breaks</text>
+<rect x="264" y="88" width="200" height="152" rx="8" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="280" y="116" font-size="15" fill="#1f2328" font-weight="600">First RTL drop</text>
+<text x="280" y="140" font-size="13" fill="#57606a"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>rtl</tspan> group</text>
+<text x="280" y="176" font-size="13" fill="#1f2328">same tests, plus</text>
+<text x="280" y="196" font-size="13" fill="#1f2328">random back-pressure,</text>
+<text x="280" y="216" font-size="13" fill="#1f2328">corners, resets, bounds</text>
+<rect x="496" y="88" width="200" height="152" rx="8" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
+<text x="512" y="116" font-size="15" fill="#1f2328" font-weight="600">Both stable</text>
+<text x="512" y="140" font-size="13" fill="#57606a"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>both</tspan> group</text>
+<text x="512" y="176" font-size="13" fill="#1f2328">each test also proves</text>
+<text x="512" y="196" font-size="13" fill="#1f2328">the RTL matches the</text>
+<text x="512" y="216" font-size="13" fill="#1f2328">model at every port</text>
+<rect x="728" y="88" width="200" height="152" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="744" y="116" font-size="15" fill="#1f2328" font-weight="600">Sign-off</text>
+<text x="744" y="140" font-size="13" fill="#57606a">all three groups</text>
+<text x="744" y="176" font-size="13" fill="#1f2328">on Xcelium and VCS;</text>
+<text x="744" y="196" font-size="13" fill="#1f2328">Mode B keeps the</text>
+<text x="744" y="216" font-size="13" fill="#1f2328">model trustworthy</text>
+<polyline points="232,164 264,164" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="464,164 496,164" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="696,164 728,164" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+</g>
+</svg>

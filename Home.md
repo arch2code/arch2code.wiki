@@ -108,6 +108,13 @@ Architecture consists of three elements:
 - [Generator Control](Generator-Control)
 - [Trackers](Trackers)
 
+### Verification
+
+- [12 - UVM Verification](12-UVM-Verification)
+- [13 - UVM Mode B and the Model](13-UVM-Mode-B-And-The-Model)
+- [14 - Writing UVM Tests](14-Writing-UVM-Tests)
+- [15 - UVM Sign-off, Debugging and Limits](15-UVM-Sign-Off-Debugging-And-Limits)
+
 ## Reference documents in the repository
 
 The repository carries reference material that is deliberately not duplicated in this wiki:

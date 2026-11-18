@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="888" viewBox="0 0 960 888" role="img" aria-labelledby="title desc">
+<title id="title">Reading a failing run</title>
+<desc id="desc">A decision flow from top to bottom. A run exits non-zero. Step 1, read the exit summary line: UVM reported errors leads on to step 2; uvm_done never rose means a UVM_FATAL, find it first; an A2C_XZ line is an RTL defect; does not match the snapshot means rebuild or fix the regression group; the test list is empty means the model registers its own tests. Step 2, did something end the run early: A2C_RUN_TIMEOUT or a Mode A A2C_JOINT_STALL names the waiting ports. Step 3, in Mode B find the first lane death or throttle: a trailing model lane, A2C_MODEL_THROTTLE or a memory access held for its credit is a model defect, a trailing RTL lane points at the RTL or its input. Step 4, read the first data failure: an A2C_MODEL_CMP alone means decide which side is wrong; an independent check failing on both lanes with no A2C_MODEL_CMP is a defect both share. Step 5, read the check_phase reports. Then repeat the run with the A2C_RERUN line and WAVES=1. Raise a bound only for a slow but correct DUT or model.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
+<linearGradient id="bothfill" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="#e2f4f0"/><stop offset="0.5" stop-color="#f0eafd"/></linearGradient>
+</defs>
+<g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<rect x="0.75" y="0.75" width="958.5" height="886.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">Reading a failing run</text>
+<text x="32" y="68" font-size="14" fill="#57606a">Work from the first error; later reports often follow from it.</text>
+<rect x="32" y="85" width="16" height="14" rx="3" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="54" y="96" font-size="13" fill="#57606a">fix the RTL</text>
+<rect x="153.625" y="85" width="16" height="14" rx="3" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="175.625" y="96" font-size="13" fill="#57606a">fix the model</text>
+<rect x="294.181" y="85" width="16" height="14" rx="3" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="316.181" y="96" font-size="13" fill="#57606a">fix the bench or build</text>
+<rect x="492.957" y="85" width="16" height="14" rx="3" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
+<text x="514.957" y="96" font-size="13" fill="#57606a">decide which side</text>
+<rect x="666.591" y="85" width="16" height="14" rx="3" fill="#fdecec" stroke="#cf222e" stroke-width="1.5"/>
+<text x="688.591" y="96" font-size="13" fill="#57606a">shared defect</text>
+<rect x="811.031" y="85" width="16" height="14" rx="3" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="833.031" y="96" font-size="13" fill="#57606a">read on</text>
+<rect x="32" y="144" width="392" height="48" rx="8" fill="#fdecec" stroke="#cf222e" stroke-width="1.5"/>
+<text x="228" y="172.68" font-size="13" fill="#1f2328" text-anchor="middle">The run exits non-zero</text>
+<rect x="32" y="240" width="392" height="48" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="56" cy="264" r="12" fill="#8c959f" stroke="none"/>
+<text x="56" y="268.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="80" y="269" font-size="14" fill="#1f2328" font-weight="600">Read the exit summary line</text>
+<rect x="32" y="432" width="392" height="48" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="56" cy="456" r="12" fill="#8c959f" stroke="none"/>
+<text x="56" y="460.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="80" y="461" font-size="14" fill="#1f2328" font-weight="600">Did something end the run early?</text>
+<rect x="32" y="524" width="392" height="48" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="56" cy="548" r="12" fill="#8c959f" stroke="none"/>
+<text x="56" y="552.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="80" y="553" font-size="14" fill="#1f2328" font-weight="600">Mode B: first lane death or throttle?</text>
+<rect x="32" y="644" width="392" height="48" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="56" cy="668" r="12" fill="#8c959f" stroke="none"/>
+<text x="56" y="672.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="80" y="673" font-size="14" fill="#1f2328" font-weight="600">Read the first data failure</text>
+<rect x="32" y="768" width="392" height="48" rx="8" fill="#ffffff" stroke="#8c959f" stroke-width="1.5"/>
+<circle cx="56" cy="792" r="12" fill="#8c959f" stroke="none"/>
+<text x="56" y="796.7" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="80" y="797" font-size="14" fill="#1f2328" font-weight="600">Read the <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>check_phase</tspan> reports</text>
+<polyline points="228,192 228,240" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="228,288 228,432" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="228,480 228,524" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="228,572 228,644" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="228,692 228,768" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="488" y="128" width="440" height="48" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="502" y="147.18" font-size="13" fill="#1f2328" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>UVM reported n UVM_ERROR/UVM_FATAL</tspan></text>
+<text x="502" y="166.18" font-size="13" fill="#1f2328">go on to step 2</text>
+<rect x="488" y="184" width="440" height="48" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="502" y="203.18" font-size="13" fill="#1f2328" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>uvm_done never rose</tspan></text>
+<text x="502" y="222.18" font-size="13" fill="#1f2328">a <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>UVM_FATAL</tspan> stopped the test: find it first</text>
+<rect x="488" y="240" width="440" height="48" rx="8" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="502" y="259.18" font-size="13" fill="#5b2fb0" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_XZ</tspan> line in the log</text>
+<text x="502" y="278.18" font-size="13" fill="#1f2328">fix the RTL that drives the named signal</text>
+<rect x="488" y="296" width="440" height="48" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="502" y="315.18" font-size="13" fill="#9a4a0b" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>does not match the snapshot</tspan></text>
+<text x="502" y="334.18" font-size="13" fill="#1f2328">rebuild, or fix the regression group</text>
+<rect x="488" y="352" width="440" height="48" rx="8" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="502" y="371.18" font-size="13" fill="#0b6157" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>the test list is empty</tspan></text>
+<text x="502" y="390.18" font-size="13" fill="#1f2328">the model registers tests of its own</text>
+<polyline points="424,264 456,264 456,152 488,152" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="456,264 456,208 488,208" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="456,264 456,264 488,264" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="456,264 456,320 488,320" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="456,264 456,376 488,376" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="488" y="432" width="440" height="48" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="502" y="451.18" font-size="13" fill="#1f2328" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_RUN_TIMEOUT</tspan>, Mode A <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_JOINT_STALL</tspan></text>
+<text x="502" y="470.18" font-size="13" fill="#1f2328">it names the waiting ports</text>
+<polyline points="424,456 488,456" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="440.767" y="437.5" width="30.4656" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="456" y="450" font-size="13" fill="#57606a" text-anchor="middle">yes</text>
+<rect x="488" y="520" width="440" height="48" rx="8" fill="#e2f4f0" stroke="#13897c" stroke-width="1.5"/>
+<text x="502" y="539.18" font-size="13" fill="#0b6157" font-weight="600">trailing model lane, <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_MODEL_THROTTLE</tspan></text>
+<text x="502" y="558.18" font-size="13" fill="#1f2328">model defect: fix its queuing, not the bound</text>
+<rect x="488" y="576" width="440" height="48" rx="8" fill="#f0eafd" stroke="#7f4fd8" stroke-width="1.5"/>
+<text x="502" y="595.18" font-size="13" fill="#5b2fb0" font-weight="600">trailing RTL lane</text>
+<text x="502" y="614.18" font-size="13" fill="#1f2328">look at the RTL or its input</text>
+<polyline points="424,548 456,548 456,544 488,544" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="424.767" y="529.5" width="30.4656" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="440" y="542" font-size="13" fill="#57606a" text-anchor="middle">yes</text>
+<polyline points="456,548 456,600 488,600" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="488" y="640" width="440" height="48" rx="8" fill="url(#bothfill)" stroke="#8c959f" stroke-width="1.5"/>
+<text x="502" y="659.18" font-size="13" fill="#1f2328" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_MODEL_CMP</tspan> first</text>
+<text x="502" y="678.18" font-size="13" fill="#1f2328">debug at the printed times; decide which side</text>
+<rect x="488" y="696" width="440" height="48" rx="8" fill="#fdecec" stroke="#cf222e" stroke-width="1.5"/>
+<text x="502" y="715.18" font-size="13" fill="#a40e26" font-weight="600">independent check fails on both lanes</text>
+<text x="502" y="734.18" font-size="13" fill="#1f2328">a defect the RTL and model share</text>
+<polyline points="424,668 456,668 456,664 488,664" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<polyline points="456,668 456,720 488,720" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="488" y="760" width="440" height="64" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="502" y="787.18" font-size="13" fill="#1f2328" font-weight="600">Counts per lane, <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_REPLAY</tspan>, <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_NO_PAIRS</tspan></text>
+<text x="502" y="806.18" font-size="13" fill="#1f2328">missing frames, real-time summaries</text>
+<polyline points="424,792 488,792" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<text x="32" y="864" font-size="13" fill="#57606a">Repeat with the <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_RERUN</tspan> line and <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>WAVES=1</tspan>. Raise a bound only for a slow but correct DUT or model.</text>
+</g>
+</svg>

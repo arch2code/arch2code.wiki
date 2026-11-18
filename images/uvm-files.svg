@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="624" viewBox="0 0 960 624" role="img" aria-labelledby="title desc">
+<title id="title">Generated and written files</title>
+<desc id="desc">Two files hold your code. The test package uvm/&lt;block&gt;_uvm_test_pkg.sv has five sections from top to bottom: a generated header; user span 1 with &lt;block&gt;_tb_env, scoreboards, sequences and helpers; the generated base test; user span 2 with &lt;block&gt;_smoke_test and your tests; and a generated footer whose fail, rt-fire and model mismatch tests extend your smoke test. The variant package uvm/&lt;stem&gt;_uvm_pkg.sv has generated items, including the agent typedefs, register model and &lt;block&gt;_env, which &lt;block&gt;_tb_env extends, and a user span for code a parent bench reuses. The testbench module, SystemC wrapper, config and registrar are fully generated. The agents, video library and real-time checker are base library. The regression files are yours and are not generated.</desc>
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
+<marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
+<linearGradient id="bothfill" x1="0" y1="0" x2="1" y2="0"><stop offset="0.5" stop-color="#e2f4f0"/><stop offset="0.5" stop-color="#f0eafd"/></linearGradient>
+</defs>
+<g font-family='-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<rect x="0.75" y="0.75" width="958.5" height="622.5" rx="8" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/>
+<text x="32" y="44" font-size="18" fill="#1f2328" font-weight="600">Generated and written files</text>
+<text x="32" y="68" font-size="14" fill="#57606a">Your code sits outside the generated sections, which every make gen rewrites.</text>
+<text x="32" y="116" font-size="13" fill="#1f2328" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>uvm/&lt;block&gt;_uvm_test_pkg.sv</tspan></text>
+<rect x="32" y="128" width="296" height="56" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="48" y="151.18" font-size="13" fill="#1d4fa8" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>header</tspan> section</text>
+<text x="48" y="170.18" font-size="13" fill="#1f2328">imports</text>
+<rect x="32" y="192" width="296" height="80" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="48" y="217.68" font-size="13" fill="#9a4a0b" font-weight="600">user span 1</text>
+<text x="48" y="236.68" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_tb_env</tspan>, scoreboards,</text>
+<text x="48" y="255.68" font-size="13" fill="#1f2328">sequences, helpers</text>
+<rect x="32" y="280" width="296" height="80" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="48" y="305.68" font-size="13" fill="#1d4fa8" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>tests</tspan> section</text>
+<text x="48" y="324.68" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_base_test</tspan>: knobs,</text>
+<text x="48" y="343.68" font-size="13" fill="#1f2328">reset, end of test</text>
+<rect x="32" y="368" width="296" height="80" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="48" y="393.68" font-size="13" fill="#9a4a0b" font-weight="600">user span 2</text>
+<text x="48" y="412.68" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_smoke_test</tspan>, your tests,</text>
+<text x="48" y="431.68" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_reg_test</tspan> in one line</text>
+<rect x="32" y="456" width="296" height="104" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="48" y="484.18" font-size="13" fill="#1d4fa8" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>footer</tspan> section</text>
+<text x="48" y="503.18" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_fail_test</tspan></text>
+<text x="48" y="522.18" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_rt_fire_test</tspan></text>
+<text x="48" y="541.18" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_model_mismatch_test</tspan></text>
+<polyline points="328,508 344,508 344,408 328,408" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="346" y="449.5" width="59.8253" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="350" y="462" font-size="13" fill="#57606a">extends</text>
+<text x="408" y="116" font-size="13" fill="#1f2328" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>uvm/&lt;stem&gt;_uvm_pkg.sv</tspan></text>
+<rect x="408" y="128" width="256" height="168" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="424" y="158.18" font-size="13" fill="#1d4fa8" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>items</tspan></text>
+<text x="424" y="177.18" font-size="13" fill="#1f2328">per-port typedefs such as</text>
+<text x="424" y="196.18" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;port&gt;_item_t</tspan></text>
+<text x="424" y="215.18" font-size="13" fill="#1f2328">the register model</text>
+<text x="424" y="234.18" font-size="13" fill="#1f2328"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_env</tspan>: agents,</text>
+<text x="424" y="253.18" font-size="13" fill="#1f2328">counters, digests and</text>
+<text x="424" y="272.18" font-size="13" fill="#1f2328">Mode B comparators</text>
+<rect x="408" y="304" width="256" height="96" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="424" y="328.18" font-size="13" fill="#9a4a0b" font-weight="600">user span</text>
+<text x="424" y="347.18" font-size="13" fill="#1f2328">for parent benches:</text>
+<text x="424" y="366.18" font-size="13" fill="#1f2328">contracts, adapters,</text>
+<text x="424" y="385.18" font-size="13" fill="#1f2328">configuration sequences</text>
+<polyline points="328,232 344,232 344,230.5 408,230.5" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
+<rect x="346" y="211.5" width="59.8253" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+<text x="350" y="224" font-size="13" fill="#57606a">extends</text>
+<text x="688" y="116" font-size="13" fill="#1f2328" font-weight="600">Fully generated</text>
+<rect x="688" y="128" width="240" height="32" rx="16.0" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="808" y="148.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;stem&gt;_uvm_tb.sv</tspan></text>
+<rect x="688" y="168" width="240" height="32" rx="16.0" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="808" y="188.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;_uvm_sc_wrapper.h</tspan></text>
+<rect x="688" y="208" width="240" height="32" rx="16.0" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="808" y="228.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;UvmConfig.cpp</tspan></text>
+<rect x="688" y="248" width="240" height="32" rx="16.0" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="808" y="268.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>&lt;block&gt;UvmRegistrar.cpp</tspan></text>
+<text x="688" y="314" font-size="13" fill="#1f2328" font-weight="600">Base library</text>
+<rect x="688" y="326" width="240" height="32" rx="16.0" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="808" y="346.68" font-size="13" fill="#1f2328" text-anchor="middle">agents, one per interface type</text>
+<rect x="688" y="366" width="240" height="32" rx="16.0" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="808" y="386.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>a2c_uvm_pkg</tspan></text>
+<rect x="688" y="406" width="240" height="32" rx="16.0" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="808" y="426.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>a2c_video_pkg</tspan></text>
+<text x="688" y="472" font-size="13" fill="#1f2328" font-weight="600">Yours, not generated</text>
+<rect x="688" y="484" width="240" height="32" rx="16.0" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="808" y="504.68" font-size="13" fill="#1f2328" text-anchor="middle">regression file per vendor</text>
+<rect x="32" y="589" width="16" height="14" rx="3" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="54" y="600" font-size="13" fill="#57606a">you write</text>
+<rect x="148.772" y="589" width="16" height="14" rx="3" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
+<text x="170.772" y="600" font-size="13" fill="#57606a">generated from the YAML</text>
+<rect x="380.726" y="589" width="16" height="14" rx="3" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="402.726" y="600" font-size="13" fill="#57606a">base library</text>
+</g>
+</svg>
