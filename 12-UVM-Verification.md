@@ -134,10 +134,10 @@ rename `<block>_smoke_test`: the generated negative tests extend it.
 
 ## Effort per block
 
-These figures come from one ten-block video pipeline in which every block has one video input, one
+These figures come from a set of streaming blocks in which every block has one video input, one
 video output and an APB register bus. The count is the hand-written SystemVerilog under each block's
 `uvm/` directory: every non-blank line outside the generated regions. The size follows the output
-check, not the port count. The ten blocks share one port shape, yet their totals differ by 3.5 times.
+check, not the port count. The blocks share one port shape, yet their totals differ by 3.5 times.
 
 | Kind of block | Hand-written lines | What the lines are |
 | --- | --- | --- |

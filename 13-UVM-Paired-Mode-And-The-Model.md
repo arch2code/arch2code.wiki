@@ -99,7 +99,7 @@ and are worth a directed test each:
 
 - **An accumulator that wraps before it saturates.** Size an accumulator for the largest sum of its terms,
   plus the carry bits, and point a directed test at the extreme of each term.
-- **Per-frame state that restarts only at end of frame.** State such as a colour-filter row phase carries
+- **Per-frame state that restarts only at end of frame.** State such as a phase that toggles each line carries
   over a frame cut short with no EOF. The odd-line `cut_frame` entry finds it (see
   [The cut-frame parity rule](14-Writing-UVM-Tests#the-cut-frame-parity-rule)).
 

@@ -326,7 +326,7 @@ out, with SOF, EOL and EOF where a well-formed frame has them, and pixel values 
 ## The cut-frame parity rule
 
 `cut_frame` always keeps `height/2` lines. A design whose state alternates by line and does not restart
-at SOF, such as a colour-filter phase, goes wrong only after a cut frame that keeps an odd number of
+at SOF goes wrong only after a cut frame that keeps an odd number of
 lines. Make sure one cut frame in the regression keeps an odd number: where `height/2` is even, add an
 entry with `+a2c_video_cut_after_line=<n>`, where `n` is the lines kept minus 1. At the default height of
 8 the corner keeps 4 lines, and `n` = 2 keeps 3.
