@@ -13,12 +13,12 @@ Every item applies per block, on the regression of record.
 
 | Item | Evidence |
 | --- | --- |
-| Every output has an independent check, and it ran on both lanes | A scoreboard, a video contract or an assertion per output, written from the specification and the stimulus. The paired-mode compare does not count: it passes a defect the RTL and the model share. A `raw` output, which paired mode never compares, needs one of its own |
+| Every output has an independent check, and it ran on both lanes | A scoreboard, a contract-style check or an assertion per output, written from the specification and the stimulus. The paired-mode compare does not count: it passes a defect the RTL and the model share. A `raw` output, which paired mode never compares, needs one of its own |
 | Functional coverage closes against your plan | A `UVM_COV=1` regression merged with `make uvm_cov_merge`, once per vendor. Argue closure on the covergroups you add for the features the specification names. Use the generated bins and code coverage to find what the tests never reached |
 | Every compared port compared something | A clean paired-mode run, since a comparator that paired nothing is an `A2C_NO_PAIRS` error. Quote the `A2C_DIGEST` item counts for the ports the plan cares about. List each `no_stimulus_expected` or `allow_no_pairs` waiver with its reason. In single mode nothing checks how much was compared, so the independent checks report their own counts |
 | Real-time bounds are measured, stated and proven wired | A real-time test per stream whose timing is a contract, each bound set from the `A2C_RT` summary plus a margin stated in a comment, and `<block>_rt_fire_test` passing in `rtl_dut` and `both_dut`. No `A2C_MODEL_THROTTLE` in any paired-mode run, and no lane bound raised to hide a trailing model lane |
 | Registers pass the register test in every mode | `<block>_reg_test` passing on the model, the RTL and both. A volatile register on the skip list is named with its reason. Register coverage shows every offset written and read |
-| Seeds pass on both vendors and reproduce | Random and corner tests at fresh seeds on Xcelium and VCS, and the `seed_repro` group passing on each. A failing seed is recorded with its simulator and its `A2C_RERUN` line, since a seed reproduces on one simulator only |
+| Seeds pass on both vendors and reproduce | Random tests at fresh seeds on Xcelium and VCS, and the `seed_repro` group passing on each. A failing seed is recorded with its simulator and its `A2C_RERUN` line, since a seed reproduces on one simulator only |
 | The self-checking tests pass | `<block>_fail_test` in every group, `<block>_model_mismatch_test` in `both_dut` and the rt-fire test. A failure in any of them means a check stopped reporting, and no other result counts until it is fixed |
 | The flow version passed its own gate | The builder pin you sign off on passed the commit gate: `make unittest` with the licence-free SystemVerilog parse, and the full agent loopback on Xcelium. The reduced VCS loopback runs when a licence is free, before or after the commit, so check that it passed at your pin too. If your project adds an interface type or a foreign agent, give it loopback tests of its own |
 | Each interface type has run against a design | The "Run against" column of the interface table in [14 - Writing UVM Tests](14-Writing-UVM-Tests#serving-dut-outputs). A loopback-only type has had no design behind it, so plan its bring-up as new work |
@@ -46,8 +46,7 @@ from the first error, because later errors often follow from it.
    and the fields that differ, so you can go straight to the waveform. An independent check that fails on
    both lanes with no `A2C_MODEL_CMP` is a defect the RTL and the model share.
 1. **Read the `check_phase` reports.** Counts per output and lane, `A2C_REPLAY` per responder port,
-   unpaired items, `A2C_NO_PAIRS`, missing video frames, the `A2C_RT` summaries, and the `A2C_CUT` and
-   `A2C_DRAIN` warnings.
+   unpaired items, `A2C_NO_PAIRS`, the `A2C_RT` summaries, and the `A2C_CUT` and `A2C_DRAIN` warnings.
 
 Raise a bound only when the message shows a slow but correct DUT or model, never to hide a missing
 transaction.
@@ -62,9 +61,8 @@ is the full catalogue.
 | --- | --- | --- |
 | `A2C_TXN_COUNT` | An output had fewer or more transactions than declared, per lane in paired mode | Check the DUT and the counts. Raise the deadline only for a slow DUT |
 | `A2C_HOLD`, `A2C_PROTO`, `A2C_STALL` | A source dropped or changed a pending request, a protocol rule broke, or a sink stalled a `backpressure: false` port | Fix the side that drives the signal, RTL or model |
-| `A2C_VIDEO` | A frame broke its contract, beats fell outside any frame, or a frame never came out | Fix the DUT, or the contract where the specification says otherwise |
 | `A2C_RT_GAP`, `A2C_RT_DEADLINE`, `A2C_RT_REFUSAL` | An output unit stalled, ended too late, or the DUT refused too much input | Find the stall or back-pressure. A deadline followed by an info that the unit ended is a slow design; without one, a hang |
-| `A2C_CFG` | An impossible knob or width, an over-limit AXI item, a broken video rule, overlapping register map entries, or incomplete wiring | Correct what the message names. Drop a corner the stream cannot carry |
+| `A2C_CFG` | An impossible knob or width, an over-limit AXI item, overlapping register map entries, or incomplete wiring | Correct what the message names |
 | `A2C_MODEL_CMP` | An RTL item and a model item differ, items were left unpaired, or a status lane reported nothing by a stable point | Debug the first mismatch at the printed times and decide which side is wrong |
 | `A2C_NO_PAIRS` | A paired-mode comparator compared nothing | Send traffic through the port, or waive it and say why |
 | `A2C_MODEL_THROTTLE` | A paired-mode master held the RTL's next item for the model lane | A model defect: shallower queuing than the RTL, or a wait on the clock. Raising the bound hides it |
@@ -116,12 +114,12 @@ or another tool.
 
 | Area | What is not verified | Cover it with |
 | --- | --- | --- |
-| Reset | A reset of the model during a test; a reset of one clock domain alone; asynchronous or short reset pulses; a reset inside a video run | Reset tests on the RTL in the `rtl_dut` group, between video runs |
+| Reset | A reset of the model during a test; a reset of one clock domain alone; asynchronous or short reset pulses | Reset tests on the RTL in the `rtl_dut` group |
 | Coverage closure | Mapping to a plan; interface assertion coverage; error responses; register-mapped memories; `notify_ack`, `status`, `external_reg` and `raw` ports; the model's code | Project covergroups and a plan kept outside the flow |
 | Reconfiguration under traffic | Registers that change while data flows, such as a status that software clears or a flow-control threshold | A single-mode scoreboard that samples the register state itself |
 | Timing-dependent outputs | A block whose outputs depend on when its inputs arrive | An independent check on the RTL |
 | Order across ports | The relative order of transactions on two ports, such as an interrupt against the data that caused it | A project scoreboard on both ports |
-| `raw` outputs in paired mode | Monitored on both lanes, never compared | A scoreboard or video contract on each lane |
+| `raw` outputs in paired mode | Monitored on both lanes, never compared | A scoreboard, a contract-style check or an assertion on each lane |
 | Data-dependent counts in single mode | An output whose count depends on the data; how much a single-mode run compared | Counts computed from the stimulus; checks that report their own counts |
 | Request-response timing | Real-time rules and latency bounds on `pop_ack`, `req_ack`, AXI and `memory` | A project check |
 | Composed roots | The model's internal connections; connections inside a nested child | Checks in the child's own bench |
@@ -137,9 +135,6 @@ These are known limits of what a bench can do.
 - **One a2c env per simulation.** The watchdogs, the drain and the run timeout are shared statics, so a
   composed root reuses its children's packages, not their envs.
 - **One regression file per simulator.** Nothing checks that the Xcelium and VCS files agree.
-- **The video corner list is fixed.** Another shape goes through `edit_plan()`. A video test drives one
-  video input; a second is driven by the test's own sequences, outside the plan and the contract. Each
-  planned pixel takes 4096 bits by default, so a large frame's plan uses far more memory than its pixels.
 - **No automatic real-time wiring.** Until a project wires a checker, `<block>_rt_fire_test` fails.
 - **Accellera UVM 1.2 only.** The library compiles and elaborates against an IEEE 1800.2-2020 kit, but
   nothing has run on one, and IEEE 1800.2-2017 kits reject it.

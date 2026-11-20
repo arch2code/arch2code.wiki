@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="624" viewBox="0 0 960 624" role="img" aria-labelledby="title desc">
 <title id="title">Generated and written files</title>
-<desc id="desc">Two files hold your code. The test package uvm/&lt;block&gt;_uvm_test_pkg.sv has five sections from top to bottom: a generated header; user span 1 with &lt;block&gt;_tb_env, scoreboards, sequences and helpers; the generated base test; user span 2 with &lt;block&gt;_smoke_test and your tests; and a generated footer whose fail, rt-fire and model mismatch tests extend your smoke test. The variant package uvm/&lt;stem&gt;_uvm_pkg.sv has generated items, including the agent typedefs, register model and &lt;block&gt;_env, which &lt;block&gt;_tb_env extends, and a user span for code a parent bench reuses. The testbench module, SystemC wrapper, config and registrar are fully generated. The agents, video library and real-time checker are base library. The regression files are yours and are not generated.</desc>
+<desc id="desc">Two files hold your code. The test package uvm/&lt;block&gt;_uvm_test_pkg.sv has five sections from top to bottom: a generated header; user span 1 with &lt;block&gt;_tb_env, scoreboards, sequences and helpers; the generated base test; user span 2 with &lt;block&gt;_smoke_test and your tests; and a generated footer whose fail, rt-fire and model mismatch tests extend your smoke test. The variant package uvm/&lt;stem&gt;_uvm_pkg.sv has generated items, including the agent typedefs, register model and &lt;block&gt;_env, which &lt;block&gt;_tb_env extends, and a user span for code a parent bench reuses: checks, scoreboards and configuration sequences. The testbench module, SystemC wrapper, config and registrar are fully generated. The agents and a2c_uvm_pkg, which holds the real-time checker, are base library. The regression files are yours and are not generated.</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
 <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
@@ -46,7 +46,7 @@
 <rect x="408" y="304" width="256" height="96" rx="8" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
 <text x="424" y="328.18" font-size="13" fill="#9a4a0b" font-weight="600">user span</text>
 <text x="424" y="347.18" font-size="13" fill="#1f2328">for parent benches:</text>
-<text x="424" y="366.18" font-size="13" fill="#1f2328">contracts, adapters,</text>
+<text x="424" y="366.18" font-size="13" fill="#1f2328">checks, scoreboards,</text>
 <text x="424" y="385.18" font-size="13" fill="#1f2328">configuration sequences</text>
 <polyline points="328,232 344,232 344,230.5 408,230.5" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
 <rect x="346" y="211.5" width="59.8253" height="18" rx="3" fill="#ffffff" fill-opacity="0.92"/>
@@ -65,11 +65,9 @@
 <text x="808" y="346.68" font-size="13" fill="#1f2328" text-anchor="middle">agents, one per interface type</text>
 <rect x="688" y="366" width="240" height="32" rx="16.0" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
 <text x="808" y="386.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>a2c_uvm_pkg</tspan></text>
-<rect x="688" y="406" width="240" height="32" rx="16.0" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 4"/>
-<text x="808" y="426.68" font-size="13" fill="#1f2328" text-anchor="middle"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>a2c_video_pkg</tspan></text>
-<text x="688" y="472" font-size="13" fill="#1f2328" font-weight="600">Yours, not generated</text>
-<rect x="688" y="484" width="240" height="32" rx="16.0" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
-<text x="808" y="504.68" font-size="13" fill="#1f2328" text-anchor="middle">regression file per vendor</text>
+<text x="688" y="432" font-size="13" fill="#1f2328" font-weight="600">Yours, not generated</text>
+<rect x="688" y="444" width="240" height="32" rx="16.0" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
+<text x="808" y="464.68" font-size="13" fill="#1f2328" text-anchor="middle">regression file per vendor</text>
 <rect x="32" y="589" width="16" height="14" rx="3" fill="#fdf0e2" stroke="#d4701c" stroke-width="1.5"/>
 <text x="54" y="600" font-size="13" fill="#57606a">you write</text>
 <rect x="148.772" y="589" width="16" height="14" rx="3" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>

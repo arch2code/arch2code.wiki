@@ -74,7 +74,7 @@ elaborates. Tests and sequences do not change between them.
 | Mode | Use it to | Cost |
 | --- | --- | --- |
 | Model as DUT, `--uvmDut model` | Bring up sequences, output checks and tests before the RTL exists, and check the model against your independent check | Needs a model. Cheapest to run |
-| RTL as DUT, `--uvmDut rtl` | Verify the RTL against your independent check under random back-pressure, delays, reordering, error responses, framing corners and resets mid-test. Catch X and Z, and judge throughput and latency | Your checks must predict every output, or the test must compute each output's count |
+| RTL as DUT, `--uvmDut rtl` | Verify the RTL against your independent check under random back-pressure, delays, reordering, error responses and resets mid-test. Catch X and Z, and judge throughput and latency | Your checks must predict every output, or the test must compute each output's count |
 | Paired mode, `--uvmDut both` | Check at every port that the RTL matches the model, with no hand-written reference model. Find model defects as well as RTL defects. Take a data-dependent output count from the model lane | The model must queue, keep requests outstanding and arbitrate as the RTL does. Register writes and volatile reads only while the datapath is quiescent. No reset during the test. Two DUTs per run |
 
 Single mode is the arch2code name for a run with one DUT, `model` or `rtl`. Paired mode is the run with both.
@@ -87,8 +87,8 @@ Single mode is the arch2code name for a run with one DUT, `model` or `rtl`. Pair
    Fix model protocol and contract breaks here, where runs are cheapest. The tests run unchanged in the
    later stages.
 1. **First RTL drop.** Run the same tests on the RTL. Add random back-pressure, delays, error responses,
-   the framing corners, reset tests, the real-time bounds and the coverage that closes the plan. The X and
-   Z checks run from the first drop.
+   reset tests, the real-time bounds and the coverage that closes the plan. The X and Z checks run from the
+   first drop.
 1. **RTL and model both stable.** Add the paired-mode group. Each test now also proves at every port that the
    RTL matches the model. A difference is a defect in one of them, and you decide which. A defect both
    share fails only the independent check.
@@ -107,7 +107,7 @@ Your code sits in two files, and `make gen` rewrites only their generated sectio
   checks, coverage and helper tasks. User span 2 holds your tests. The base test creates
   `<block>_tb_env` directly, with no factory override.
 - **The variant package's user span**, in `uvm/<stem>_uvm_pkg.sv`. Code a parent bench reuses goes here:
-  output contracts, adapters and configuration sequences. A composed root compiles this span and nothing
+  checks, scoreboards and configuration sequences. A composed root compiles this span and nothing
   else of the block, so it must not name anything in the test package.
 
 `make newmodule` scaffolds the test package once, with a working `<block>_tb_env` and an empty
@@ -119,11 +119,10 @@ rename `<block>_smoke_test`: the generated negative tests extend it.
 | Testbench module, interfaces, clocks and resets | generated | User regions take imports, assertions and binds |
 | Agents | generated per port from base library classes | Sequencer `env.<port>_agent.sqr`, analysis port `env.<port>_agent.mon.ap` |
 | Register model | generated | Front door only, explicit prediction. `write_reg()` writes and reads back |
-| Transaction counters | generated | You declare the counts, the video test does, or in paired mode the model lane supplies them |
+| Transaction counters | generated | You declare the counts, or in paired mode the model lane supplies them |
 | Base test, fail test, rt-fire test, model mismatch test | generated | The mismatch test runs only in paired mode |
 | Paired-mode comparators, drain, lane rules, register guard | generated | Paired mode only. You set their bounds |
 | Register test | base library | `class <block>_reg_test extends a2c_reg_test #(<block>_base_test)`, nothing more |
-| Video test, video checkers, corner tests | base library | You write the adapter (none for `axi4_stream`), the contract, the hooks and one macro line |
 | Real-time checker | base library | You create, wire and bound one per output whose timing is a contract |
 | Coverage subscribers and merge | base library | `UVM_COV=1` and `make uvm_cov_merge`. Generic bins, not tied to your plan |
 | `<block>_tb_env`, smoke test | scaffolded once | Yours after `make newmodule` |
@@ -134,21 +133,14 @@ rename `<block>_smoke_test`: the generated negative tests extend it.
 
 ## Effort per block
 
-These figures come from a set of streaming blocks in which every block has one video input, one
-video output and an APB register bus. The count is the hand-written SystemVerilog under each block's
-`uvm/` directory: every non-blank line outside the generated regions. The size follows the output
-check, not the port count. The blocks share one port shape, yet their totals differ by 3.5 times.
-
-| Kind of block | Hand-written lines | What the lines are |
-| --- | --- | --- |
-| A streaming block whose output the specification gives value by value, such as a per-channel scale or a format converter | 240 to 440 | About 30 for the env subclass, 25 for the video hooks, 50 to 120 for the contract and 10 to 40 per directed test |
-| A block whose reference needs lookup tables or neighbourhoods, or a dozen directed tests | 500 to 860 | The table classes and an interpolating contract can reach 310 lines on their own |
-| Shared project code, once | about 160 | Video adapters, a frame real-time checker, a shared video test base and a configuration sequence base |
-| Regression files, per block | 450 to 540 lines of JSON | Two files, one per vendor, near copies of each other |
+Plan the hand-written code by its output checks, not by its port count. One output's check is a few
+lines of arithmetic on the stimulus, while another needs lookup tables or an interpolating reference. The env subclass and each directed
+test are short next to that.
 
 Budget extra for a vendor VIP on a paired-mode port, which needs a lane-aware driver; for a project interface
 type, which needs an agent, a checker and loopback tests; and for covergroups that map coverage to your
-plan. The register test and the rt-fire test cost one class line or nothing.
+plan. The register test and the rt-fire test cost one class line or nothing. The regression files are
+hand-written too: two per block, one per vendor, near copies of each other.
 
 # Building and running
 
@@ -208,8 +200,8 @@ are naming and class-structure choices. These are the ones that change a plan:
 | The flow runs Accellera UVM 1.2. The library also compiles and elaborates against Xcelium's IEEE 1800.2-2020 kit, but nothing has run on it | A project that mandates an IEEE 1800.2 library has a compile, not a qualified flow |
 | The boundary pins are two-state, and the X and Z checks fail the run outside the UVM report summary | An X shows as a failed run with an `A2C_XZ` line in the log, not as a `UVM_ERROR` a test can expect |
 | In paired mode one agent drives both lanes of a port through `a2c_lane_driver` | A vendor VIP's monitors are reusable unchanged; its driver is not. Budget a lane-aware driver for any VIP on a paired-mode port |
-| Agent and video knobs are `rand` with soft defaults, and serving drivers take ready levels and delays from `a2c_ready_policy`. Per-line blanking, per-beat gaps, AXI master ready and the AXI reorder pick are drawn with `$urandom_range()` inside the knob ranges | Constrain knobs with `randomize() with {...}` and replace ready patterns through the factory. A directed blanking pattern is an `edit_plan()` edit |
-| The paired-mode comparators sit inside the agents and are not `uvm_scoreboard`s | The comparison against the model is free. The check against the specification is still your scoreboard or contract |
+| Agent config knobs and each item's `gap` are `rand` with soft defaults, and serving drivers take ready levels and delays from `a2c_ready_policy`. AXI master ready and the AXI slave reorder pick are drawn with `$urandom_range()` inside the knob ranges | Constrain knobs with `randomize() with {...}` and replace ready patterns through the factory |
+| The paired-mode comparators sit inside the agents and are not `uvm_scoreboard`s | The comparison against the model is free. The check against the specification is still yours: a scoreboard, a contract-style check or an assertion |
 | Shared run state, such as the drain, the joint stall record and the run timeout, is package-static | One env per simulation. A composed root reuses its children's packages, not their envs |
 | The register model has front-door access only | Backdoor access and the sequences that need it are project work |
 
@@ -218,10 +210,9 @@ are naming and class-structure choices. These are the ones that change a plan:
 | Source | Content |
 | --- | --- |
 | [`specs/SIMULATOR_INTEGRATION.md`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/specs/SIMULATOR_INTEGRATION.md) | Section "UVM testbenches" is the reference, with "A first test" as a walk-through. "Limits and open items" lists what the flow does not do. Section numbers change, so look sections up by title |
-| [`rules/skills/verify-uvm.md`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/rules/skills/verify-uvm.md) | The user skill: where code goes, sequences, directed and register tests, scoreboards, video streams, running and debugging |
+| [`rules/skills/verify-uvm.md`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/rules/skills/verify-uvm.md) | The user skill: where code goes, sequences, directed and register tests, scoreboards, negative tests, running and debugging |
 | [`rules/skills/run-regression-tests.md`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/rules/skills/run-regression-tests.md) | Section "UVM regressions": rule-file order, JUnit precedence and the `seed_repro` group |
 | [`examples/uvmMem`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/examples/uvmMem) | The first bench to read: a scoreboard, one sequence, smoke and random tests, two memory ports on one shared memory model |
 | [`examples/uvmRegs`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/examples/uvmRegs) | A routed top with a nested router and a passthrough, two variants of one block, a memory narrower than its stride, the library register test |
-| [`examples/uvmVideo`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/examples/uvmVideo) | A raw video input, an `axi4_stream` output, an exact-pixel contract and the corner macro |
-| [`examples/uvmReuse`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/examples/uvmReuse) | A parameterized leaf reused twice in a composed root, chained contracts, a passive agent on an internal connection and a mid-run reset of the leaf's RTL |
+| [`examples/uvmReuse`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/examples/uvmReuse) | A parameterized leaf on a packet stream, a word and a `last` flag per beat, reused twice in a composed root. The root's bench reuses the leaf's scoreboard and sequences from its variant package, checks the output and the internal connection `mid`, and deadlocks the boundary in a joint-stall test. The leaf's bench resets its RTL mid-run |
 | [`common/systemVerilog/uvm/loopback`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/common/systemVerilog/uvm/loopback) | One loopback test file per interface type |

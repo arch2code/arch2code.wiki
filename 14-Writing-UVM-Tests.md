@@ -1,7 +1,7 @@
 # Overview
 
 This page covers the code you write for a generated UVM bench: sequences, directed tests, register
-tests, scoreboards, video framing tests, real-time checks and the regression file. It also explains how
+tests, scoreboards, real-time checks and the regression file. It also explains how
 a test ends, because every test must declare what each output owes. The
 [`verify-uvm` skill](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/rules/skills/verify-uvm.md)
 holds the same rules in checklist form.
@@ -105,9 +105,9 @@ class blk_burst_test extends blk_base_test;
 endclass
 ```
 
-`expect_count(n)` counts beats on `rdy_vld`, pops on `pop_ack` and bursts on AXI. A test that
-coordinates phases, for example frames, calls `wait_for_outputs()` between them; in paired mode each return
-is a stable point.
+`expect_count(n)` counts beats on `rdy_vld`, pops on `pop_ack` and bursts on AXI. A test that runs in
+phases, such as configure, stream and configure again, calls `wait_for_outputs()` between them; in paired
+mode each return is a stable point.
 
 # How a test ends
 
@@ -121,9 +121,9 @@ single-mode joint stall or the run timeout ends the run phase, and `check_phase`
 
 ## Decisions for every block
 
-- **Declare every output's count** with `expect_count()`, or let the video test do it. Without one the test
-  ends when `run_body()` returns. In paired mode, `expect_from_model` takes the count from the model lane for an
-  output whose count depends on the data. The base test clears it in a run with one DUT, so the same test
+- **Declare every output's count** with `expect_count()`. Without one the test ends when `run_body()`
+  returns. In paired mode, `expect_from_model` takes the count from the model lane for an output whose
+  count depends on the data. The base test clears it in a run with one DUT, so the same test
   in the `rtl` group still declares the count.
 - **Set `output_deadline_cycles`** [200000] above the longest legitimate time from the end of `run_body()`
   to the last output.
@@ -156,8 +156,8 @@ port waits for ever; the run timeout ends such a partial stall.
 # Serving DUT outputs
 
 The agent serves each DUT output with no sequence from you, except on `req_ack` and `pop_ack`, which run a
-default responder sequence. You plan the responder's behaviour through its knobs. Agent and video knobs
-are `rand` with soft defaults; the env randomizes each config once at build, so a test that constrains
+default responder sequence. You plan the responder's behaviour through its knobs. Agent knobs are
+`rand` with soft defaults; the env randomizes each config once at build, so a test that constrains
 nothing gets the defaults. A value a test assigns afterwards still wins.
 
 ```systemverilog
@@ -173,7 +173,7 @@ endfunction
 | --- | --- | --- | --- |
 | `rdy_vld` | `ready_pct` [100], `burst` [0], `burst_max` [8] | each beat on a DUT output | base RTL |
 | `axi4_stream` | `ready_pct` [100] | each beat on a DUT output | base RTL, output role |
-| `raw` | none | nothing; one `A2C_UNCOMPARED` warning per output | base RTL, as a clocked video input |
+| `raw` | none | nothing; one `A2C_UNCOMPARED` warning per output | loopback only |
 | `status` | input holds `cfg.value` [0] | the level at stable points, under a policy | loopback only |
 | `apb` | slave: `max_wait` [0], `error_ranges` [none] | direction, address, data and `pslverr`, in order | base RTL as master; slave loopback only |
 | `push_ack` | `ack_delay_min`, `ack_delay_max` [0] | pushed data on a DUT output | loopback only |
@@ -192,7 +192,7 @@ random back-pressure on a DUT output has run only in the loopback.
 
 - **Back-pressure.** Plan random back-pressure on the `backpressure: true` ports. Ready stays high on a
   `backpressure: false` port, where random ready breaks the interface contract rather than finding a bug.
-- **Patterns the percentages cannot express**, such as a long stall at a frame boundary, take a factory
+- **Patterns the percentages cannot express**, such as a long stall at a packet boundary, take a factory
   override of `a2c_ready_policy` for that driver. `a2c_always_ready_policy` and `a2c_pattern_ready_policy`
   ship with the library.
 - **Memories behind ports.** The memory, APB and AXI responders serve from `a2c_mem_model`, a sparse store
@@ -264,86 +264,12 @@ covers all of this, including a nested router, a passthrough and a memory walk.
 
 See [The independent-check rule](13-UVM-Paired-Mode-And-The-Model#the-independent-check-rule) for why.
 
-# Video framing tests
-
-A block with a video stream port gets framing stimulus and an output check from the base video library,
-`a2c_video_pkg`, with no YAML, schema or generator change. The library sends planned frames through the
-input agent and checks each output lane against the frames a contract expects, never against the model,
-so it is an independent check by construction.
-
-![Video framing tests: a2c_video_cfg and a2c_video_seq plan frames, your adapter turns them into items for the input agent, which drives the DUT lanes; on each output lane the monitor feeds an a2c_video_checker, which compares it with the frames your contract expects of the planned frames; the model is never read](images/uvm-video-test.svg)
-
-1. **Extend the video test.** In user span 2, import `a2c_video_pkg`, include `uvm/a2c_video_macros.svh`,
-   and declare `<block>_video_test extends a2c_video_test #(<block>_base_test)`.
-1. **Pick or write the adapter.** An `axi4_stream` port uses `axi4_stream_video_adapter`, with SOF on
-   `tuser[0]` and EOL on `tlast`. Otherwise extend the handshaked adapter, for SOF and EOL markers and an
-   optional EOF, or the clocked one, for `fv` and `lv` levels.
-1. **Fill the hooks.** `video_ports()` adds the ports with their adapters and contracts and must not read
-   the env. `video_connect()` names their agents and counters. `configure_video()` sets the geometry.
-   `configure_dut()` programs the DUT; base never touches a register.
-1. **Add the corner tests.** One line, `` `a2c_video_corner_tests(<block>_video_test) ``, defines a test
-   `<block>_video_test_<corner>` for each corner.
-1. **List them in the regression**, plus the odd-line cut entry described below.
-
-`+a2c_video_<knob>=<n>` overrides any video knob, over `configure_video()` and the corner. For stimulus
-the configuration cannot describe, override `edit_plan(cfg, plan)`. It edits each run's planned frames
-before the contract, the counters and the checkers see them. Never copy `send_video()`'s planning into
-the bench.
-
-## The corners
-
-Each corner changes frame `corner_frame`, the second of three by default, so the frames before and
-after check recovery. A corner the stream cannot carry stops at elaboration with one `A2C_CFG` fatal,
-so a regression lists only the corners that apply: seven on a handshaked input, nine on a clocked one.
-
-| Corner | What it does to the stream | Stream | Bug class it targets |
-| --- | --- | --- | --- |
-| `blanking` | Random blanking: 1 to 6 clocks per line, 2 to 24 per frame | both | Logic that assumes a fixed blanking length |
-| `no_blank` | No blanking | handshaked | Line and frame boundaries on consecutive beats |
-| `back_to_back` | The next frame's first beat on the clock after this one's last | both | Frames merged; per-frame state not reset in time |
-| `short_line` | Line 1 at half its beats | both | An early EOL; counters that assume the width |
-| `long_line` | Line 1 two beats longer | both | A late EOL; overrun and crop logic |
-| `cut_frame` | The frame keeps `height/2` lines, with no EOF unless `cut_eof` | both | An early SOF, a missing EOF, state carried across frames |
-| `cut_lv_high` | As `cut_frame`, with `fv` falling while `lv` is high | clocked | A frame ending inside an active line |
-| `fv_rise_line` | The first line starts on the clock `fv` rises | clocked | A lost first line |
-| `lv_vblank` | `lv` high with `fv` low on the 2 clocks either side of the frame | clocked | `lv` taken as pixels outside the frame |
-| `random` | At least 8 frames, a corner drawn for each but the first and last | both | Corners in combination, and recovery between them |
-
-## Choosing a contract
-
-The contract states what the specification says the output is. The default expects the same frames
-out, with SOF, EOL and EOF where a well-formed frame has them, and pixel values unchecked.
-
-| If your design | Set |
-| --- | --- |
-| Outputs each frame as it came in and makes its own framing | nothing: the default |
-| Cuts long lines to the configured width | `crop_width` |
-| Computes each output pixel from the input and registers | override `expected_frame()` and set `pixel_check = A2C_VIDEO_PIX_EXACT`. The hook may read the register mirror, so change registers only between runs |
-| Drops frames, or splits one into several | override `expected_frames()` to return zero or more frames |
-| Passes framing through, so a cut frame with no EOF stays without one | `markers = A2C_VIDEO_MARKERS_AS_RECEIVED` |
-| Does not pair output frames one for one with input frames | `preserves_frames()` returns 0; the real-time checkers on that output are turned off |
-
-## The cut-frame parity rule
-
-`cut_frame` always keeps `height/2` lines. A design whose state alternates by line and does not restart
-at SOF goes wrong only after a cut frame that keeps an odd number of
-lines. Make sure one cut frame in the regression keeps an odd number: where `height/2` is even, add an
-entry with `+a2c_video_cut_after_line=<n>`, where `n` is the lines kept minus 1. At the default height of
-8 the corner keeps 4 lines, and `n` = 2 keeps 3.
-
-## Bounding the random corner
-
-Bound the `random` corner to what the specification accepts, not to what the design happens to survive.
-`min_cut_lines` [1] sets the fewest lines a cut frame keeps. `random_exclude` [none] lists corners never
-drawn; a design that needs equal line lengths excludes `short_line` and `long_line`. `cut_eof` applies to
-the random corner's cut frames too. `+a2c_video_min_cut_lines=<n>` and
-`+a2c_video_random_exclude=<corner>,<corner>` set the first two from a regression entry.
-
 # Real-time checks
 
 `a2c_rt_checker` catches a design that keeps moving but too slowly for its stream. One checker judges
-one output against one input, unit by unit: a frame, a line or a packet, marked by an end flag, a beat
-count or `tlast`. On a video port use `a2c_video_unit_rule`.
+one output against one input, unit by unit: a packet, a line or a frame, marked by an end flag, a beat
+count or `tlast`. Extend `a2c_unit_rule` for an end flag, or use `a2c_beat_count_rule` or
+`axi4_stream_tlast_rule`.
 
 | Rule | Knob | Fails when | Finds |
 | --- | --- | --- | --- |
@@ -360,8 +286,8 @@ count or `tlast`. On a video port use `a2c_video_unit_rule`.
   when every checker fails every unit it paired. A block whose env holds no checker fails it.
 - **The RTL is judged.** On the model DUT the checker only measures, unless `rt_on_model` is set. In paired mode
   it judges the RTL lane only.
-- **Ports.** Outputs on `rdy_vld`, `axi4_stream` and `push_ack`; inputs on those and a clocked `raw` video
-  input. Request-response ports have no rule or latency bound yet.
+- **Ports.** Inputs and outputs on `rdy_vld`, `axi4_stream` and `push_ack`, whose monitors count flow.
+  Request-response ports have no rule or latency bound yet.
 
 The rules detect stalls and check throughput; they do not prove a latency.
 
@@ -374,8 +300,7 @@ items, counters lower each expectation to what arrived, comparators drop unpaire
 model returns to its reset values. The test declares the traffic after the release.
 
 Plan reset tests for the `rtl_dut` group only. The SystemC model has no mid-run reset, so in a model or
-paired-mode run `reset_dut()` raises `A2C_RESET` and does nothing. The video library does not restart either:
-reset between video runs, not inside one.
+paired-mode run `reset_dut()` raises `A2C_RESET` and does nothing.
 
 # Negative tests
 
@@ -415,7 +340,7 @@ cover the DUT lane.
 # Regressions and seeds
 
 The regression file is yours, one per vendor, and the
-[`examples/uvmVideo`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/examples/uvmVideo/rundir/regr_uvmVideo_uvm_xcelium.json)
+[`examples/uvmMem`](https://github.com/arch2code/arch2code/blob/feature/160-uvm-flow/examples/uvmMem/rundir/regr_uvmMem_uvm_xcelium.json)
 pair is the reference. The build runs `uvm_snapshots`, the shared arguments name `--uvmTop`, the groups
 `model_dut`, `rtl_dut` and `both_dut` add `--uvmDut`, and each test entry adds `+UVM_TESTNAME`. Random
 tests take `count` and `"seed": "random"`. Edit both vendor files when you add a test; nothing checks
@@ -429,8 +354,6 @@ that they agree.
   `<block>_fail_test` in every group, `<block>_rt_fire_test` in `rtl_dut` and `both_dut`, and
   `<block>_model_mismatch_test` in `both_dut`. The fail test also fails when the smoke test sent no
   stimulus.
-- **Video blocks** list one entry per corner the input carries in each group, `blanking` and `random` at
-  three random seeds, and the odd-line cut entry.
 - **Seeds.** `--seed N` reaches both the SystemC side and the SystemVerilog solver. Every run prints an
   `A2C_RERUN` line with the exact command at the start and again beside its first error. Record failing
   seeds per simulator.

@@ -44,8 +44,8 @@ it trails too far or holds the RTL up:
 | Model throttle | The RTL lane is ready and the model lane is not, for `model_throttle_cycles` [1]. No lane dies | `A2C_MODEL_THROTTLE` |
 
 The model is untimed, so a conforming model never holds the RTL back: the BFMs answer a zero-time model
-on the clock a zero-wait RTL would. Leave `model_throttle_cycles` at 1. Without the throttle rule, Mode
-B would slow the RTL's input to the model's pace with no message and leave back-to-back input untested.
+on the clock a zero-wait RTL would. Leave `model_throttle_cycles` at 1. Without the throttle rule, paired
+mode would slow the RTL's input to the model's pace with no message and leave back-to-back input untested.
 
 # What a paired-mode pass proves
 
@@ -87,8 +87,9 @@ reads the model.
 Plan the check per output port, before the RTL exists. It is one of:
 
 - a scoreboard that computes the expected value from the stimulus and the register mirror;
-- for a video stream, a video contract (see [Video framing tests](14-Writing-UVM-Tests#video-framing-tests));
-- a check of your own, such as an SVA property.
+- a contract-style check you write, which compares each output unit, such as a packet, with what the
+  specification says it must be;
+- an assertion, such as an SVA property on the port.
 
 The check runs in every mode. In paired mode, connect a second instance to `<port>_agent.model_mon.ap` so a
 model defect fails on the model lane in its own right, not only as a mismatch. Nothing in the flow warns
@@ -99,9 +100,10 @@ and are worth a directed test each:
 
 - **An accumulator that wraps before it saturates.** Size an accumulator for the largest sum of its terms,
   plus the carry bits, and point a directed test at the extreme of each term.
-- **Per-frame state that restarts only at end of frame.** State such as a phase that toggles each line carries
-  over a frame cut short with no EOF. The odd-line `cut_frame` entry finds it (see
-  [The cut-frame parity rule](14-Writing-UVM-Tests#the-cut-frame-parity-rule)).
+- **Per-unit state that resets only when a unit ends normally.** State such as a phase that toggles on each
+  beat or line carries over into the next packet when one is cut short. Nothing in the flow cuts a unit
+  short for you. Write a directed test that ends a unit early, once after an odd and once after an even
+  number of beats, and checks the unit that follows.
 
 # Agents arch2code does not ship
 
@@ -122,7 +124,7 @@ UVM.
 | 1. Queuing, outstanding depth and arbitration match the RTL | `A2C_REPLAY` naming a held AXI pick, `A2C_SKEW` with the model lane trailing, or `A2C_MODEL_THROTTLE` on the first clock | Issue each request ahead of its response, from a thread other than the one that takes responses, with a `synchLock` where those threads contend. Setting `reorder` to 0 on the port hides the defect and ends that port's reorder coverage |
 | 2. The RTL makes every responder decision; the model replays | `A2C_REPLAY` next to `A2C_TXN_COUNT` and `A2C_MODEL_CMP` when the model makes more or fewer transactions than the RTL | Read all three reports and decide which side is wrong |
 | 3. A memory access happens at the RTL's point in the input | `A2C_SKEW` or `A2C_JOINT_STALL` naming "a memory access held for its credit" | Buffer and queue input as the RTL does, for example through a thread of its own or a FIFO as deep as the RTL's. No knob fixes it |
-| 4. Configuration writes and volatile reads only while quiescent | `A2C_MIDSTREAM` | Program registers before the first frame or after `wait_for_outputs()`. Skip reads that never match with `skip_reg()`, `skip_mem()` or `skip_address()` under `if (dual_dut)` |
+| 4. Configuration writes and volatile reads only while quiescent | `A2C_MIDSTREAM` | Program registers before the stream starts or after `wait_for_outputs()`. Skip reads that never match with `skip_reg()`, `skip_mem()` or `skip_address()` under `if (dual_dut)` |
 | 5. Status levels settle by a stable point | `A2C_MODEL_CMP` on a status port | Clear `auto_stable` and call `stable_point()` from your own event, or choose the `bounds` or `off` policy |
 | 6. The model honours its interface contracts | `A2C_BFM_CONTRACT`, for example a model that stalls a `backpressure: false` producer or a memory model whose `request()` consumes time | Fix the model |
 | 7. The model does not own tests or the end of the test | "the test list is empty" | Move the test logic into the testbench |

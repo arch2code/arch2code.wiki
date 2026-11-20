@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="736" viewBox="0 0 960 736" role="img" aria-labelledby="title desc">
 <title id="title">How a test ends</title>
-<desc id="desc">Left, the phases of one test from top to bottom: every reset released; run_body() sends your stimulus and declares each output count; the base test waits for the declared counts, reporting a shortfall after output_deadline_cycles; a quiet window of quiet_cycles reports extra transactions; in paired mode the drain lets the model lane catch up and cuts a port that never pauses; check_phase reports counts, replay debts, unpaired ports, video and real-time results; the UVM error count sets the exit code. Right, five rules watch the whole run: joint stall in both modes, lane skew and lone lane in paired mode, model throttle in paired mode, the real-time rules you wire, and the run timeout as backstop. After a stop, lane death or real-time failure the test still reaches check_phase.</desc>
+<desc id="desc">Left, the phases of one test from top to bottom: every reset released; run_body() sends your stimulus and declares each output count; the base test waits for the declared counts, reporting a shortfall after output_deadline_cycles; a quiet window of quiet_cycles reports extra transactions; in paired mode the drain lets the model lane catch up and cuts a port that never pauses; check_phase reports counts, replay debts, unpaired ports and real-time results; the UVM error count sets the exit code. Right, five rules watch the whole run: joint stall in both modes, lane skew and lone lane in paired mode, model throttle in paired mode, the real-time rules you wire, and the run timeout as backstop. After a stop, lane death or real-time failure the test still reaches check_phase.</desc>
 <defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.5 L10,5 L0,9.5 z" fill="#57606a"/></marker>
 <marker id="ahs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M10,0.5 L0,5 L10,9.5 z" fill="#57606a"/></marker>
@@ -31,7 +31,7 @@
 <rect x="32" y="528" width="432" height="72" rx="8" fill="#eaf1fd" stroke="#2f6fde" stroke-width="1.5"/>
 <text x="48" y="550.04" font-size="14" fill="#1d4fa8" font-weight="600"><tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>check_phase</tspan></text>
 <text x="48" y="569.18" font-size="13" fill="#1f2328">counts, replay debts, unpaired ports,</text>
-<text x="48" y="588.18" font-size="13" fill="#1f2328">video frames, real-time summary</text>
+<text x="48" y="588.18" font-size="13" fill="#1f2328">real-time summaries</text>
 <rect x="32" y="624" width="432" height="48" rx="8" fill="#e8f5eb" stroke="#1a7f37" stroke-width="1.5"/>
 <text x="48" y="643.54" font-size="14" fill="#116329" font-weight="600">Verdict</text>
 <text x="48" y="662.68" font-size="13" fill="#1f2328">UVM error count sets the exit code</text>

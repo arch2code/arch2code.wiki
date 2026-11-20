@@ -95,7 +95,7 @@
 <polyline points="456,668 456,720 488,720" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
 <rect x="488" y="760" width="440" height="64" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
 <text x="502" y="787.18" font-size="13" fill="#1f2328" font-weight="600">Counts per lane, <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_REPLAY</tspan>, <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_NO_PAIRS</tspan></text>
-<text x="502" y="806.18" font-size="13" fill="#1f2328">missing frames, real-time summaries</text>
+<text x="502" y="806.18" font-size="13" fill="#1f2328">unpaired items, real-time summaries</text>
 <polyline points="424,792 488,792" fill="none" stroke="#57606a" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#ah)"/>
 <text x="32" y="864" font-size="13" fill="#57606a">Repeat with the <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>A2C_RERUN</tspan> line and <tspan font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, DejaVu Sans Mono, monospace'>WAVES=1</tspan>. Raise a bound only for a slow but correct DUT or model.</text>
 </g>
