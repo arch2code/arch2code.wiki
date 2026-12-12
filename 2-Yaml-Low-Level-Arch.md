@@ -146,14 +146,65 @@ generated SystemVerilog packed struct.
 | `subStruct:` | A previously defined structure, nested into this one |
 | `arraySize:` | Defines an array; a number or a predefined constant |
 | `desc:` | Description |
-| `align:` | Optional alignment for the field, defaults to `0` (no explicit alignment) |
+| `align:` | Puts the field's least-significant bit on a multiple of N bits, counted from bit 0. See [Placing a field](#placing-a-field) |
+| `width:` | Width of a reserved field, `{entryType: Reserved, width: N}`, an integer from 1 to 64. Allowed only on a reserved field. See [Reserved fields](#reserved-fields) |
 | `generator:` | Passes a parameter to the template files, see below |
 
-`entryType` is derived automatically. Structure-level `width`, `maxBitwidth`, and `isParameterizable`
+`entryType` is derived automatically, except `entryType: Reserved`, which declares a reserved field. Structure-level `width`, `maxBitwidth`, and `isParameterizable`
 are generated metadata and must not be written by hand.
 
 A structure becomes parameterizable automatically when any field uses a parameterizable type, a
 parameterizable sub-structure, or a parameterizable `arraySize` constant.
+
+## Placing a field
+
+Use `align:` when a field must start on a bit boundary. This is the preferred way to place a field,
+because it removes the need to declare padding by hand. `make db` counts from bit 0, the last field, and
+adds a reserved field directly below each field that is not already on its boundary. It names them
+`reserved0`, `reserved1` and so on from bit 0 upward, and adds nothing above the first field. A padding
+field is at most 64 bits wide, so a wider gap gets several.
+
+```yaml
+structures:
+  padSt:
+    mode:  {varType: u3T, desc: "mode"}
+    count: {varType: u8T, align: 8, desc: "count"}
+    flag:  {varType: u1T, desc: "flag"}
+```
+
+`flag` is bit 0, so `make db` adds a 7-bit `reserved0` at `[7:1]` and `count` lands at `[15:8]`. The
+SystemVerilog package declares:
+
+```systemverilog
+typedef struct packed {
+    u3T mode; //mode
+    u8T count; //count
+    logic [6:0] reserved0; //Reserved
+    u1T flag; //flag
+} padSt;
+```
+
+An aligned field's position cannot depend on a parameterizable width. `make db` rejects `align` on a
+field that has a parameterizable field below it, so declare parameterizable fields above the aligned
+ones.
+
+## Reserved fields
+
+Declare a reserved field only for a gap that `align` cannot make, such as spare bits above the first
+field or a gap that matches a published layout:
+
+```yaml
+    rsvd: {entryType: Reserved, width: 4}
+```
+
+`width` is an integer from 1 to 64, so split a wider gap into several fields. `make db` rejects a
+reserved field with no `width`, or with `align`, `varType`, `subStruct` or `arraySize`, and rejects
+`width` on any other field. The SystemVerilog package declares it as `logic [3:0] rsvd; //Reserved`.
+
+A reserved field keeps a `desc` written on it and is otherwise described as "Reserved". Every reserved
+field, added by `align` or declared, appears in the SystemVerilog, SystemC, firmware header and
+documentation output. Its bits are stored like any other field's, so a register keeps what firmware
+writes there, and the register's `defaultValue` sets these bits too.
 
 ## generator tags
 
@@ -347,6 +398,6 @@ interfaces:
 
 # specialStructures
 
-`specialStructures` declares a structure derived from a base structure, used where the generators need
-a distinguished variant of an existing structure. Each entry names the derived `structure:` and its
-`baseStruct:`. This section is consumed by the SystemC generator and is rarely authored directly.
+Existing projects may keep `specialStructures` entries. Each entry names a `structure:` and its
+`baseStruct:`, and is a copy of the base structure, with its `align` padding, under its own name. It is
+generated like any other structure. New designs use `align:` on the base structure instead.

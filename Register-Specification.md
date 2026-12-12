@@ -71,6 +71,10 @@ diagram row per 32-bit word, labeled with the word offset (`+0x0`, `+0x4`, and s
 - The Bits cell gives the bit range, and for a field wider than one bit its width in muted text, for
   example `[3:2] 2b`. The row for unused bits above the register's width shows its width the same way.
 - Type names the field's type from the structure.
+- A reserved field, declared in the structure or added by `align` padding (`reserved0`, `reserved1`,
+  ...), keeps its name, reset and description. Its box is hatched with a muted label, like the unused
+  bits above the register's width, and its table row is muted with the name in italics and an empty Type
+  cell.
 - In the diagram, a field box shows the field name when it fits, and the width under the name for a field
   wider than one bit. A name that does not fit is drawn outside the box with a leader line and no width.
   A field split across two words shows only its name in each box.
