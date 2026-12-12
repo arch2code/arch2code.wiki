@@ -3,7 +3,7 @@
 Arch2code is a toolchain and methodology to create and manage architecture for hardware design.
 The toolchain allows the management of a single source of truth (SSoT) definition of an architecture.
 It is intended to improve productivity for Architects, Designers, Modellers, Verification, and Firmware Engineers.
-The toolchain supports the generation of all headers for SystemVerilog, SystemC, UVM, and FW platforms.
+The toolchain supports the generation of all headers for SystemVerilog, SystemC, UVM, and FW platforms, and of a register specification site.
 It manages all interconnections between instances, allowing developers to focus on design implementation and eliminating engineering effort on plumbing.
 
 The toolchain is extendible and customizable for specific use cases.
@@ -106,6 +106,7 @@ Architecture consists of three elements:
 - [11 - AI Agent Support](11-AI-Agent-Support)
 - [Command Line Options](Command-Line-Options)
 - [Generator Control](Generator-Control)
+- [Register Specification](Register-Specification)
 - [Trackers](Trackers)
 
 ### Verification

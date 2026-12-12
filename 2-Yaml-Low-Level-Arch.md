@@ -275,7 +275,8 @@ named by a router's `addressBlock.upstreamPort` or by a leaf's `registerPorts:` 
 [Address Space and Register Decode](5-Address-Space-And-Register-Decode).
 
 The `status`, `memory`, and `external_reg` definitions carry `mappedFrom:` lists, which is how the
-register generation maps `ro`, `rw`, `ext`, and `memory` register types onto concrete protocols.
+register generation maps `ro`, `rw`, `ext`, and `memory` register types onto concrete protocols. Every
+other access type is built as `ext`.
 
 ## structures:
 

@@ -64,7 +64,8 @@ No custom streaming or load interface is ever required.
 
 To make a block's registers or memories firmware accessible:
 
-1. **Mark the state.** Declare `regType: rw|ro|ext` registers, or memories with `regAccess: true` and
+1. **Mark the state.** Declare registers, with any `regType` listed in
+   [regType values](3-Yaml-Medium-Level-Arch#regtype-values), or memories with `regAccess: true` and
    no `local:`.
 1. **Place a router in the leaf's container.** Declare a block with a populated `addressBlock:` and
    instance it as a sibling of the routed leaf. Choose an `addressGroup` name for that router.

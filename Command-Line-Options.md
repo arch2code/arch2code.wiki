@@ -127,6 +127,15 @@ but no details of those contained instances.
 When `--docgen` is combined with `--file`, the document generator runs against that file and
 `--diagramOutDirectory` must also be supplied.
 
+## --regspec
+
+Writes the register specification site source, an Antora component, into the folder given by
+`--regspecOut`. Use it through `make regspec`. See [Register Specification](Register-Specification).
+
+### --regspecOut \<dir\>
+
+The output folder. Required with `--regspec`.
+
 # Diagrams
 
 ## --diagram

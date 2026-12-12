@@ -33,6 +33,8 @@ Run these from the project root, or from the run directory.
 | `make migrate` | Bring an existing project to the current authoring format. See [Migrating to 2.0](10-Migrating-To-2.0) |
 | `make migrate-hierarchical` | Opt-in relocation from the functional layout to the hierarchical layout; run only after `make migrate` |
 | `make clean` | Remove generated build artifacts and the project database |
+| `make regspec` | Write the register specification site source into `REGSPEC_DIR` (default `.gen/regspec`). See [Register Specification](Register-Specification) |
+| `make regspec-site` | Run `regspec` and build the site with Antora into `REGSPEC_DIR/site`; needs `antora` on `PATH` |
 | `make help` | List the available targets |
 
 # Build and simulation targets

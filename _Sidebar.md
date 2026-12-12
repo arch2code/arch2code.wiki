@@ -18,6 +18,7 @@
 - [11 AI Agent Support](11-AI-Agent-Support)
 - [Command Line Options](Command-Line-Options)
 - [Generator Control](Generator-Control)
+- [Register Specification](Register-Specification)
 - [Trackers](Trackers)
 
 **Verification**

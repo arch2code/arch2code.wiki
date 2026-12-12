@@ -17,7 +17,7 @@ Registers allow firmware to configure and operate the hardware.
 | --- | --- | --- |
 | `register:` | yes | Register name |
 | `block:` | yes | Block that owns the register |
-| `regType:` | yes | Access mode, one of `ro`, `rw`, `ext`, `memory` |
+| `regType:` | yes | Access type, see [regType values](#regtype-values) |
 | `structure:` | yes | Data structure of the register |
 | `desc:` | yes | Description |
 | `addressStruct:` | `regType: memory` only | Structure used to index into the register's rows |
@@ -25,7 +25,7 @@ Registers allow firmware to configure and operate the hardware.
 | `defaultValue:` | no, defaults to `0` | Reset value |
 | `offset:` | no, defaults to `0` | Overrides the automatically generated address |
 
-`decodeSize` and `maxBytes` are generated metadata and must not be authored.
+`decodeSize`, `maxBytes` and `accessType` are generated metadata and must not be authored.
 
 ## regType values
 
@@ -38,6 +38,37 @@ Registers allow firmware to configure and operate the hardware.
 
 `regType: memory` is new in release 2.0. It provides a memory-shaped register without declaring a
 separate `memories:` entry.
+
+`regType` also accepts the access types that IP-XACT, SystemRDL and UVM name. The generators build each
+of them as `ext`, so the owning block implements the behavior, and the model, RTL, firmware header and
+UVM register model are the same as for `regType: ext`.
+
+| Value | Behavior |
+| --- | --- |
+| `wo` | Write sets the value; read returns 0 |
+| `w1c` | Write 1 clears a bit; hardware sets it |
+| `w1s` | Write 1 sets a bit; hardware clears it |
+| `w1p` | Write 1 sends a one-cycle pulse; read returns 0 |
+| `w1t` | Write 1 toggles a bit |
+| `w0c` | Write 0 clears a bit |
+| `w0s` | Write 0 sets a bit |
+| `w0t` | Write 0 toggles a bit |
+| `wc` | Any write clears all bits |
+| `ws` | Any write sets all bits |
+| `rc` | Read returns the value, then clears it |
+| `rs` | Read returns the value, then sets all bits |
+| `wrc` | Read and write; a read clears all bits |
+| `wrs` | Read and write; a read sets all bits |
+| `w1` | Only the first write after reset takes effect |
+| `wo1` | Only the first write after reset takes effect; reads return 0 |
+
+`rc`, `rs`, `wrc` and `wrs` cannot clear or set on read yet: `external_reg_if` has no read strobe,
+so a read never reaches the owning block. `make db` refuses a `w1c` register wider than the register
+bus, and an unknown `regType` stops with the list of accepted names.
+
+The database keeps the name as written in the generated `accessType` field and sets `regType` to the
+type the generators build. The [register specification](Register-Specification) shows the name as
+written.
 
 ## Worst-case sizing
 
