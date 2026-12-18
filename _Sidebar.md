@@ -21,6 +21,9 @@
 - [Register Specification](Register-Specification)
 - [Trackers](Trackers)
 
+**Modelling**
+- [16 Model Structures and Memories](16-Model-Structures-And-Memories)
+
 **Verification**
 - [12 UVM Verification](12-UVM-Verification)
 - [13 UVM Paired Mode and the Model](13-UVM-Paired-Mode-And-The-Model)
