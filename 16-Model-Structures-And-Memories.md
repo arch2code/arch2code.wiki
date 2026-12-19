@@ -78,7 +78,7 @@ A `memories:` entry gives a row structure, a row count (`wordLines:`) and an own
 | `read(index)`, `write(index, row)` | Normal functional access, with the configured access delay |
 | `writeNoDelay(index, row)` | Write without the delay, for streaming data on a clocked interface |
 | `readRMW(index, magic)`, `writeRMW(index, row)`, `releaseRMW(index)`, `lock(index, magic)` | Atomic read-modify-write when several threads or instances share the memory. Call `configureSynch()` once in the constructor first |
-| `mem[index]` | Backdoor access with no delay and no locking, for logging and test initialisation only |
+| `mem[index]` | Backdoor access with no delay and no locking. For testbench setup and logging only; never in model code |
 
 ## Firmware access
 
@@ -117,5 +117,5 @@ There are three ways to remove the leftover bits. Only one keeps both of the gua
 - Work on structure fields. Leave `pack()` and `unpack()` to channels, thunkers and the firmware path.
 - Where the hardware truncates or wraps a value, write the mask in the model. An unmasked overflow is reported as a bug.
 - Do not rely on a new structure or a new memory row being zero. Write every field before it is read, or initialise the memory explicitly through the backdoor in the testbench.
-- Use `read` and `write` for functional memory access. Keep `mem[index]` for logging and test setup.
+- Do not use backdoor access, `mem[index]`, inside the model. It skips the access delay and the row locking, so the model no longer behaves like the hardware memory it describes. Use `read`, `write` and the RMW calls, and keep `mem[index]` for testbench setup and logging.
 - When a field reads wrong after a boundary, check the neighbouring field in the packed word first: an over-wide write to the neighbour is the usual cause.
