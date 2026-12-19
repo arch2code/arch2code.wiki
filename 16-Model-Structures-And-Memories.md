@@ -24,7 +24,7 @@ The bits of the storage type above the field width are **spare host bits**. They
 
 The model uses native types rather than `sc_uint<N>`, `sc_int<N>` or `sc_bv<N>` for two reasons:
 
-- **Speed.** Model arithmetic runs as ordinary C++ arithmetic. The SystemC types are templates, and models are usually compiled without optimisation, so a single add on an `sc_uint` expands to many instructions. In past measurements of the type operations alone, that made them about 100 times slower than native integers. At whole-model level, a published study ([Rissa, Donlin and Luk, *Evaluation of SystemC Modelling of Reconfigurable Embedded Systems*, DATE 2005](https://arxiv.org/abs/0710.4845)) found that moving the signals between components from SystemC types to native C++ types was its largest single speed-up, 2.3 times.
+- **Speed.** Model arithmetic runs as ordinary C++ arithmetic. The SystemC types are templates, and models are usually compiled without optimisation, so a single add on an `sc_uint` expands to many instructions: variable manipulation is one to two orders of magnitude slower than on native integers. A published study ([Rissa, Donlin and Luk, *Evaluation of SystemC Modelling of Reconfigurable Embedded Systems*, DATE 2005](https://arxiv.org/abs/0710.4845)) measured a 2.3 times whole-model speed-up from moving to native C++ types alone. Once the types stop being the bottleneck, other costs such as the SystemC scheduler dominate.
 - **Debugging.** A native field shows its value directly in a stock C++ debugger. The SystemC types are hard to view in a debugger.
 
 The cost is that a field can hold more bits than the hardware has. The rest of this page is about how arch2code deals with that.
